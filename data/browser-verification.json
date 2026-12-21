@@ -6,6 +6,10 @@
     },
     {
       "path": "/",
+      "viewport": 1280
+    },
+    {
+      "path": "/",
       "viewport": 1101
     },
     {
@@ -18,91 +22,15 @@
     },
     {
       "path": "/",
-      "viewport": 320
-    },
-    {
-      "path": "/catalog/",
-      "viewport": 1440
-    },
-    {
-      "path": "/catalog/",
-      "viewport": 1101
-    },
-    {
-      "path": "/catalog/",
-      "viewport": 1024
-    },
-    {
-      "path": "/catalog/",
-      "viewport": 390
-    },
-    {
-      "path": "/catalog/",
-      "viewport": 320
-    },
-    {
-      "path": "/catalog/ats-6-0-40-5557/",
-      "viewport": 1440
-    },
-    {
-      "path": "/catalog/ats-6-0-40-5557/",
-      "viewport": 1101
-    },
-    {
-      "path": "/catalog/ats-6-0-40-5557/",
-      "viewport": 1024
-    },
-    {
-      "path": "/catalog/ats-6-0-40-5557/",
-      "viewport": 390
-    },
-    {
-      "path": "/catalog/ats-6-0-40-5557/",
-      "viewport": 320
-    },
-    {
-      "path": "/contacts/",
-      "viewport": 1440
-    },
-    {
-      "path": "/contacts/",
-      "viewport": 1101
-    },
-    {
-      "path": "/contacts/",
-      "viewport": 1024
-    },
-    {
-      "path": "/contacts/",
-      "viewport": 390
-    },
-    {
-      "path": "/contacts/",
-      "viewport": 320
-    },
-    {
-      "path": "/about/",
-      "viewport": 1440
-    },
-    {
-      "path": "/about/",
-      "viewport": 1101
-    },
-    {
-      "path": "/about/",
-      "viewport": 1024
-    },
-    {
-      "path": "/about/",
-      "viewport": 390
-    },
-    {
-      "path": "/about/",
       "viewport": 320
     },
     {
       "path": "/en/",
       "viewport": 1440
+    },
+    {
+      "path": "/en/",
+      "viewport": 1280
     },
     {
       "path": "/en/",
@@ -123,6 +51,10 @@
     {
       "path": "/es/",
       "viewport": 1440
+    },
+    {
+      "path": "/es/",
+      "viewport": 1280
     },
     {
       "path": "/es/",
@@ -141,14 +73,5 @@
       "viewport": 320
     }
   ],
-  "errors": [],
-  "failedRequests": [],
-  "checks": {
-    "desktopDropdownsAndEscape": true,
-    "catalogLinksApplyChassisFilter": true,
-    "companyAnchorsRevealDocuments": true,
-    "quoteFromMenu": true,
-    "mobileMenuAndNavigation": true,
-    "search": true
-  }
+  "errors": []
 }

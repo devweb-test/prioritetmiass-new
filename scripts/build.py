@@ -77,6 +77,8 @@ ICONS={
  'plus':'<path d="M12 5v14M5 12h14"/>',
  'filter':'<path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
  'truck':'<path d="M3 5h11v12H3zM14 9h4l3 4v4h-7"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/>',
+ 'people':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ 'globe':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/>',
  'factory':'<path d="M3 21V10l6 4V8l6 4V3h5v18H3Z"/><path d="M6 17h1m4 0h1m4 0h1"/>'
 }
 def icon(name,cls=''):
@@ -178,7 +180,9 @@ def newscard(p):
  return f'<a class="news-card" href="{ESC(local(p["path"]))}"><div class="news-img">{img(image,p["h1"])}</div><div class="news-meta"><span>{ESC(p.get("date",""))}</span><span>Новости</span></div><h3>{ESC(p["h1"])}</h3>{ARROW}</a>'
 
 def stats():
- return '<div class="wrap stats"><div class="stat"><b>1999</b><p>Год основания компании</p></div><div class="stat"><b>350</b><p>Сотрудников компании</p></div><div class="stat"><b>500<span>+</span></b><p>Модификаций спецтехники</p></div><div class="stat"><b>25</b><p>Стран поставки техники</p></div></div>'
+ items=[('factory','1999','Год основания компании'),('people','350','Сотрудников компании'),('truck','500<span>+</span>','Модификаций спецтехники'),('globe','25','Стран поставки техники')]
+ cards=''.join(f'<div class="stat"><div class="stat-top"><span class="stat-icon">{icon(symbol)}</span><span class="stat-index" aria-hidden="true">0{i+1}</span></div><b>{value}</b><p>{t(label)}</p></div>' for i,(symbol,value,label) in enumerate(items))
+ return f'<div class="wrap stats" aria-label="{t("Приоритет в цифрах")}">{cards}</div>'
 
 
 def home_hero():
