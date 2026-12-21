@@ -5,6 +5,19 @@
   const menu = $('#main-nav');
   const toggle = $('.menu-toggle');
   const header = $('.site-header');
+  let headerFramePending = false;
+  const syncHeaderScroll = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 40);
+    headerFramePending = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!headerFramePending) {
+      headerFramePending = true;
+      requestAnimationFrame(syncHeaderScroll);
+    }
+  }, { passive: true });
+  window.addEventListener('pageshow', syncHeaderScroll);
+  syncHeaderScroll();
   const backdrop = $('.menu-backdrop');
   const desktop = matchMedia('(min-width: 1101px)');
   const triggers = $$('[data-menu]');
@@ -147,6 +160,25 @@
     };
     more.addEventListener('click', () => { visible += 12; update(); });
     update();
+  }
+  const companyFilm = $('#company-film-video');
+  const filmPlay = $('#film-play');
+  if (companyFilm && filmPlay) {
+    companyFilm.controls = false;
+    filmPlay.hidden = false;
+    filmPlay.addEventListener('click', async () => {
+      companyFilm.controls = true;
+      try { await companyFilm.play(); }
+      catch (_) { filmPlay.hidden = true; }
+    });
+    companyFilm.addEventListener('play', () => { filmPlay.hidden = true; });
+    companyFilm.addEventListener('ended', () => { filmPlay.hidden = false; });
+    companyFilm.addEventListener('error', () => {
+      companyFilm.controls = true;
+      filmPlay.hidden = true;
+      const fallback = $('#film-fallback');
+      if (fallback) fallback.hidden = false;
+    });
   }
   const money = value => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(value) + ' ₽';
   const leasing = $('#lease-price');

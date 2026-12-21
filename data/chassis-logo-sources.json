@@ -1,0 +1,26 @@
+{
+  "kamaz": {
+    "source": "https://prioritetmiass.ru/wp-content/themes/prioritet/img/kamaz logo.svg",
+    "format": "original SVG from prioritetmiass.ru"
+  },
+  "ural": {
+    "source": "https://prioritetmiass.ru/wp-content/themes/prioritet/img/ural logo.svg",
+    "format": "original SVG from prioritetmiass.ru"
+  },
+  "gaz": {
+    "source": "https://prioritetmiass.ru/wp-content/themes/prioritet/img/gaz_logo.svg",
+    "format": "original SVG from prioritetmiass.ru"
+  },
+  "iveco": {
+    "source": "https://prioritetmiass.ru/wp-content/themes/prioritet/img/iveco_logo.svg",
+    "format": "original SVG from prioritetmiass.ru"
+  },
+  "jac": {
+    "source": "https://jaccar.ru/images/logo.svg",
+    "format": "original SVG from official manufacturer website"
+  },
+  "sollers": {
+    "source": "https://sollers-cargo.ru/img/about-brand/about-brand-orange.svg",
+    "format": "original vector wordmark from official manufacturer SVG; caption omitted; path geometry preserved"
+  }
+}

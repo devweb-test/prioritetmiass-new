@@ -678,5 +678,45 @@
   "Смотреть видео": [
     "Watch video",
     "Ver vídeo"
+  ],
+  "Заказать звонок": [
+    "Request a call",
+    "Solicitar llamada"
+  ],
+  "Завод изнутри": [
+    "Inside the factory",
+    "La fábrica por dentro"
+  ],
+  "Фильм о компании «Приоритет»": [
+    "A film about PRIORITET",
+    "Una película sobre PRIORITET"
+  ],
+  "Посмотрите на производство и технику «Приоритета» в фильме о компании.": [
+    "Explore PRIORITET manufacturing and vehicles in our company film.",
+    "Descubra la producción y los vehículos de PRIORITET en nuestra película."
+  ],
+  "Смотреть фильм": [
+    "Watch the film",
+    "Ver la película"
+  ],
+  "Производство. Команда. Пожарная техника.": [
+    "Manufacturing. People. Fire vehicles.",
+    "Producción. Equipo. Vehículos contra incendios."
+  ],
+  "Открыть страницу фильма": [
+    "Film page",
+    "Página de la película"
+  ],
+  "Открыть фильм на основном сайте": [
+    "Watch on the main website",
+    "Ver en el sitio principal"
+  ],
+  "Решение начинается с диалога": [
+    "A solution starts with a conversation",
+    "La solución empieza con una conversación"
+  ],
+  "Приоритет в цифрах": [
+    "PRIORITET in numbers",
+    "PRIORITET en cifras"
   ]
 }

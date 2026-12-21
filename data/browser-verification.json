@@ -71,7 +71,45 @@
     {
       "path": "/es/",
       "viewport": 320
+    },
+    {
+      "path": "/contacts/",
+      "viewport": 1440
+    },
+    {
+      "path": "/contacts/",
+      "viewport": 1280
+    },
+    {
+      "path": "/contacts/",
+      "viewport": 1101
+    },
+    {
+      "path": "/contacts/",
+      "viewport": 1024
+    },
+    {
+      "path": "/contacts/",
+      "viewport": 390
+    },
+    {
+      "path": "/contacts/",
+      "viewport": 320
     }
   ],
-  "errors": []
+  "errors": [],
+  "checks": {
+    "translucentHeader": {
+      "bg": "rgba(15, 21, 27, 0.76)",
+      "blur": "blur(20px) saturate(1.45)",
+      "opacity": "1"
+    },
+    "themedMetricBackgrounds": true,
+    "originalCompanyFilmPlayback": true,
+    "localManrope": true,
+    "genuineSVGChassisLogos": true,
+    "newContactButtonLabels": true,
+    "largerFooterText": true,
+    "gradientBanners": true
+  }
 }
