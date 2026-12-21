@@ -4,19 +4,46 @@
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const menu = $('#main-nav');
   const toggle = $('.menu-toggle');
+  const header = $('.site-header');
+  const backdrop = $('.menu-backdrop');
+  const desktop = matchMedia('(min-width: 1101px)');
+  const triggers = $$('[data-menu]');
+  let closeTimer, openTimer;
+  const syncBackdrop = () => { if (backdrop) backdrop.hidden = !(menu?.classList.contains('open') || triggers.some(button => button.getAttribute('aria-expanded') === 'true')); };
+  const closePanels = (focus = false) => {
+    const active = triggers.find(button => button.getAttribute('aria-expanded') === 'true');
+    triggers.forEach(button => { button.setAttribute('aria-expanded', 'false'); button.closest('.nav-item').classList.remove('is-open'); const panel = document.getElementById(button.getAttribute('aria-controls')); if (panel) panel.hidden = true; });
+    syncBackdrop();
+    if (focus && active) active.focus();
+  };
+  const closeMobile = (focus = false) => { menu?.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); toggle?.setAttribute('aria-label', 'Меню'); document.body.classList.remove('nav-open'); closePanels(); syncBackdrop(); if (focus) toggle?.focus(); };
+  const openPanel = button => {
+    clearTimeout(closeTimer);
+    closePanels();
+    button.setAttribute('aria-expanded', 'true');
+    button.closest('.nav-item').classList.add('is-open');
+    document.getElementById(button.getAttribute('aria-controls')).hidden = false;
+    syncBackdrop();
+  };
+  triggers.forEach(button => {
+    button.addEventListener('click', () => { clearTimeout(openTimer); if (button.getAttribute('aria-expanded') === 'true') closePanels(); else openPanel(button); });
+    button.closest('.nav-item').addEventListener('pointerenter', event => { if (desktop.matches && event.pointerType === 'mouse') { clearTimeout(openTimer); openTimer = setTimeout(() => openPanel(button), 140); } });
+  });
+  header?.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+  header?.addEventListener('pointerleave', () => { clearTimeout(openTimer); if (desktop.matches) closeTimer = setTimeout(() => closePanels(), 160); });
+  header?.addEventListener('focusout', event => { if (desktop.matches && !header.contains(event.relatedTarget)) closePanels(); });
   toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню');
-    menu.classList.toggle('open', open);
+    if (menu.classList.contains('open')) closeMobile();
+    else { menu.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); toggle.setAttribute('aria-label', 'Закрыть меню'); document.body.classList.add('nav-open'); syncBackdrop(); }
   });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && menu?.classList.contains('open')) {
-      menu.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.focus();
-    }
-  });
+  backdrop?.addEventListener('click', () => closeMobile());
+  menu?.addEventListener('click', event => { if (event.target.closest('a')) closeMobile(); });
+  document.addEventListener('click', event => { if (!header?.contains(event.target) && !event.target.closest('.menu-toggle')) closePanels(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') { if (triggers.some(button => button.getAttribute('aria-expanded') === 'true')) closePanels(true); else if (menu?.classList.contains('open')) closeMobile(true); } });
+  desktop.addEventListener('change', () => closeMobile());
+  const revealAnchor = () => { try { const target = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (target instanceof HTMLDetailsElement) target.open = true; } catch (_) {} };
+  addEventListener('hashchange', revealAnchor);
+  revealAnchor();
   const quote = $('#quote-dialog');
   const imageDialog = $('#image-dialog');
   const showDialog = dialog => {
@@ -25,6 +52,7 @@
     document.body.classList.add('locked');
   };
   $$('[data-quote]').forEach(button => button.addEventListener('click', () => {
+    closeMobile();
     $('#quote-context').textContent = button.dataset.quote;
     $('.quote-form .form-status').hidden = true;
     showDialog(quote);
@@ -103,7 +131,10 @@
       $('#catalog-filters').classList.toggle('open', open);
     });
     const params = new URLSearchParams(location.search);
-    if (params.get('q')) { $('#model-search').value = params.get('q'); filter(); }
+    if (params.get('q')) $('#model-search').value = params.get('q');
+    const chassis = params.get('chassis');
+    if (chassis) { const field = $$('input[name=chassis]').find(input => input.value === chassis); if (field) field.checked = true; }
+    if (params.get('q') || chassis) filter();
   }
   const newsGrid = $('#news-grid');
   if (newsGrid) {

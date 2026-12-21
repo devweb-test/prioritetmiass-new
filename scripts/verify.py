@@ -19,7 +19,10 @@ for f in ROOT.rglob('*.html'):
  for bot in ['robots','googlebot','yandex']:
   el=doc.select_one(f'meta[name={bot}]')
   if not el or el.get('content')!='noindex, nofollow':errors.append([str(f.relative_to(ROOT)),f'missing {bot} prohibition'])
+ base=doc.select_one('base[href]')
+ if base and base['href']!='/prioritetmiass-new/':errors.append([str(f.relative_to(ROOT)),'unexpected deployment base'])
  for el in doc.select('[href],[src]'):
+  if el.name=='base':continue
   val=el.get('src') or el.get('href') or ''
   if not val or val.startswith(('#','data:','tel:','mailto:','javascript:')):continue
   url=urlsplit(val)

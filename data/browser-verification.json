@@ -1,241 +1,154 @@
 {
-  "pages": [
+  "layouts": [
     {
       "path": "/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "viewport": 1440
     },
     {
       "path": "/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
+      "viewport": 1101
     },
     {
       "path": "/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "viewport": 1024
+    },
+    {
+      "path": "/",
+      "viewport": 390
+    },
+    {
+      "path": "/",
+      "viewport": 320
     },
     {
       "path": "/catalog/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "viewport": 1440
     },
     {
       "path": "/catalog/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
+      "viewport": 1101
     },
     {
       "path": "/catalog/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "viewport": 1024
     },
     {
-      "path": "/catalog/pozharnye-avtocisterny/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "path": "/catalog/",
+      "viewport": 390
     },
     {
-      "path": "/catalog/pozharnye-avtocisterny/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
-    },
-    {
-      "path": "/catalog/pozharnye-avtocisterny/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "path": "/catalog/",
+      "viewport": 320
     },
     {
       "path": "/catalog/ats-6-0-40-5557/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "viewport": 1440
     },
     {
       "path": "/catalog/ats-6-0-40-5557/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
+      "viewport": 1101
     },
     {
       "path": "/catalog/ats-6-0-40-5557/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "viewport": 1024
     },
     {
-      "path": "/about/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "path": "/catalog/ats-6-0-40-5557/",
+      "viewport": 390
     },
     {
-      "path": "/about/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
-    },
-    {
-      "path": "/about/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
-    },
-    {
-      "path": "/customers/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
-    },
-    {
-      "path": "/customers/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
-    },
-    {
-      "path": "/customers/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "path": "/catalog/ats-6-0-40-5557/",
+      "viewport": 320
     },
     {
       "path": "/contacts/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "viewport": 1440
     },
     {
       "path": "/contacts/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
+      "viewport": 1101
     },
     {
       "path": "/contacts/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "viewport": 1024
     },
     {
-      "path": "/press-centr/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "path": "/contacts/",
+      "viewport": 390
     },
     {
-      "path": "/press-centr/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
+      "path": "/contacts/",
+      "viewport": 320
     },
     {
-      "path": "/press-centr/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "path": "/about/",
+      "viewport": 1440
     },
     {
-      "path": "/privacy-policy/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "path": "/about/",
+      "viewport": 1101
     },
     {
-      "path": "/privacy-policy/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
+      "path": "/about/",
+      "viewport": 1024
     },
     {
-      "path": "/privacy-policy/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "path": "/about/",
+      "viewport": 390
     },
     {
-      "path": "/videofilm/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "path": "/about/",
+      "viewport": 320
     },
     {
-      "path": "/videofilm/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
+      "path": "/en/",
+      "viewport": 1440
     },
     {
-      "path": "/videofilm/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "path": "/en/",
+      "viewport": 1101
     },
     {
-      "path": "/en/catalog/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "path": "/en/",
+      "viewport": 1024
     },
     {
-      "path": "/en/catalog/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
+      "path": "/en/",
+      "viewport": 390
     },
     {
-      "path": "/en/catalog/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "path": "/en/",
+      "viewport": 320
     },
     {
-      "path": "/es/centro-de-prensa/",
-      "viewport": 1440,
-      "imagesDecoded": true,
-      "width": 1440
+      "path": "/es/",
+      "viewport": 1440
     },
     {
-      "path": "/es/centro-de-prensa/",
-      "viewport": 390,
-      "imagesDecoded": true,
-      "width": 390
+      "path": "/es/",
+      "viewport": 1101
     },
     {
-      "path": "/es/centro-de-prensa/",
-      "viewport": 320,
-      "imagesDecoded": true,
-      "width": 320
+      "path": "/es/",
+      "viewport": 1024
+    },
+    {
+      "path": "/es/",
+      "viewport": 390
+    },
+    {
+      "path": "/es/",
+      "viewport": 320
     }
   ],
   "errors": [],
   "failedRequests": [],
-  "interactions": {
-    "catalog": {
-      "total": 84,
-      "JAC": 11,
-      "combinedFilters": true,
-      "emptyState": true,
-      "reset": true,
-      "stock": true,
-      "sort": true
-    },
-    "product": "image dialog, quote context, validated email draft",
-    "search": 20,
-    "news": [
-      12,
-      24
-    ],
-    "leasing": "funding amount updates",
-    "mobile": "menu, navigation, filters"
+  "checks": {
+    "desktopDropdownsAndEscape": true,
+    "catalogLinksApplyChassisFilter": true,
+    "companyAnchorsRevealDocuments": true,
+    "quoteFromMenu": true,
+    "mobileMenuAndNavigation": true,
+    "search": true
   }
 }
