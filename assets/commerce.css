@@ -52,3 +52,11 @@
 @media(max-width:700px){.technical-request>.wrap{padding:26px 23px}.technical-request-body>p{font-size:14px}.technical-request-body{gap:22px}.model-content-main>.commerce-section{padding:34px 0}.model-content-main .home-section-head h2{font-size:31px}.model-content-main .model-description .rich-content{font-size:14px}.model-content-main .model-warranty-grid{grid-template-columns:1fr}.model-key-specs{gap:0 17px;margin-top:6px}.model-key-specs>div{padding:10px 0}.model-key-specs dd{font-size:14px}.model-key-specs dt{font-size:10px}.model-gallery-arrow[data-gallery-direction="-1"]{left:10px}.model-gallery-arrow[data-gallery-direction="1"]{right:10px}.model-warranty{padding:24px}.model-warranty-logo>img{max-width:180px}.model-content-main .model-document-grid{grid-template-columns:1fr}}
 @media(hover:none){.model-gallery-arrow{opacity:1;pointer-events:auto}}
 @media(prefers-reduced-motion:reduce){.model-gallery-arrow{transition:none}}
+
+/* Equal insets for the heading, player and caption within a product video card. */
+.model-content-main>.model-video-section{padding:32px;border-radius:12px;margin:12px 0}
+.model-content-main>.model-video-section>.wrap{width:100%;margin:0}
+.model-video-section .vehicle-video+.vehicle-video{margin-top:24px}
+.model-video-section .vehicle-video figcaption{padding:18px 0 0;overflow-wrap:anywhere}
+body[data-kind="category"] .commerce-section.technical-request,body[data-kind="catalog"] .commerce-section.technical-request{background:#fff!important}
+@media(max-width:700px){.model-content-main>.model-video-section{padding:24px 20px;border-radius:10px}.model-content-main>.model-video-section .home-section-head h2{font-size:29px}.model-video-section .vehicle-video figcaption{padding-top:14px}}
