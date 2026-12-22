@@ -70,32 +70,32 @@
 .home-company-card:hover,.home-document:hover{box-shadow:0 8px 23px #18354813}
 .home-reviews .home-rail-footer{justify-content:flex-end}
 .home-model-key b.red{color:#bd1421;background:#fff4f5;border-radius:4px;padding:0 6px}
-/* Brighter contacts in blue and turquoise, with larger contact links. */
-.home-page .home-contacts{background:linear-gradient(130deg,#edf7fb,#f0faf8)}
-.home-contacts .home-section-head .eyebrow{color:#137b92}.home-contacts .home-section-head .eyebrow:before{background:#1796ad}.home-contacts .home-section-head>.link-arrow{color:#126d86}
-.home-contact-cards>article{background:radial-gradient(ellipse at 100% -20%,#2ec4ca40,transparent 65%),linear-gradient(125deg,#0b3e5b,#096575);border:1px solid #0e7285;color:#fff;padding:30px 32px;box-shadow:0 8px 25px #0a6b8210}
-.home-contact-cards>article:nth-child(2){background:radial-gradient(ellipse at 90% 0,#73d6c340,transparent 70%),linear-gradient(130deg,#0b536a,#116f73);border-color:#1b8b92}
-.home-contact-cards>article>span{font-size:13px;gap:10px;color:#a9e0e8;font-weight:600;line-height:1.6;letter-spacing:0}
-.home-contact-cards>article>span>.svg-icon{width:22px;height:22px;color:#89e1e2}
+/* Contacts follow the shared graphite, neutral and brand-red palette. */
+.home-page .home-contacts{background:linear-gradient(130deg,#f5f6f7,#edf0f3)}
+.home-contacts .home-section-head .eyebrow{color:var(--red)}.home-contacts .home-section-head .eyebrow:before{background:var(--red)}.home-contacts .home-section-head>.link-arrow{color:var(--red)}
+.home-contact-cards>article{background:radial-gradient(ellipse at 100% -20%,#ffffff09,transparent 65%),linear-gradient(125deg,#152131,#263543);border:1px solid #3a4855;color:#fff;padding:30px 32px;box-shadow:0 8px 25px #14233110}
+.home-contact-cards>article:nth-child(2){background:radial-gradient(ellipse at 90% 0,#ffffff08,transparent 70%),linear-gradient(130deg,#1d2834,#303d48);border-color:#455360}
+.home-contact-cards>article>span{font-size:13px;gap:10px;color:#c5cbd0;font-weight:600;line-height:1.6;letter-spacing:0}
+.home-contact-cards>article>span>.svg-icon{width:22px;height:22px;color:#d2dce5}
 .home-contact-cards h3{font-size:26px;line-height:1.35;margin-top:18px;letter-spacing:-.035em;color:#fff}
 .home-contact-cards h3>a{display:flex;align-items:center;gap:12px;font-size:25px;line-height:1.45;overflow-wrap:anywhere}
-.home-contact-cards h3>a>.svg-icon{width:23px;height:23px;color:#a4f0e5}
-.home-contact-cards>article>p{font-size:15px;line-height:1.85;color:#c1e0e8;margin-top:15px}
+.home-contact-cards h3>a>.svg-icon{width:23px;height:23px;color:#dce4ec}
+.home-contact-cards>article>p{font-size:15px;line-height:1.85;color:#c5ced8;margin-top:15px}
 .home-contact-cards .home-contact-address{display:flex;align-items:flex-start;gap:13px}
-.home-contact-address>.svg-icon{width:19px;height:19px;margin-top:5px;color:#8ce4df}
+.home-contact-address>.svg-icon{width:19px;height:19px;margin-top:5px;color:#ced8e2}
 .home-contact-cards>article>a.home-contact-phone{display:flex;align-items:center;gap:12px;font-size:31px;line-height:1.4;font-weight:800;color:#fff;margin-top:24px}
-.home-contact-phone>.svg-icon{width:23px;height:23px;color:#a5f2e3}
-.home-contact-cards small{font-size:12px;color:#a0d4de;margin:5px 0 18px 35px}
-.home-contact-cards>article>a.home-contact-detail{display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.6;font-weight:600;min-height:36px;margin-top:9px;color:#e7fbff}
-.home-contact-detail>.svg-icon{width:19px;height:19px;color:#8ce4df}
-.home-contact-cards .home-contact-hours{gap:13px;font-size:14px;color:#c4e7e8;margin-top:24px}
-.home-contact-hours>.svg-icon{width:23px;height:23px;color:#9ce7de}
-.home-contact-callback{display:inline-flex;align-items:center;justify-content:space-between;gap:13px;border:1px solid #a2edee;border-radius:5px;padding:13px 16px;font:750 13px/1.5 Manrope,Arial,sans-serif;background:linear-gradient(115deg,#dbfffa,#98ebe5);color:#07556b;cursor:pointer;min-height:47px;margin-top:24px;box-shadow:0 5px 14px #022e3f17}
+.home-contact-phone>.svg-icon{width:23px;height:23px;color:#dce5ee}
+.home-contact-cards small{font-size:12px;color:#b5c1cd;margin:5px 0 18px 35px}
+.home-contact-cards>article>a.home-contact-detail{display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.6;font-weight:600;min-height:36px;margin-top:9px;color:#edf2f7}
+.home-contact-detail>.svg-icon{width:19px;height:19px;color:#ced8e2}
+.home-contact-cards .home-contact-hours{gap:13px;font-size:14px;color:#c5ced8;margin-top:24px}
+.home-contact-hours>.svg-icon{width:23px;height:23px;color:#d2dce5}
+.home-contact-callback{display:inline-flex;align-items:center;justify-content:space-between;gap:13px;border:1px solid #c62043;border-radius:5px;padding:13px 16px;font:750 13px/1.5 Manrope,Arial,sans-serif;background:var(--action-gradient);color:#fff;cursor:pointer;min-height:47px;margin-top:24px;box-shadow:0 5px 14px #101b2826}
 .home-contact-callback>.svg-icon{width:18px;height:18px}
-.home-contact-callback:hover{background:linear-gradient(115deg,#f3fffd,#bbf7f0)}
-.home-contact-map{border:1px solid #add9de;box-shadow:0 8px 25px #0b5b7210}
-.home-map-link{background:linear-gradient(120deg,#ffffffed,#effffcfa);border:1px solid #cde9e8;backdrop-filter:blur(8px);color:#30647b;font-size:13px}
-.home-map-link>.svg-icon{color:#087d91}.home-map-link>a{color:#08778d;font-size:12px}
+.home-contact-callback:hover{background:var(--action-gradient-hover)}
+.home-contact-map{border:1px solid #d4dce4;box-shadow:0 8px 25px #14233110}
+.home-map-link{background:linear-gradient(120deg,#ffffffed,#f8fafcfa);border:1px solid #e0e5eb;backdrop-filter:blur(8px);color:#526879;font-size:13px}
+.home-map-link>.svg-icon{color:var(--red)}.home-map-link>a{color:var(--red);font-size:12px}
 @media(max-width:1100px){.home-contact-cards>article{padding:27px}.home-contact-cards h3{font-size:25px}.home-contact-cards h3>a{font-size:23px}.home-contact-cards>article>a.home-contact-phone{font-size:29px}.home-contact-cards>article>a.home-contact-detail{font-size:16px}}
 @media(max-width:700px){.home-contact-cards>article{padding:27px 25px}.home-contact-cards>article>span{font-size:12px}.home-contact-cards h3{font-size:26px}.home-contact-cards h3>a{font-size:23px}.home-contact-cards>article>p{font-size:14px}.home-contact-cards>article>a.home-contact-phone{font-size:29px;gap:11px}.home-contact-cards>article>a.home-contact-detail{font-size:16px;gap:11px}.home-contact-cards small{font-size:11px;margin-left:34px}.home-contact-cards .home-contact-hours{font-size:13px}.home-contact-callback{font-size:13px}.home-map-link{font-size:12px}.home-map-link>a{font-size:11px}}
 @media(max-width:360px){.home-contact-cards>article{padding:25px 22px}.home-contact-cards h3{font-size:24px}.home-contact-cards h3>a{font-size:20px;gap:10px}.home-contact-cards>article>a.home-contact-phone{font-size:25px}.home-contact-cards>article>a.home-contact-detail{font-size:14px}.home-contact-cards>article>p{font-size:13px}}
