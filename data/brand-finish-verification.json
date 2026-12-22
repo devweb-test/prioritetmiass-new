@@ -1,0 +1,294 @@
+{
+  "url": "http://127.0.0.1:8781/",
+  "layouts": [
+    {
+      "route": "/",
+      "width": 1440,
+      "captionFontSize": 13.03,
+      "captionRightError": -0.40625
+    },
+    {
+      "route": "/",
+      "width": 1350,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "captionFontSize": 12.47,
+      "captionRightError": 0
+    },
+    {
+      "route": "/",
+      "width": 1101,
+      "captionFontSize": 12.47,
+      "captionRightError": 0
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "/",
+      "width": 390
+    },
+    {
+      "route": "/",
+      "width": 320
+    },
+    {
+      "route": "en/",
+      "width": 1440,
+      "captionFontSize": 15.99,
+      "captionRightError": 0.59375
+    },
+    {
+      "route": "en/",
+      "width": 1350,
+      "captionFontSize": 14.98,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "en/",
+      "width": 1280,
+      "captionFontSize": 14.98,
+      "captionRightError": 0
+    },
+    {
+      "route": "en/",
+      "width": 1101,
+      "captionFontSize": 14.98,
+      "captionRightError": 0
+    },
+    {
+      "route": "en/",
+      "width": 1024,
+      "captionFontSize": 14.98,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "en/",
+      "width": 768,
+      "captionFontSize": 14.98,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "en/",
+      "width": 390
+    },
+    {
+      "route": "en/",
+      "width": 320
+    },
+    {
+      "route": "es/",
+      "width": 1440,
+      "captionFontSize": 11.1,
+      "captionRightError": -0.40625
+    },
+    {
+      "route": "es/",
+      "width": 1350,
+      "captionFontSize": 10.69,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "es/",
+      "width": 1280,
+      "captionFontSize": 10.69,
+      "captionRightError": 0
+    },
+    {
+      "route": "es/",
+      "width": 1101,
+      "captionFontSize": 10.69,
+      "captionRightError": 0
+    },
+    {
+      "route": "es/",
+      "width": 1024,
+      "captionFontSize": 10.69,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "es/",
+      "width": 768,
+      "captionFontSize": 10.69,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "es/",
+      "width": 390
+    },
+    {
+      "route": "es/",
+      "width": 320
+    },
+    {
+      "route": "about/",
+      "width": 1440,
+      "captionFontSize": 13.03,
+      "captionRightError": -0.40625
+    },
+    {
+      "route": "about/",
+      "width": 1350,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "about/",
+      "width": 1280,
+      "captionFontSize": 12.47,
+      "captionRightError": 0
+    },
+    {
+      "route": "about/",
+      "width": 1101,
+      "captionFontSize": 12.47,
+      "captionRightError": 0
+    },
+    {
+      "route": "about/",
+      "width": 1024,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "about/",
+      "width": 768,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "about/",
+      "width": 390
+    },
+    {
+      "route": "about/",
+      "width": 320
+    },
+    {
+      "route": "contacts/",
+      "width": 1440,
+      "captionFontSize": 13.03,
+      "captionRightError": -0.40625
+    },
+    {
+      "route": "contacts/",
+      "width": 1350,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "contacts/",
+      "width": 1280,
+      "captionFontSize": 12.47,
+      "captionRightError": 0
+    },
+    {
+      "route": "contacts/",
+      "width": 1101,
+      "captionFontSize": 12.47,
+      "captionRightError": 0
+    },
+    {
+      "route": "contacts/",
+      "width": 1024,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "contacts/",
+      "width": 768,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "contacts/",
+      "width": 390
+    },
+    {
+      "route": "contacts/",
+      "width": 320
+    },
+    {
+      "route": "catalog/pozharnye-avtocisterny/",
+      "width": 1440,
+      "captionFontSize": 13.03,
+      "captionRightError": -0.40625
+    },
+    {
+      "route": "catalog/pozharnye-avtocisterny/",
+      "width": 1350,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "catalog/pozharnye-avtocisterny/",
+      "width": 1280,
+      "captionFontSize": 12.47,
+      "captionRightError": 0
+    },
+    {
+      "route": "catalog/pozharnye-avtocisterny/",
+      "width": 1101,
+      "captionFontSize": 12.47,
+      "captionRightError": 0
+    },
+    {
+      "route": "catalog/pozharnye-avtocisterny/",
+      "width": 1024,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "catalog/pozharnye-avtocisterny/",
+      "width": 768,
+      "captionFontSize": 12.47,
+      "captionRightError": 0.984375
+    },
+    {
+      "route": "catalog/pozharnye-avtocisterny/",
+      "width": 390
+    },
+    {
+      "route": "catalog/pozharnye-avtocisterny/",
+      "width": 320
+    }
+  ],
+  "checks": {
+    "filmPlayback": {
+      "width": 1920,
+      "height": 1080,
+      "duration": 536.54
+    },
+    "proposalPreparedMail": true,
+    "originalVerticalLogo": true,
+    "portraitReplacedOnHomepage": true,
+    "captionAlignedWithNaturalSpaces": true,
+    "headerSpacingPreserved": true,
+    "sharedGradientButtons": true,
+    "footerNoticeOnAllTemplates": true,
+    "triangleVideoControl": true
+  },
+  "errors": [],
+  "metadata": {
+    "sourcePages": 459,
+    "htmlPages": 461,
+    "titlesPreserved": 459,
+    "descriptionsPreserved": 459,
+    "noindexPages": 461,
+    "errors": []
+  },
+  "brandSource": "Original vertical vector logo captured from https://prioritetmiass.ru/; path and polygon geometry preserved."
+}
