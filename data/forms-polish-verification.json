@@ -1,0 +1,224 @@
+{
+  "url": "http://127.0.0.1:8781/",
+  "layouts": [
+    {
+      "path": "/",
+      "width": 1440
+    },
+    {
+      "path": "/",
+      "width": 1280
+    },
+    {
+      "path": "/",
+      "width": 1024
+    },
+    {
+      "path": "/",
+      "width": 768
+    },
+    {
+      "path": "/",
+      "width": 390
+    },
+    {
+      "path": "/",
+      "width": 320
+    },
+    {
+      "path": "en/",
+      "width": 1440
+    },
+    {
+      "path": "en/",
+      "width": 1280
+    },
+    {
+      "path": "en/",
+      "width": 1024
+    },
+    {
+      "path": "en/",
+      "width": 768
+    },
+    {
+      "path": "en/",
+      "width": 390
+    },
+    {
+      "path": "en/",
+      "width": 320
+    },
+    {
+      "path": "es/",
+      "width": 1440
+    },
+    {
+      "path": "es/",
+      "width": 1280
+    },
+    {
+      "path": "es/",
+      "width": 1024
+    },
+    {
+      "path": "es/",
+      "width": 768
+    },
+    {
+      "path": "es/",
+      "width": 390
+    },
+    {
+      "path": "es/",
+      "width": 320
+    },
+    {
+      "path": "es/principal/",
+      "width": 1440
+    },
+    {
+      "path": "es/principal/",
+      "width": 1280
+    },
+    {
+      "path": "es/principal/",
+      "width": 1024
+    },
+    {
+      "path": "es/principal/",
+      "width": 768
+    },
+    {
+      "path": "es/principal/",
+      "width": 390
+    },
+    {
+      "path": "es/principal/",
+      "width": 320
+    },
+    {
+      "path": "about/",
+      "width": 1440
+    },
+    {
+      "path": "about/",
+      "width": 1280
+    },
+    {
+      "path": "about/",
+      "width": 1024
+    },
+    {
+      "path": "about/",
+      "width": 768
+    },
+    {
+      "path": "about/",
+      "width": 390
+    },
+    {
+      "path": "about/",
+      "width": 320
+    },
+    {
+      "path": "customers/",
+      "width": 1440
+    },
+    {
+      "path": "customers/",
+      "width": 1280
+    },
+    {
+      "path": "customers/",
+      "width": 1024
+    },
+    {
+      "path": "customers/",
+      "width": 768
+    },
+    {
+      "path": "customers/",
+      "width": 390
+    },
+    {
+      "path": "customers/",
+      "width": 320
+    },
+    {
+      "path": "contacts/",
+      "width": 1440
+    },
+    {
+      "path": "contacts/",
+      "width": 1280
+    },
+    {
+      "path": "contacts/",
+      "width": 1024
+    },
+    {
+      "path": "contacts/",
+      "width": 768
+    },
+    {
+      "path": "contacts/",
+      "width": 390
+    },
+    {
+      "path": "contacts/",
+      "width": 320
+    },
+    {
+      "path": "catalog/",
+      "width": 1440
+    },
+    {
+      "path": "catalog/",
+      "width": 1280
+    },
+    {
+      "path": "catalog/",
+      "width": 1024
+    },
+    {
+      "path": "catalog/",
+      "width": 768
+    },
+    {
+      "path": "catalog/",
+      "width": 390
+    },
+    {
+      "path": "catalog/",
+      "width": 320
+    }
+  ],
+  "checks": {
+    "roundDelayedBackToTop": true,
+    "proposalCallbackValidationAndPreparedMail": true,
+    "inlineProposalValidationAndPreparedMail": true,
+    "fourStageSelectionAndRequest": true,
+    "smallCardHoverShadows": true,
+    "consistentReferenceFormLayout": true,
+    "allSubmitLabelsUpdated": true,
+    "softFieldFocusWithoutOuterRing": true,
+    "requiredPhoneAndConsent": true,
+    "catalogAndHeroWordingUpdated": true,
+    "redMarkingValue": true,
+    "reviewNoteRemoved": true,
+    "blueTurquoiseContactsWithLargerTextAndIcons": true,
+    "topbarIconFramesRemoved": true,
+    "noHorizontalOverflow": true
+  },
+  "errors": [],
+  "metadata": {
+    "sourcePages": 459,
+    "htmlPages": 461,
+    "titlesPreserved": 459,
+    "descriptionsPreserved": 459,
+    "noindexPages": 461,
+    "errors": []
+  },
+  "requestDelivery": "Forms prepare mailto messages for sale@prioritetmiass.ru. The visitor sends the email and adds attachments using their mail application."
+}

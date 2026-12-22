@@ -1,0 +1,75 @@
+/* One field and consent design for callback, proposal and selection forms. */
+.request-dialog{width:min(960px,calc(100% - 40px));max-width:960px;max-height:calc(100dvh - 40px);padding:0;border:0;border-radius:8px;overflow:auto;background:#fff;color:#2d4153}
+.request-dialog::backdrop{background:#07131dcc;backdrop-filter:blur(7px)}
+.request-layout{display:grid;grid-template-columns:310px minmax(0,1fr);align-items:stretch}
+.request-aside{display:flex;flex-direction:column;min-width:0;padding:34px 29px;background:linear-gradient(145deg,#171e24,#10171d);color:#fff}
+.request-brand{color:#ff737f;font-size:10px;line-height:1.6;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.request-aside h2{color:#fff;font-size:33px;line-height:1.17;letter-spacing:-.04em;font-weight:800;margin:0;text-wrap:balance}
+.request-aside .request-aside-intro{font-size:14px;line-height:1.8;color:#c3ced7;margin:19px 0 0}
+.request-aside .quote-context{font-size:12px;line-height:1.7;color:#e3eaf0;padding:10px 0 10px 13px;border:0;border-left:2px solid #bd1421;background:transparent;margin:23px 0 0;overflow-wrap:anywhere}
+.request-call{margin-top:auto;padding-top:25px}
+.request-call>span{display:block;color:#aab8c3;font-size:12px;border-top:1px solid #ffffff20;padding-top:20px}
+.request-call>a{display:block;font-size:23px;font-weight:800;line-height:1.4;letter-spacing:-.035em;color:#fff;margin-top:8px;white-space:nowrap}
+.request-call>small{display:block;color:#99acbb;font-size:11px;line-height:1.8;margin-top:7px}
+.request-panel{padding:46px 34px 30px;min-width:0}
+.request-close-row{height:0;position:sticky;top:0;display:flex;justify-content:flex-end;z-index:5;pointer-events:none}
+.request-close-row>.modal-close{position:static;pointer-events:auto;margin:9px 10px 0 0;flex-shrink:0;width:32px;height:32px;min-height:32px;padding:4px;border:0;border-radius:4px;background:#ffffffed;color:#60768a;box-shadow:none}
+.request-close-row>.modal-close:hover{color:#bd1421;background:#f2f5f8}
+.request-close-row>.modal-close .svg-icon{width:24px;height:24px}
+.request-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 12px}
+.request-field{position:relative;min-width:0}
+.request-field>input,.request-field>textarea{display:block;width:100%;min-width:0;border:1px solid #d2dbe3;border-radius:5px;background:#f3f5f7;color:#2d4256;padding:25px 14px 9px 45px;font:500 15px/1.5 Manrope,Arial,sans-serif;transition:background .15s,border-color .15s;box-shadow:none;outline:none}
+.request-field>input{height:59px}
+.request-field>textarea{height:113px;min-height:113px;resize:vertical;padding-top:28px}
+.request-field>.svg-icon{position:absolute;left:15px;top:20px;width:18px;height:18px;color:#8296a7;pointer-events:none;z-index:1}
+.request-field>label{position:absolute;left:45px;right:11px;top:18px;font-size:14px;font-weight:400;line-height:1.6;color:#6b8093;pointer-events:none;transition:top .15s,font-size .15s,color .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.request-field>label>span{color:#bd1421}
+.request-form .request-field>input:focus,.request-form .request-field>textarea:focus{outline:none;outline-offset:0;box-shadow:none;border-color:#859dac;background:#fff}
+.request-field>input:focus~label,.request-field>input:not(:placeholder-shown)~label,.request-field>textarea:focus~label,.request-field>textarea:not(:placeholder-shown)~label{top:7px;font-size:10px;color:#506c83}
+.request-field:focus-within>.svg-icon{color:#bd1421}
+.request-field>input::placeholder,.request-field>textarea::placeholder{color:transparent}
+.request-field>input:focus::placeholder,.request-field>textarea:focus::placeholder{color:#9aabb8}
+.request-message{grid-column:1/-1}
+.request-field>textarea:placeholder-shown:not(:focus){padding-top:27px}
+.request-attachment{display:flex;align-items:flex-start;gap:14px;padding:15px;border:1px dashed #cbd6df;border-radius:5px;background:#f8fafc;margin-top:15px}
+.request-attachment>.svg-icon{width:23px;height:23px;color:#6e879a;margin-top:2px}
+.request-attachment b{display:block;font-size:12px;font-weight:750;color:#3e586c;line-height:1.5}
+.request-attachment p{font-size:11px;line-height:1.7;color:#7a8fa1;margin-top:3px}
+.request-submit{width:100%;font-size:15px;font-weight:800;line-height:1.4;min-height:54px;gap:15px;margin-top:16px;justify-content:center}
+.request-submit .svg-icon{width:19px;height:19px}
+.request-consent{display:flex;align-items:flex-start;gap:11px;margin-top:17px;font-size:11px;line-height:1.75;color:#657d90;cursor:pointer}
+.request-consent>input{width:19px;height:19px;margin:2px 0 0;accent-color:#bd1421;flex-shrink:0;cursor:pointer}
+.request-consent a{color:#526f86;text-decoration:underline;text-underline-offset:3px}
+.request-mail-note{font-size:10px;line-height:1.8;color:#8798a7;margin-top:13px}
+.request-form .form-status{font-size:12px;line-height:1.8;margin-top:18px;padding:16px;border:1px solid #b8d7ce;border-radius:5px;background:#eef8f4;color:#2c6555}
+.request-form .form-status a{color:#1b6658;text-decoration:underline}
+.home-offer .home-inquiry{padding:34px;align-self:start;box-shadow:0 12px 35px #58152918}
+.home-inquiry .request-submit{font-size:14px}
+.home-inquiry .request-mail-note{font-size:10px!important;line-height:1.8}
+.home-quiz .request-fields{margin-top:18px}
+.home-quiz .home-quiz-nav>.request-submit{width:auto;min-width:190px;min-height:50px;font-size:13px;margin-top:0}
+.home-quiz .quiz-request-footer{margin-top:2px}
+.home-quiz .quiz-request-footer .request-mail-note{font-size:10px}
+/* Field focus uses a thin border and a color change, without the previous outer ring. */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):focus-visible,select:focus-visible,textarea:focus-visible{outline:none;outline-offset:0;box-shadow:none;border-color:#859dac}
+input[type=checkbox]:focus-visible,input[type=radio]:focus-visible,input[type=range]:focus-visible{outline:2px solid #2687a7;outline-offset:3px}
+@media(max-width:1000px){.request-layout{grid-template-columns:275px minmax(0,1fr)}.request-aside{padding:30px 25px}.request-aside h2{font-size:30px}.request-panel{padding:45px 28px 28px}.request-call>a{font-size:22px}}
+@media(max-width:760px){
+ .request-dialog{width:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:7px}
+ .request-layout{grid-template-columns:minmax(0,1fr)}.request-aside{padding:27px 26px 24px}.request-brand{font-size:9px;margin-bottom:15px;padding-right:25px}.request-aside h2{font-size:30px;max-width:410px;padding-right:22px}.request-aside .request-aside-intro{font-size:13px;line-height:1.75;margin-top:16px;max-width:530px}.request-aside .quote-context{margin-top:17px;padding-top:8px;padding-bottom:8px;font-size:11px}
+ .request-call{padding-top:19px}.request-call>span{padding-top:16px;font-size:11px}.request-call>a{font-size:24px;margin-top:5px}.request-call>small{font-size:10px;margin-top:4px}.request-panel{padding:26px}
+ .request-fields{gap:12px}.request-field>input,.request-field>textarea{font-size:16px}.request-field>label{font-size:13px}.request-consent{font-size:10px;gap:10px}.request-mail-note{font-size:10px}.request-attachment{padding:14px}.request-attachment p{font-size:10px}.request-submit{font-size:14px;min-height:51px}
+ .home-offer .home-inquiry{padding:26px 24px}.home-quiz .home-quiz-nav>.request-submit{font-size:12px;min-width:170px;min-height:48px}
+}
+@media(max-width:500px){.request-fields{grid-template-columns:minmax(0,1fr)}.request-message{grid-column:1}.request-aside h2{font-size:29px}.request-panel{padding:24px}.request-dialog[data-mode=callback] .request-call>small{line-height:1.65}.request-attachment b{font-size:11px}.request-field>label{left:43px}.request-field>input,.request-field>textarea{padding-left:43px}}
+@media(max-width:360px){.request-aside{padding:25px 22px 22px}.request-aside h2{font-size:27px}.request-panel{padding:22px}.request-field>label{font-size:12px}.request-attachment{gap:11px;padding:13px}.request-consent{font-size:9px}.home-offer .home-inquiry{padding:24px 20px}.home-quiz .home-quiz-nav>.request-submit{min-width:145px;font-size:11px;padding:12px}}
+@media(prefers-reduced-motion:reduce){.request-field>input,.request-field>textarea,.request-field>label{transition:none}}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #2687a7;outline-offset:3px}
+.request-panel>.request-form{width:100%;min-width:0}
+.request-dialog[data-mode=callback] .request-panel{display:flex;align-items:center}
+.request-dialog[data-mode=callback] .request-aside{padding-top:28px;padding-bottom:28px}
+.request-dialog[data-mode=callback] .request-brand{margin-bottom:14px}
+.request-dialog[data-mode=callback] .request-aside h2{font-size:30px;line-height:1.15}
+.request-dialog[data-mode=callback] .request-call{padding-top:18px}
+.request-dialog[data-mode=callback] .request-call>span{padding-top:16px}
+.request-dialog[data-mode=callback] .request-call>small{line-height:1.6}

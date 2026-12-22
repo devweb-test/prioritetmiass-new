@@ -83,6 +83,7 @@
     $('#quiz-back').disabled = step === 0;
     $('#quiz-next').hidden = step === lastStep;
     $('#quiz-submit').hidden = step !== lastStep;
+    $('.quiz-request-footer', quiz).hidden = step !== lastStep;
     $('.home-quiz-error').hidden = true;
     if (focus) { const legend = $('legend', steps[step]); legend.tabIndex = -1; legend.focus({ preventScroll: true }); quiz.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
   };

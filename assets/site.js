@@ -5,9 +5,17 @@
   const menu = $('#main-nav');
   const toggle = $('.menu-toggle');
   const header = $('.site-header');
+  const backTop = $('.back-top');
+  if (backTop) backTop.hidden = false;
   let headerFramePending = false;
   const syncHeaderScroll = () => {
     header?.classList.toggle('is-scrolled', window.scrollY > 40);
+    if (backTop) {
+      const visible = window.scrollY > 600;
+      backTop.classList.toggle('is-visible', visible);
+      backTop.setAttribute('aria-hidden', String(!visible));
+      backTop.tabIndex = visible ? 0 : -1;
+    }
     headerFramePending = false;
   };
   window.addEventListener('scroll', () => {
@@ -66,7 +74,18 @@
   };
   $$('[data-quote]').forEach(button => button.addEventListener('click', () => {
     closeMobile();
-    $('#quote-context').textContent = button.dataset.quote;
+    const callback = button.dataset.quoteMode === 'callback' || /звонок/i.test(button.dataset.quote);
+    quote.dataset.mode = callback ? 'callback' : 'proposal';
+    $('#quote-title').textContent = callback ? quote.dataset.titleCallback : quote.dataset.titleProposal;
+    $('#quote-intro').textContent = callback ? quote.dataset.introCallback : quote.dataset.introProposal;
+    const context = $('#quote-context');
+    context.textContent = button.dataset.quote;
+    context.hidden = callback || ['Общий запрос', 'Коммерческое предложение'].includes(button.dataset.quote);
+    $$('[data-request-extra]', quote).forEach(panel => {
+      panel.hidden = callback;
+      $$('input,textarea', panel).forEach(field => field.disabled = callback);
+    });
+    $('#quote-phone').setCustomValidity('');
     $('.quote-form .form-status').hidden = true;
     showDialog(quote);
   }));
@@ -90,22 +109,26 @@
   $('.quote-form')?.addEventListener('submit', event => {
     event.preventDefault();
     const form = event.currentTarget;
+    const phone = $('input[name=phone]', form);
+    const digits = phone.value.replace(/\D/g, '');
+    phone.setCustomValidity(digits.length >= 7 && digits.length <= 15 && /^[+()\d\s.\-]+$/u.test(phone.value) ? '' : quote.dataset.phoneError);
     if (!form.reportValidity()) return;
     const fields = new FormData(form);
     const context = $('#quote-context').textContent;
     const subject = `Запрос: ${context}`;
-    const body = `Добрый день!\n\n${context}\n\nИмя: ${fields.get('name')}\nТелефон: ${fields.get('phone')}\nEmail: ${fields.get('email') || 'Не указан'}\n\n${fields.get('message') || ''}\n\nСтраница: ${location.href}`;
+    const body = `Добрый день!\n\n${context}\n\nИмя: ${fields.get('name') || '—'}\nТелефон: ${fields.get('phone')}\nEmail: ${fields.get('email') || 'Не указан'}\n\n${fields.get('message') || ''}\n\nСтраница: ${location.href}`;
     const mailto = `mailto:sale@prioritetmiass.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     const status = $('.form-status', form);
-    status.replaceChildren(document.createTextNode('Письмо подготовлено. Отправьте его из вашей почтовой программы. Если она не открылась, '));
+    status.replaceChildren(document.createTextNode(quote.dataset.prepared + ' '));
     const retry = document.createElement('a');
     retry.href = mailto;
-    retry.textContent = 'откройте письмо ещё раз';
+    retry.textContent = quote.dataset.retry;
     retry.style.textDecoration = 'underline';
-    status.append(retry, document.createTextNode(' или позвоните 8 800 333 88 96.'));
+    status.append(retry);
     status.hidden = false;
     location.href = mailto;
   });
+  $('#quote-phone')?.addEventListener('input', event => event.currentTarget.setCustomValidity(''));
   const categories = $('#catalog-categories');
   if (categories) {
     const controls = $('.category-scroll-controls', categories.parentElement);

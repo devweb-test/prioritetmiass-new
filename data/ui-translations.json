@@ -1204,8 +1204,8 @@
     "Especificación técnica"
   ],
   "Задача и пожелания": [
-    "Your task and requirements",
-    "Su necesidad y requisitos"
+    "Your needs and requirements",
+    "Sus necesidades y requisitos"
   ],
   "Тип техники, шасси, объём цистерны, сроки…": [
     "Vehicle type, chassis, tank capacity, timing…",
@@ -1602,5 +1602,137 @@
   "Комплексный ремонт и сервис": [
     "Repair and service",
     "Reparación y mantenimiento"
+  ],
+  "Каталог продукции": [
+    "Product catalog",
+    "Catálogo de productos"
+  ],
+  "Выбрать автомобиль": [
+    "Choose a vehicle",
+    "Elegir vehículo"
+  ],
+  "Открыть каталог": [
+    "Open the catalog",
+    "Abrir catálogo"
+  ],
+  "Отправить заявку": [
+    "Submit a request",
+    "Enviar solicitud"
+  ],
+  "Ваше имя": [
+    "Your name",
+    "Su nombre"
+  ],
+  "Как к вам обращаться": [
+    "How should we address you?",
+    "¿Cómo debemos dirigirnos a usted?"
+  ],
+  "Техника, комплектация, сроки и другие пожелания": [
+    "Vehicle, equipment, timing and other requirements",
+    "Vehículo, equipamiento, plazos y otros requisitos"
+  ],
+  "Соглашаюсь на обработку персональных данных на условиях": [
+    "I agree to the processing of my personal data under the",
+    "Acepto el tratamiento de mis datos personales según la"
+  ],
+  "политики конфиденциальности": [
+    "privacy policy",
+    "política de privacidad"
+  ],
+  "Есть техническое задание?": [
+    "Have a technical specification?",
+    "¿Tiene especificaciones técnicas?"
+  ],
+  "Добавьте документ или фотографии к письму в почтовой программе.": [
+    "Attach the document or photos to the email in your mail app.",
+    "Adjunte el documento o las fotografías al correo en su aplicación de correo."
+  ],
+  "Откроется почтовая программа. Отправьте подготовленное письмо, чтобы мы получили заявку.": [
+    "Your mail app will open. Send the prepared email so we receive your request.",
+    "Se abrirá su aplicación de correo. Envíe el mensaje preparado para que recibamos su solicitud."
+  ],
+  "Подготовим расчёт для вашей задачи": [
+    "A tailored quote for your project",
+    "Una propuesta adaptada a su proyecto"
+  ],
+  "Свяжемся с вами": [
+    "We will call you",
+    "Le llamaremos"
+  ],
+  "Оставьте контакты и опишите задачу. Специалист уточнит исполнение, стоимость и сроки поставки.": [
+    "Leave your contact details and describe your needs. Our specialist will discuss the specification, price and delivery timing.",
+    "Deje sus datos y describa sus necesidades. Nuestro especialista concretará la configuración, el precio y los plazos de entrega."
+  ],
+  "Укажите номер телефона. Позвоним в рабочее время и ответим на ваши вопросы.": [
+    "Leave your phone number. We will call during business hours and answer your questions.",
+    "Deje su número de teléfono. Le llamaremos en horario laboral para responder a sus preguntas."
+  ],
+  "Письмо с заявкой подготовлено. Отправьте его из вашей почтовой программы.": [
+    "Your request email is ready. Send it from your mail app.",
+    "El correo con su solicitud está preparado. Envíelo desde su aplicación de correo."
+  ],
+  "Открыть письмо ещё раз": [
+    "Open the email again",
+    "Abrir el correo de nuevo"
+  ],
+  "Завод пожарной техники «Приоритет»": [
+    "Prioritet fire vehicle factory",
+    "Fábrica de vehículos de bomberos Prioritet"
+  ],
+  "Можно позвонить напрямую": [
+    "You can call us directly",
+    "También puede llamarnos directamente"
+  ],
+  "Рассчитаем предложение под вашу задачу": [
+    "Get a quote tailored to your needs",
+    "Reciba una oferta adaptada a sus necesidades"
+  ],
+  "Оставьте номер телефона — уточним выбранные параметры и согласуем расчёт.": [
+    "Leave your phone number so we can clarify the selected options and discuss a quote.",
+    "Deje su teléfono para concretar los parámetros elegidos y acordar una propuesta."
+  ],
+  "Завод и отдел продаж": [
+    "Factory and sales team",
+    "Fábrica y equipo comercial"
+  ],
+  "Свяжитесь с «Приоритетом»": [
+    "Get in touch with Prioritet",
+    "Contacte con Prioritet"
+  ],
+  "Контакты всех отделов": [
+    "All department contacts",
+    "Contactos de todos los departamentos"
+  ],
+  "Адрес предприятия": [
+    "Factory address",
+    "Dirección de la fábrica"
+  ],
+  "Звонок по России бесплатный": [
+    "Free calls within Russia",
+    "Llamada gratuita en Rusia"
+  ],
+  "Подбор и поставка техники": [
+    "Vehicle selection and delivery",
+    "Selección y entrega de vehículos"
+  ],
+  "Поможем выбрать исполнение, рассчитать стоимость и согласовать поставку.": [
+    "We will help select the specification, calculate the price and arrange delivery.",
+    "Le ayudaremos a elegir la configuración, calcular el precio y acordar la entrega."
+  ],
+  "Проложить маршрут": [
+    "Get directions",
+    "Cómo llegar"
+  ],
+  "Позвоним вам": [
+    "We will call you",
+    "Le llamaremos"
+  ],
+  "Оставьте номер — специалист перезвонит в рабочее время.": [
+    "Leave your number and a specialist will call during business hours.",
+    "Deje su número y un especialista le llamará en horario laboral."
+  ],
+  "Контакты для ответа": [
+    "Contact details for our reply",
+    "Datos de contacto para responderle"
   ]
 }

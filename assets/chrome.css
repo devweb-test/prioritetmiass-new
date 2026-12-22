@@ -130,3 +130,15 @@ html[lang=es] .header-phone .phone-caption{font-size:11.1px}
 @media(prefers-reduced-motion:reduce){.category-scroll-btn{transition:none}}
 /* A tall filter panel scrolls with the page so its consultation button stays reachable. */
 .filters.filters-too-tall{position:static}
+
+/* Contact icons in the top strip have no framing. */
+.topbar-hours>.svg-icon,.topbar-address>.svg-icon,.topbar-email>.svg-icon{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;width:22px;height:22px}
+/* The return control is visible only after scrolling beyond the opening screen. */
+.back-top{width:55px;height:55px;right:24px;bottom:25px;border:0;border-radius:50%;background:linear-gradient(135deg,#bd1421,#e53750);color:#fff;box-shadow:0 6px 19px #8c0c333a;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility .2s}
+.back-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.back-top:hover{background:linear-gradient(135deg,#a90e21,#d32343);box-shadow:0 8px 24px #8c0c3345}
+.back-top .svg-icon{width:24px;height:24px;stroke-width:2}
+.identity-card,.document-card{transition:box-shadow .2s,border-color .2s}
+.identity-card:hover,.document-card:hover{box-shadow:0 8px 23px #18354813}
+@media(max-width:700px){.back-top{width:47px;height:47px;right:16px;bottom:91px}.back-top .svg-icon{width:22px;height:22px}.topbar-hours>.svg-icon{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.back-top,.identity-card,.document-card{transition:none}}
