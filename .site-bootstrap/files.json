@@ -1,0 +1,107 @@
+[
+  {
+    "path": "README.md",
+    "sha": "2a351cd38873f4f34e0fd8aa09ee5cb4c4242ebb",
+    "size": 9187
+  },
+  {
+    "path": "assets/home.css",
+    "sha": "841cd435165fe3c96b1b9562428d2e01e012db1d",
+    "size": 55748
+  },
+  {
+    "path": "assets/home.js",
+    "sha": "5cf353c797d8e1104248e3b7496acf475e3397cd",
+    "size": 9526
+  },
+  {
+    "path": "data/home-browser-verification.json",
+    "sha": "e127c0c51083e51535fac7f068bc75bd9b7debf2",
+    "size": 2244
+  },
+  {
+    "path": "data/ui-translations.json",
+    "sha": "4af4c65a847fda4f9244d5f7aa84eb1399b17a91",
+    "size": 57751
+  },
+  {
+    "path": "en/index.html",
+    "sha": "4a006add73d4e3060581bd37af788fac2e6c9014",
+    "size": 174859
+  },
+  {
+    "path": "es/index.html",
+    "sha": "9ca7f7f1ed48d9e47c314554ce1683770677b471",
+    "size": 177188
+  },
+  {
+    "path": "es/principal/index.html",
+    "sha": "fa6feb9726511076cb2b573171b039e77b35667c",
+    "size": 178851
+  },
+  {
+    "path": "index.html",
+    "sha": "82aaa1b4cc9ea6a2e913e06f0e1cd7ed65f153cd",
+    "size": 184127
+  },
+  {
+    "path": "preview/home-clients.jpg",
+    "sha": "bd6ebc592e0276cc3f788e8751a5586cf6bb1839",
+    "size": 51685
+  },
+  {
+    "path": "preview/home-desktop.jpg",
+    "sha": "dd48af77643e52036acf62aa3c1276dc1d673fb2",
+    "size": 261898
+  },
+  {
+    "path": "preview/home-full.jpg",
+    "sha": "1aeb70ad7c1977286d951f7ca324ef09e096c1e5",
+    "size": 1482442
+  },
+  {
+    "path": "preview/home-lineup-mobile.jpg",
+    "sha": "535d9213c6bef0d8f8f193d3240940a4ed1e392b",
+    "size": 120887
+  },
+  {
+    "path": "preview/home-lineup.jpg",
+    "sha": "9534f04941e1f9bc574f9fc79c5e95a1de46c1c7",
+    "size": 157087
+  },
+  {
+    "path": "preview/home-mobile.jpg",
+    "sha": "41ea9dd6d70b76156658f6a18df4df3c7bd9dd3f",
+    "size": 73384
+  },
+  {
+    "path": "preview/home-partners.jpg",
+    "sha": "df51e0443b35577d4efc1b13ee9ea0850b87dff2",
+    "size": 58116
+  },
+  {
+    "path": "preview/home-quiz-band-mobile.jpg",
+    "sha": "e19150adf7c90f6af2af5f3e2e3c79cb0939d6d0",
+    "size": 84381
+  },
+  {
+    "path": "preview/home-quiz-band.jpg",
+    "sha": "fdb6bdbf79b586b799c814f39e66bb4370b949e2",
+    "size": 106600
+  },
+  {
+    "path": "preview/home-quiz-parameters.jpg",
+    "sha": "2586bb9878932c40bea6601ecda97b088b3cdeb1",
+    "size": 118080
+  },
+  {
+    "path": "scripts/build.py",
+    "sha": "9ce5071dc5bb39377a4880849d367144cb50cfe4",
+    "size": 58427
+  },
+  {
+    "path": "scripts/home_sections.py",
+    "sha": "2132f3877376d8fcb956da03b72edca28aa3730e",
+    "size": 32070
+  }
+]
