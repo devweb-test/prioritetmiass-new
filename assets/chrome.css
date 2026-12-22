@@ -236,5 +236,5 @@ nav.breadcrumbs{display:block;padding-top:22px;padding-bottom:22px;white-space:n
  .mobile-bottom-link.is-active{background:#fcf0f2;color:#bd1421}
  .mobile-bottom-link:active{background:#f1f4f7}
  .back-top{bottom:calc(var(--mobile-nav-space) + 16px)}
- .site-header .main-nav{max-height:calc(100dvh - 80px - var(--mobile-nav-space))}
+ .site-header .main-nav{max-height:calc(100dvh - 115px - var(--mobile-nav-space))}
 }
