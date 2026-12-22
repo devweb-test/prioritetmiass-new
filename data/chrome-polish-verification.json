@@ -1,0 +1,192 @@
+{
+  "url": "http://127.0.0.1:8781/",
+  "layouts": [
+    {
+      "path": "/",
+      "width": 1440
+    },
+    {
+      "path": "/",
+      "width": 1280
+    },
+    {
+      "path": "/",
+      "width": 1101
+    },
+    {
+      "path": "/",
+      "width": 1024
+    },
+    {
+      "path": "/",
+      "width": 768
+    },
+    {
+      "path": "/",
+      "width": 390
+    },
+    {
+      "path": "/",
+      "width": 320
+    },
+    {
+      "path": "en/",
+      "width": 1440
+    },
+    {
+      "path": "en/",
+      "width": 1280
+    },
+    {
+      "path": "en/",
+      "width": 1101
+    },
+    {
+      "path": "en/",
+      "width": 1024
+    },
+    {
+      "path": "en/",
+      "width": 768
+    },
+    {
+      "path": "en/",
+      "width": 390
+    },
+    {
+      "path": "en/",
+      "width": 320
+    },
+    {
+      "path": "es/",
+      "width": 1440
+    },
+    {
+      "path": "es/",
+      "width": 1280
+    },
+    {
+      "path": "es/",
+      "width": 1101
+    },
+    {
+      "path": "es/",
+      "width": 1024
+    },
+    {
+      "path": "es/",
+      "width": 768
+    },
+    {
+      "path": "es/",
+      "width": 390
+    },
+    {
+      "path": "es/",
+      "width": 320
+    },
+    {
+      "path": "contacts/",
+      "width": 1440
+    },
+    {
+      "path": "contacts/",
+      "width": 1280
+    },
+    {
+      "path": "contacts/",
+      "width": 1101
+    },
+    {
+      "path": "contacts/",
+      "width": 1024
+    },
+    {
+      "path": "contacts/",
+      "width": 768
+    },
+    {
+      "path": "contacts/",
+      "width": 390
+    },
+    {
+      "path": "contacts/",
+      "width": 320
+    },
+    {
+      "path": "about/",
+      "width": 1440
+    },
+    {
+      "path": "about/",
+      "width": 1280
+    },
+    {
+      "path": "about/",
+      "width": 1101
+    },
+    {
+      "path": "about/",
+      "width": 1024
+    },
+    {
+      "path": "about/",
+      "width": 768
+    },
+    {
+      "path": "about/",
+      "width": 390
+    },
+    {
+      "path": "about/",
+      "width": 320
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 1440
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 1280
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 1101
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 1024
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 768
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 390
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 320
+    }
+  ],
+  "checks": {
+    "filmPlayback": {
+      "width": 1920,
+      "height": 1080,
+      "duration": 536.54
+    },
+    "categoryNumbersRemoved": true,
+    "compactFilmLayout": true,
+    "headerTextColor": true,
+    "brightCallback": true,
+    "svgLanguageFlags": true,
+    "visibleContactIcons": true,
+    "greenDotAndPhoneCaptionAligned": true,
+    "heroTextGradient": true,
+    "lightMenuCardsWithoutDashes": true,
+    "menuArrows": true,
+    "scrolledBlurPreserved": true
+  },
+  "errors": []
+}
