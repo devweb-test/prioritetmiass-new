@@ -1,0 +1,59 @@
+{
+  "layouts": [
+    {
+      "width": 1440,
+      "mode": "proposal"
+    },
+    {
+      "width": 1440,
+      "mode": "callback"
+    },
+    {
+      "width": 1017,
+      "mode": "proposal"
+    },
+    {
+      "width": 1017,
+      "mode": "callback"
+    },
+    {
+      "width": 768,
+      "mode": "proposal"
+    },
+    {
+      "width": 768,
+      "mode": "callback"
+    },
+    {
+      "width": 390,
+      "mode": "proposal"
+    },
+    {
+      "width": 390,
+      "mode": "callback"
+    },
+    {
+      "width": 320,
+      "mode": "proposal"
+    },
+    {
+      "width": 320,
+      "mode": "callback"
+    }
+  ],
+  "transparentDialogBackdropLayer": true,
+  "whiteFieldPanel": true,
+  "brandGradientMatchesProcess": true,
+  "contactPalettePreserved": true,
+  "mobileCloseAvailable": true,
+  "phoneAndConsentValid": true,
+  "errors": [],
+  "metadata": {
+    "sourcePages": 459,
+    "htmlPages": 461,
+    "titlesPreserved": 459,
+    "descriptionsPreserved": 459,
+    "noindexPages": 461,
+    "errors": []
+  }
+}

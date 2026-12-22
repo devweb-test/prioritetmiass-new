@@ -1,17 +1,17 @@
 /* One field and consent design for callback, proposal and selection forms. */
-.request-dialog{width:min(960px,calc(100% - 40px));max-width:960px;max-height:calc(100dvh - 40px);padding:0;border:0;border-radius:8px;overflow:auto;background:#fff;color:#2d4153}
+.request-dialog{width:min(960px,calc(100% - 40px));max-width:960px;max-height:calc(100dvh - 40px);padding:0;border:0;border-radius:8px;overflow:auto;background:transparent;color:#2d4153;outline:none}
 .request-dialog::backdrop{background:#07131dcc;backdrop-filter:blur(7px)}
-.request-layout{display:grid;grid-template-columns:310px minmax(0,1fr);align-items:stretch}
-.request-aside{display:flex;flex-direction:column;min-width:0;padding:34px 29px;background:linear-gradient(145deg,#171e24,#10171d);color:#fff}
-.request-brand{color:#ff737f;font-size:10px;line-height:1.6;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.request-layout{background:transparent;display:grid;grid-template-columns:310px minmax(0,1fr);align-items:stretch}
+.request-aside{display:flex;flex-direction:column;min-width:0;padding:34px 29px;background:linear-gradient(#0000000c,#0000000c),var(--brand-surface-gradient);color:#fff}
+.request-brand{color:#ffe8ef;font-size:10px;line-height:1.6;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
 .request-aside h2{color:#fff;font-size:33px;line-height:1.17;letter-spacing:-.04em;font-weight:800;margin:0;text-wrap:balance}
-.request-aside .request-aside-intro{font-size:14px;line-height:1.8;color:#c3ced7;margin:19px 0 0}
-.request-aside .quote-context{font-size:12px;line-height:1.7;color:#e3eaf0;padding:10px 0 10px 13px;border:0;border-left:2px solid #bd1421;background:transparent;margin:23px 0 0;overflow-wrap:anywhere}
+.request-aside .request-aside-intro{font-size:14px;line-height:1.8;color:#fff;margin:19px 0 0}
+.request-aside .quote-context{font-size:12px;line-height:1.7;color:#fff;padding:10px 0 10px 13px;border:0;border-left:2px solid #ffffff80;background:transparent;margin:23px 0 0;overflow-wrap:anywhere}
 .request-call{margin-top:auto;padding-top:25px}
-.request-call>span{display:block;color:#aab8c3;font-size:12px;border-top:1px solid #ffffff20;padding-top:20px}
+.request-call>span{display:block;color:#fff;font-size:12px;border-top:1px solid #ffffff38;padding-top:20px}
 .request-call>a{display:block;font-size:23px;font-weight:800;line-height:1.4;letter-spacing:-.035em;color:#fff;margin-top:8px;white-space:nowrap}
-.request-call>small{display:block;color:#99acbb;font-size:11px;line-height:1.8;margin-top:7px}
-.request-panel{padding:46px 34px 30px;min-width:0}
+.request-call>small{display:block;color:#fff;font-size:11px;line-height:1.8;margin-top:7px}
+.request-panel{background:#fff;padding:46px 34px 30px;min-width:0}
 .request-close-row{height:0;position:sticky;top:0;display:flex;justify-content:flex-end;z-index:5;pointer-events:none}
 .request-close-row>.modal-close{position:static;pointer-events:auto;margin:9px 10px 0 0;flex-shrink:0;width:32px;height:32px;min-height:32px;padding:4px;border:0;border-radius:4px;background:#ffffffed;color:#60768a;box-shadow:none}
 .request-close-row>.modal-close:hover{color:#bd1421;background:#f2f5f8}
