@@ -1,0 +1,83 @@
+{
+  "url": "http://127.0.0.1:8781/",
+  "sourceDimensions": [
+    2400,
+    1086
+  ],
+  "originalBytesPreserved": true,
+  "layouts": [
+    {
+      "path": "/",
+      "width": 1440,
+      "dpr": 1,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "/",
+      "width": 1920,
+      "dpr": 2,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "dpr": 3,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "/",
+      "width": 320,
+      "dpr": 1,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "en/",
+      "width": 1440,
+      "dpr": 1,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "en/",
+      "width": 1920,
+      "dpr": 2,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "en/",
+      "width": 390,
+      "dpr": 3,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "en/",
+      "width": 320,
+      "dpr": 1,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "es/",
+      "width": 1440,
+      "dpr": 1,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "es/",
+      "width": 1920,
+      "dpr": 2,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "es/",
+      "width": 390,
+      "dpr": 3,
+      "loadedImageWidth": 2400
+    },
+    {
+      "path": "es/",
+      "width": 320,
+      "dpr": 1,
+      "loadedImageWidth": 2400
+    }
+  ],
+  "errors": []
+}
