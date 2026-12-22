@@ -225,7 +225,9 @@ class Content:
         location = (f'<article class="contact-location"><iframe src="{embed}" title="{self.t("Расположение завода «Приоритет»")}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
                     f'<div><span class="contact-card-icon">{self.icon("pin")}</span><h3>ООО «Приоритет»</h3><p>{self.t("Миасс, улица 8 Марта, 4")}</p><a class="contact-route" href="{route}" target="_blank" rel="noopener">{self.t("Построить маршрут")}{self.icon("arrow-up-right")}</a></div></article>')
         departments = ''.join(f'<article class="contact-department"><span class="contact-card-icon">{self.icon(ic)}</span><h3>{self.t(title)}</h3>{self.mail(email)}</article>' for ic,title,email in [('people','Отдел маркетинга','sale@prioritetmiass.ru'),('truck','Отдел снабжения','sn@prioritetmiass.ru'),('mail','Общие вопросы','support@prioritetmiass.ru')])
-        people = ''.join(f'<article class="contact-person"><span class="contact-card-icon">{self.icon("people")}</span><h3>{self.t(name)}</h3>{self.mail(email)}</article>' for name,email in [('Александр Пилипенко','pilipenko@prioritetmiass.ru'),('Ливенцев Антон','livencev@prioritetmiass.ru'),('Татьяна Патрашкина','patrashkina@prioritetmiass.ru'),('Игорь Князев','knyazev@prioritetmiass.ru')])
+        people = ''
+        for i,(name,email) in enumerate([('Александр Пилипенко','pilipenko@prioritetmiass.ru'),('Ливенцев Антон','livencev@prioritetmiass.ru'),('Татьяна Патрашкина','patrashkina@prioritetmiass.ru'),('Игорь Князев','knyazev@prioritetmiass.ru')],1):
+            people += (f'<article class="contact-person contact-specialist"><div class="specialist-portrait">{self.img("@contact-portrait-"+str(i),self.c["tr"]("Иллюстративный портрет, созданный ИИ"))}</div><div class="specialist-copy"><span class="specialist-role">{self.icon("people")}{self.t("Отдел маркетинга")}</span><h3>{self.t(name)}</h3>{self.mail(email)}</div></article>')
         opportunities=''
         for ic,kicker,title,description,subject,form_title,label,hint,attach in [
             ('career','Карьера','Стать частью команды','Расскажите о вашем опыте и направлении, в котором хотите работать.','Карьера: хочу стать частью команды «Приоритет»','Обсудим работу в «Приоритете»','Опыт и направление работы','Профессия, опыт, интересующее направление','Хотите приложить резюме?'),
@@ -234,7 +236,7 @@ class Content:
                               f'<button type="button" class="btn" data-quote="{self.e(subject)}" data-quote-mode="proposal" data-quote-title="{self.t(form_title)}" data-quote-intro="{self.t(description)}" data-quote-message-label="{self.t(label)}" data-quote-message-hint="{self.t(hint)}" data-quote-attachment-title="{self.t(attach)}">{self.t("Отправить заявку")}{self.icon("arrow-right")}</button></article>')
         return (f'<div class="contacts-page"><div class="wrap">{hotline}<div class="contact-overview"><div class="contact-details-grid">{cards}</div>{location}</div></div>'
                 + self.section('contact-departments','Свяжитесь с нужным отделом',f'<div class="contact-departments-grid">{departments}</div>','contact-departments-section','Прямые контакты')
-                + self.section('marketing-team','Контакты специалистов отдела маркетинга',f'<div class="contact-team-grid">{people}</div>','contact-team-section','Обсудим вашу задачу')
+                + self.section('marketing-team','Контакты специалистов отдела маркетинга',f'<p class="team-image-note">{self.t("Портреты созданы ИИ для макета и не передают внешность сотрудников.")}</p><div class="contact-team-grid">{people}</div>','contact-team-section','Обсудим вашу задачу')
                 + self.section('career-and-dealers','Присоединяйтесь к «Приоритету»',f'<div class="contact-opportunities">{opportunities}</div>','contact-opportunities-section','Карьера и сотрудничество') + '</div>')
 
 

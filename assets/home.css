@@ -100,3 +100,12 @@
 @media(max-width:700px){.home-contact-cards>article{padding:27px 25px}.home-contact-cards>article>span{font-size:12px}.home-contact-cards h3{font-size:26px}.home-contact-cards h3>a{font-size:23px}.home-contact-cards>article>p{font-size:14px}.home-contact-cards>article>a.home-contact-phone{font-size:29px;gap:11px}.home-contact-cards>article>a.home-contact-detail{font-size:16px;gap:11px}.home-contact-cards small{font-size:11px;margin-left:34px}.home-contact-cards .home-contact-hours{font-size:13px}.home-contact-callback{font-size:13px}.home-map-link{font-size:12px}.home-map-link>a{font-size:11px}}
 @media(max-width:360px){.home-contact-cards>article{padding:25px 22px}.home-contact-cards h3{font-size:24px}.home-contact-cards h3>a{font-size:20px;gap:10px}.home-contact-cards>article>a.home-contact-phone{font-size:25px}.home-contact-cards>article>a.home-contact-detail{font-size:14px}.home-contact-cards>article>p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.home-company-card,.home-document{transition:none}}
+
+/* Press-center cards use the same component as the home news section. */
+.press-page .press-news{padding-top:0;padding-bottom:70px;background:transparent}
+.press-news-toolbar{display:flex;align-items:center;gap:12px;padding:0 0 22px;margin-bottom:26px;border-bottom:1px solid #dfe5ec;font-size:14px;color:#748694}
+.press-news-toolbar>b{display:inline-grid;place-items:center;min-width:35px;height:28px;padding:0 9px;border-radius:5px;background:#f8e6eb;color:#ad1935;font-size:12px}
+.press-news .pagination-more{display:flex;align-items:center;flex-direction:column;gap:17px;margin-top:38px}
+.press-news #news-shown{font-size:12px;color:#7a8b99}
+.press-news .pagination-more>.btn{min-width:270px}
+@media(max-width:700px){.press-page .press-news{padding-bottom:45px}.press-news-toolbar{font-size:12px;padding-bottom:18px;margin-bottom:22px}.press-news .pagination-more{margin-top:27px}}

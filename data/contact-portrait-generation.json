@@ -1,0 +1,31 @@
+{
+  "mode": "built-in image_gen",
+  "purpose": "Illustrative portraits for a website mockup, not photographs of named staff",
+  "processing": "WebP encoding at quality 95, original dimensions retained, no further visual edits",
+  "images": [
+    {
+      "key": "contact-portrait-1",
+      "file": "assets/contact-portrait-1.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: illustrative business portrait for a fire-vehicle manufacturer's marketing contact card, part of a coherent four-portrait website set. Generate one fictional adult professional, not an actual named employee and not a celebrity. Natural high-quality editorial photograph, believable skin texture, calm approachable expression, direct gaze, head and shoulders to mid chest, centered with generous space around hair and shoulders, vertical 4:5 composition. Soft daylight from a large window, restrained charcoal and cool gray palette, subtle muted-red accents in a softly blurred modern industrial-company office background. Plain professional clothing. No brand marks, logos, text, badges, watermark, extra people or props. The portrait will be explicitly labelled on the website as AI illustration; do not imply any real person's identity. Subject: fictional man approximately 42 years old, short dark brown hair with a little gray at the temples, clean-shaven, navy blazer over an open-collar light blue shirt. Thoughtful friendly expression, relaxed shoulders.",
+      "generatedSource": "exec-5fdeb6ff-313f-4a02-a083-657a1a19d587.png"
+    },
+    {
+      "key": "contact-portrait-2",
+      "file": "assets/contact-portrait-2.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: illustrative business portrait for a fire-vehicle manufacturer's marketing contact card, part of a coherent four-portrait website set. Generate one fictional adult professional, not an actual named employee and not a celebrity. Natural high-quality editorial photograph, believable skin texture, calm approachable expression, direct gaze, head and shoulders to mid chest, centered with generous space around hair and shoulders, vertical 4:5 composition. Soft daylight from a large window, restrained charcoal and cool gray palette, subtle muted-red accents in a softly blurred modern industrial-company office background. Plain professional clothing. No brand marks, logos, text, badges, watermark, extra people or props. The portrait will be explicitly labelled on the website as AI illustration; do not imply any real person's identity. Subject: fictional man approximately 35 years old, short light brown hair, neatly trimmed short beard, charcoal blazer over a white open-collar shirt. A modest natural smile, relaxed confident posture. Visibly a different person from the first portrait.",
+      "generatedSource": "exec-5b87e730-ee2b-462a-9dde-cc8578306c65.png"
+    },
+    {
+      "key": "contact-portrait-3",
+      "file": "assets/contact-portrait-3.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: illustrative business portrait for a fire-vehicle manufacturer's marketing contact card, part of a coherent four-portrait website set. Generate one fictional adult professional, not an actual named employee and not a celebrity. Natural high-quality editorial photograph, believable skin texture, calm approachable expression, direct gaze, head and shoulders to mid chest, centered with generous space around hair and shoulders, vertical 4:5 composition. Soft daylight from a large window, restrained charcoal and cool gray palette, subtle muted-red accents in a softly blurred modern industrial-company office background. Plain professional clothing. No brand marks, logos, text, badges, watermark, extra people or props. The portrait will be explicitly labelled on the website as AI illustration; do not imply any real person's identity. Subject: fictional woman approximately 40 years old, shoulder-length medium brown hair, minimal natural makeup, charcoal blazer over a pale blouse. Warm professional expression, relaxed posture.",
+      "generatedSource": "exec-3f99a8f7-2587-4c0d-b0f3-f0435266f88a.png"
+    },
+    {
+      "key": "contact-portrait-4",
+      "file": "assets/contact-portrait-4.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: illustrative business portrait for a fire-vehicle manufacturer's marketing contact card, part of a coherent four-portrait website set. Generate one fictional adult professional, not an actual named employee and not a celebrity. Natural high-quality editorial photograph, believable skin texture, calm approachable expression, direct gaze, head and shoulders to mid chest, centered with generous space around hair and shoulders, vertical 4:5 composition. Soft daylight from a large window, restrained charcoal and cool gray palette, subtle muted-red accents in a softly blurred modern industrial-company office background. Plain professional clothing. No brand marks, logos, text, badges, watermark, extra people or props. The portrait will be explicitly labelled on the website as AI illustration; do not imply any real person's identity. Subject: fictional man approximately 48 years old, short salt-and-pepper hair, clean-shaven, light blue shirt without a tie and a dark gray blazer. Composed approachable expression, distinct facial features, natural mature skin texture.",
+      "generatedSource": "exec-079aa0ab-98fd-46d4-8ad0-709a6158633a.png"
+    }
+  ]
+}

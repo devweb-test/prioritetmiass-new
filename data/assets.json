@@ -527,5 +527,9 @@
   "@repair-before": "repair-before-enhanced.png",
   "@repair-after": "repair-after-enhanced.png",
   "@repair-before-original": "repair-before-original.png",
-  "@repair-after-original": "repair-after-original.png"
+  "@repair-after-original": "repair-after-original.png",
+  "@contact-portrait-1": "contact-portrait-1.webp",
+  "@contact-portrait-2": "contact-portrait-2.webp",
+  "@contact-portrait-3": "contact-portrait-3.webp",
+  "@contact-portrait-4": "contact-portrait-4.webp"
 }

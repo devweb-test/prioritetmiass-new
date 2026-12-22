@@ -191,12 +191,14 @@
   }
   const newsGrid = $('#news-grid');
   if (newsGrid) {
-    const cards = $$('.news-card', newsGrid);
+    const cards = $$('.press-news-card', newsGrid);
     const more = $('#news-more');
     let visible = 12;
     const update = () => {
       cards.forEach((card, index) => card.hidden = index >= visible);
       more.hidden = cards.length <= visible;
+      const shown = $('#news-shown');
+      if (shown) shown.textContent = `Показано ${Math.min(visible,cards.length)} из ${cards.length}`;
     };
     more.addEventListener('click', () => { visible += 12; update(); });
     update();

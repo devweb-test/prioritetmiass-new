@@ -92,11 +92,11 @@ class Homepage:
    tag='article';attrs='';cards+=f'<{tag} class="home-company-card"{attrs}><div>{self.img(a["image"],a["name"])}</div><h3>{self.e(a["name"])}</h3>'+ (f'<p>{self.e(a["description"])}</p>' if partners else '')+f'</{tag}>'
   anchor='company_partners' if partners else 'company_clients'
   return f'<section class="home-section home-companies {"home-partners" if partners else "home-clients"}" id="{kind}"><div class="wrap">{self.head("Сотрудничество" if partners else "Нам доверяют",title,link=("О компании",self.local("/about/#"+anchor)))}<div class="home-company-grid">{cards}</div></div></section>'
+ def news_card(self,p,featured=False,cls=""):
+  image=next((u for u in p['images'] if self.asset(u)),'@company');article=self.c['BeautifulSoup'](p.get('html',''),'html.parser');text=next((node.get_text(' ',strip=True) for node in article.select('p') if len(node.get_text(' ',strip=True))>50 and node.get_text(' ',strip=True)!=p['h1']),article.get_text(' ',strip=True));text=re.sub(r'\s+',' ',text);excerpt=text[:180].rsplit(' ',1)[0]+'…' if len(text)>180 else text
+  return f'<article class="home-news-card {"home-news-featured" if featured else ""} {cls}"><a class="home-news-image" href="{self.e(self.local(p["path"]))}" tabindex="-1" aria-hidden="true">{self.img(image,p["h1"])}</a><div class="home-news-copy"><time>{self.e(p.get("date",""))}</time><h3><a href="{self.e(self.local(p["path"]))}">{self.e(p["h1"])}</a></h3>'+ f'<p>{self.e(excerpt)}</p>'+self.anchor('Читать',self.local(p['path']),'home-news-read')+'</div></article>'
  def news(self):
-  items=self.c['NEWS'][:5];cards=''
-  for i,p in enumerate(items):
-   image=next((u for u in p['images'] if self.asset(u)),'@company');article=self.c['BeautifulSoup'](p.get('html',''),'html.parser');text=next((node.get_text(' ',strip=True) for node in article.select('p') if len(node.get_text(' ',strip=True))>50 and node.get_text(' ',strip=True)!=p['h1']),article.get_text(' ',strip=True));text=re.sub(r'\s+',' ',text);excerpt=text[:180].rsplit(' ',1)[0]+'…' if len(text)>180 else text
-   cards+=f'<article class="home-news-card {"home-news-featured" if i==0 else ""}"><a class="home-news-image" href="{self.e(self.local(p["path"]))}" tabindex="-1" aria-hidden="true">{self.img(image,p["h1"])}</a><div class="home-news-copy"><time>{self.e(p.get("date",""))}</time><h3><a href="{self.e(self.local(p["path"]))}">{self.e(p["h1"])}</a></h3>'+ f'<p>{self.e(excerpt)}</p>'+self.anchor('Читать',self.local(p['path']),'home-news-read')+'</div></article>'
+  cards="".join(self.news_card(p,i==0) for i,p in enumerate(self.c["NEWS"][:5]))
   return f'<section class="home-section home-news" id="news"> <div class="wrap">{self.head("Пресс-центр","Новости «Приоритета»",link=("Все публикации",self.href("news")))}<div class="home-news-layout">{cards}</div></div></section>'
  def contacts(self):
   mapurl='https://www.openstreetmap.org/export/embed.html?bbox=60.1274%2C55.0211%2C60.1405%2C55.0291&layer=mapnik&marker=55.0250808%2C60.1339728';route='https://yandex.ru/maps/?text=%D0%9C%D0%B8%D0%B0%D1%81%D1%81%2C%208%20%D0%9C%D0%B0%D1%80%D1%82%D0%B0%2C%204'

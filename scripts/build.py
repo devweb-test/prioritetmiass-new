@@ -4,7 +4,7 @@ import json,re,html,os,datetime,hashlib
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
 from bs4 import BeautifulSoup
-from home_sections import render_home
+from home_sections import render_home, Homepage
 from commerce_sections import render_catalog, render_product, media_player
 from logistics_sections import render_logistics
 from form_components import request_dialog, request_fields, request_consent, attachment_note, delivery_note
@@ -252,7 +252,9 @@ def contacts():
 def news():
  items=[p for p in PAGES if p['kind']=='article' and p.get('date') and p['lang']==PAGE['lang']]
  items.sort(key=dateval,reverse=True)
- return breadcrumbs()+heading(title=tr('Пресс-центр'),eyebrow='События компании',intro='Новые разработки, поставки техники, выставки и жизнь нашего производства.')+f'<div class="wrap" style="padding-bottom:85px"><div class="news-grid" id="news-grid">'+''.join(newscard(p) for p in items)+f'</div><div class="pagination-more"><button class="btn outline" id="news-more" hidden>Показать ещё{ARROW}</button></div></div>'+cta()
+ shared=Homepage(globals())
+ cards=''.join(shared.news_card(p,i==0,'press-news-card') for i,p in enumerate(items))
+ return breadcrumbs()+heading(title=tr('Пресс-центр'),eyebrow='События компании',intro='Новые разработки, поставки техники, выставки и жизнь нашего производства.')+f'<div class="home-page press-page"><section class="home-section home-news press-news"><div class="wrap"><div class="press-news-toolbar"><span>{t("Публикации компании")}</span><b>{len(items)}</b></div><div class="home-news-layout" id="news-grid">'+cards+f'</div><div class="pagination-more"><span id="news-shown" aria-live="polite"></span><button class="btn outline" type="button" id="news-more" hidden>{t("Показать ещё новости")}{ARROW}</button></div></div></section></div>'+cta()
 
 def article():
  if PAGE['path']=='/perevozka-negabaritnyh-gruzov/':return render_logistics(globals())
@@ -289,6 +291,7 @@ def render(p):
  kind=p['kind'];body={'home':home,'catalog':catalog,'category':catalog,'stock':catalog,'product':product,'about':about,'customers':customers,'contacts':contacts,'news':news,'article':article,'search':search}.get(kind,article)()
  depth=len([s for s in p['path'].strip('/').split('/') if s]);prefix='../'*depth or './'
  home_assets=(f'<link rel="stylesheet" href="{prefix}assets/home.css?v={HOME_VERSION}"><script src="{prefix}assets/home.js?v={HOME_VERSION}" defer></script>' if kind in ['home','catalog','category','stock','product'] else '')
+ if kind=='news':home_assets=f'<link rel="stylesheet" href="{prefix}assets/home.css?v={HOME_VERSION}">'
  content_assets=(f'<link rel="stylesheet" href="{prefix}assets/content.css?v={CONTENT_VERSION}">' if kind in ['about','customers','contacts'] or p['path']=='/perevozka-negabaritnyh-gruzov/' else '')
  commerce_assets=(f'<link rel="stylesheet" href="{prefix}assets/commerce.css?v={COMMERCE_VERSION}"><script src="{prefix}assets/commerce.js?v={COMMERCE_VERSION}" defer></script>' if kind in ['catalog','category','stock','product'] or p['path'] in json.loads((ROOT/'data/article-media.json').read_text()) else '')
  # Preserve original title and description verbatim; omit absent descriptions.
