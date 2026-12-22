@@ -1,0 +1,224 @@
+{
+  "sourceAbout": "https://devweb-test.github.io/prioritetmiass-new/about/",
+  "clients": [
+    {
+      "name": "МЧС РОССИИ",
+      "description": "Министерство Российской Федерации по чрезвычайным ситуациям",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2024/04/m4s.png.webp",
+      "url": "https://www.mchs.gov.ru/"
+    },
+    {
+      "name": "РУСГИДРО",
+      "description": "Государственная энергетическая корпорация",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/rusgidro-1.png.webp",
+      "url": "http://www.rushydro.ru/"
+    },
+    {
+      "name": "РОСНЕФТЬ",
+      "description": "Крупнейшая российская нефтяная компания",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/rosneft.png.webp",
+      "url": "https://www.rosneft.ru/"
+    },
+    {
+      "name": "ГАЗПРОМ",
+      "description": "Глобальная нефте-газовая энергетическая компания",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/gazprom.png.webp",
+      "url": "https://www.gazprom.ru/"
+    },
+    {
+      "name": "ЛУКОЙЛ",
+      "description": "Нефте-газовая корпорация",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/lukoil-1.png.webp",
+      "url": "https://lukoil.ru/"
+    },
+    {
+      "name": "СУЭК",
+      "description": "Угольно-энергетическая компания",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/suek-1.png.webp",
+      "url": "http://www.suek.ru/"
+    },
+    {
+      "name": "НОРНИКЕЛЬ",
+      "description": "Горно-металлургическая компания",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/nornikel-1.png.webp",
+      "url": "https://www.nornickel.ru/"
+    },
+    {
+      "name": "ЕВРОСИБЭНЕРГО",
+      "description": "Крупнейшая российская энергетическая компания",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/eurosibenergo2.png.webp",
+      "url": "https://www.eurosib.ru/ru/"
+    },
+    {
+      "name": "ТАТЭНЕРГО",
+      "description": "Крупнейший производитель электрической и тепловой энергии",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/tate.png.webp",
+      "url": "http://tatgencom.ru/"
+    },
+    {
+      "name": "БАШНЕФТЬ",
+      "description": "Нефтяная компания",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/bashneft2.png.webp",
+      "url": "http://www.bashneft.ru/"
+    },
+    {
+      "name": "СИБУР",
+      "description": "Нефтехимическая компания",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/sibur.png.webp",
+      "url": "https://www.sibur.ru/"
+    },
+    {
+      "name": "ПРОМГАЗСЕРВИС",
+      "description": "Крупнейший производитель промышленного газового оборудования",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/promgazservice.png.webp",
+      "url": null
+    }
+  ],
+  "partners": [
+    {
+      "name": "JOHSTADT",
+      "description": "Производитель  пожарных и промышленных насосов",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/04/johstadt.png.webp",
+      "url": "https://www.johstadt.com/"
+    },
+    {
+      "name": "ПТВ",
+      "description": "Официальный представитель по северо-западному округу РФ ООО \"ПТВ\"",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2024/04/PTV.png.webp",
+      "url": null
+    },
+    {
+      "name": "ЛУИДОР",
+      "description": "Официальный дилер компании ПРИОРИТЕТ",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/04/luidorrus.png.webp",
+      "url": "https://www.luidor-msk.ru/"
+    },
+    {
+      "name": "ИНКОР",
+      "description": "Официальный представитель ПРИОРИТЕТ на нефтехимическом рынке РФ",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2021/08/inkor.png",
+      "url": "https://incortrade.com/"
+    },
+    {
+      "name": "Центр Пожарной Безопасности KZ(КЗ)",
+      "description": "Официальный дилер компании ПРИОРИТЕТ в Казахстане",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2021/08/mini.png.webp",
+      "url": "https://www.fire-truck.kz/"
+    },
+    {
+      "name": "Пожарно-Техническая Компания",
+      "description": "Официальный представитель по Северо-Западному округу РФ",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2024/02/ptk-partner.jpg.webp",
+      "url": null
+    }
+  ],
+  "reviews": [
+    {
+      "quote": "«Благодарим за многолетнее и плодотворное сотрудничество, производство и поставку высококачественной техники, активное развитие и продвижение инновационных технологий в области обеспечения пожарной безопасности»",
+      "author": "Николаев Игорь Николаеевич",
+      "role": "Начальник Государственной Противопожарной Службы Республики Саха (Якутия)",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/blag000.jpg.webp",
+      "source": "https://devweb-test.github.io/prioritetmiass-new/about/#company_partners"
+    },
+    {
+      "quote": "«Благодарственное письмо от имени Правительства Республики Коми и от Главы Республики Коми за содействие в развитии материально-технической базы республиканской противопожарной службы и укреплении безопасности региона.»",
+      "author": "Вячеслав Михайлович Гайзер",
+      "role": "Глава Республики Коми",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/blag001.jpg.webp",
+      "source": "https://devweb-test.github.io/prioritetmiass-new/about/#company_partners"
+    },
+    {
+      "quote": "«Благодарность за плодотворную совместную работу, изготовление и поставку в Аварийно-спасательный центр Водоканала надежной современной пожарной техники для обеспечения безопасности объектов жизнеобеспечения города ГУП «Водоканал Санкт-Петербурга»",
+      "author": "Александр Борисович Бойко",
+      "role": "Директор ЗАО «АСЦВ»",
+      "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/blag002.jpg.webp",
+      "source": "https://devweb-test.github.io/prioritetmiass-new/about/#company_partners"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Диплом «IDES-2011»",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/17.jpg",
+      "thumbnail": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/08/17.jpg.webp"
+    },
+    {
+      "title": "Диплом «Комплексная безопасность IV»",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/13.jpg",
+      "thumbnail": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/08/13.jpg.webp"
+    },
+    {
+      "title": "Диплом «Комплексная безопасность V 2012»",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/12.jpg",
+      "thumbnail": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/08/12.jpg.webp"
+    },
+    {
+      "title": "Диплом «СУРГУТ НЕФТЬ И ГАЗ 2010»",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/23.jpg",
+      "thumbnail": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/08/23.jpg.webp"
+    },
+    {
+      "title": "Диплом «Пожарная безопасность XXI века VIII 2009»",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/3.jpg",
+      "thumbnail": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/08/3.jpg.webp"
+    },
+    {
+      "title": "Диплом «Пожарная безопасность XXI века X 2011»",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/4.jpg",
+      "thumbnail": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/08/4.jpg.webp"
+    },
+    {
+      "title": "Диплом «Комплексная безопасность III 2010»",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/5.jpg",
+      "thumbnail": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/08/5.jpg.webp"
+    },
+    {
+      "title": "Диплом «Объединенная редакция МЧС России»",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/6.jpg",
+      "thumbnail": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/08/6.jpg.webp"
+    },
+    {
+      "title": "Диплом с медалью «Пожарная безопасность XXI века XI 2012»",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/9.jpg",
+      "thumbnail": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/08/9.jpg.webp"
+    },
+    {
+      "title": "Диплом «Пожарная безопасность XXI века 2007»",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/44.jpg",
+      "thumbnail": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/08/44.jpg.webp"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Сертификат предприятия ФСК",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/smk.jpg"
+    },
+    {
+      "title": "Сертификат предприятия РСК",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/sootv_0.jpg"
+    },
+    {
+      "title": "Сертификат предприятия РСК Английская версия",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/sootv-engl.jpg"
+    },
+    {
+      "title": "Сертификат соответствия АА 8.0-60 (4320)",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/spasop4320.jpg"
+    },
+    {
+      "title": "Сертификат соответствия АА 12.0-60 (63501)",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/spasop63501.jpg"
+    },
+    {
+      "title": "Сертификат соответствия АА 12.0(70-100)(65222)",
+      "image": "https://prioritetmiass.ru/wp-content/uploads/2020/08/spasop65222.jpg"
+    }
+  ],
+  "contactsSource": "https://prioritetmiass.ru/contacts/",
+  "map": {
+    "longitude": 60.1339728,
+    "latitude": 55.0250808,
+    "coordinateSource": "targetLngLat in the source contact page",
+    "provider": "OpenStreetMap embed",
+    "routeProvider": "Yandex Maps"
+  }
+}

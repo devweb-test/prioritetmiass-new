@@ -52,8 +52,8 @@
     "Vehículos de rescate y extinción"
   ],
   "Пожарная высотная техника": [
-    "Aerial firefighting vehicles",
-    "Vehículos de extinción en altura"
+    "Aerial firefighting vehicle",
+    "Vehículo de extinción en altura"
   ],
   "Малые пожарные и специализированные автомобили": [
     "Light fire and special-purpose vehicles",
@@ -204,8 +204,8 @@
     "Miass, calle 8 de Marzo, 4"
   ],
   "Миасс, улица 8 Марта, 4": [
-    "Miass, 4, 8 Marta Street",
-    "Miass, calle 8 de Marzo, 4"
+    "4, 8 Marta Street, Miass",
+    "Calle 8 Marta, 4, Miass"
   ],
   "© 2026 ООО «Приоритет». Все права защищены.": [
     "© 2026 PRIORITET LLC. All rights reserved.",
@@ -244,8 +244,8 @@
     "Correo electrónico"
   ],
   "Ваша задача": [
-    "Your requirements",
-    "Sus necesidades"
+    "Your task",
+    "Su necesidad"
   ],
   "Я согласен с": [
     "I agree to the",
@@ -317,7 +317,7 @@
   ],
   "Обед: 12:30–13:15": [
     "Lunch: 12:30–13:15",
-    "Descanso: 12:30–13:15"
+    "Almuerzo: 12:30–13:15"
   ],
   "Сб, Вс: выходные": [
     "Sat–Sun: closed",
@@ -561,7 +561,7 @@
   ],
   "Все автоцистерны": [
     "All fire tankers",
-    "Todas las cisternas"
+    "Todas las autobombas"
   ],
   "Автоцистерны с лестницей": [
     "Tankers with aerial ladders",
@@ -718,5 +718,533 @@
   "Приоритет в цифрах": [
     "PRIORITET in numbers",
     "PRIORITET en cifras"
+  ],
+  "Автоцистерны по объёму цистерны": [
+    "Fire tankers by water capacity",
+    "Autobombas por capacidad de agua"
+  ],
+  "Выберите объём воды и шасси — покажем подходящие модели из каталога «Приоритета».": [
+    "Choose a tank capacity and chassis to see matching PRIORITET vehicles.",
+    "Elija la capacidad y el chasis para ver los vehículos PRIORITET adecuados."
+  ],
+  "Объём цистерны": [
+    "Tank capacity",
+    "Capacidad del depósito"
+  ],
+  "Выберите объём цистерны": [
+    "Choose tank capacity",
+    "Elegir capacidad del depósito"
+  ],
+  "Объём цистерны, м³": [
+    "Tank capacity, m³",
+    "Capacidad del depósito, m³"
+  ],
+  "Как читать название модели": [
+    "How to read a model name",
+    "Cómo interpretar el nombre del modelo"
+  ],
+  "автоцистерна": [
+    "fire tanker",
+    "autobomba"
+  ],
+  "вода, м³": [
+    "water, m³",
+    "agua, m³"
+  ],
+  "насос, л/с": [
+    "pump, L/s",
+    "bomba, L/s"
+  ],
+  "л воды": [
+    "L of water",
+    "L de agua"
+  ],
+  "Все": [
+    "All",
+    "Todos"
+  ],
+  "Насос": [
+    "Pump",
+    "Bomba"
+  ],
+  "человек": [
+    "people",
+    "personas"
+  ],
+  "л/с": [
+    "L/s",
+    "L/s"
+  ],
+  "По комплектации": [
+    "By specification",
+    "Según configuración"
+  ],
+  "Подходящие модели": [
+    "Matching vehicles",
+    "Vehículos adecuados"
+  ],
+  "Нужна индивидуальная комплектация?": [
+    "Need a custom specification?",
+    "¿Necesita una configuración especial?"
+  ],
+  "В каталоге нет модели с выбранными параметрами. Расскажите о задаче — подберём решение.": [
+    "No catalog vehicle matches these options. Tell us about your task and we will find a solution.",
+    "No hay un vehículo con estos parámetros. Cuéntenos su necesidad y buscaremos una solución."
+  ],
+  "Перейти к подбору": [
+    "Find a vehicle",
+    "Elegir vehículo"
+  ],
+  "Выбрать технику в каталоге": [
+    "Choose a vehicle in the catalog",
+    "Elegir un vehículo en el catálogo"
+  ],
+  "Онлайн-подбор": [
+    "Online selection",
+    "Selección en línea"
+  ],
+  "Подбор техники за пять шагов": [
+    "Find your vehicle in five steps",
+    "Elija su vehículo en cinco pasos"
+  ],
+  "Четыре вопроса о вашей задаче — и подходящие модели уже перед вами. На последнем шаге подготовим заявку на предложение.": [
+    "Answer four questions to see matching vehicles. Prepare your quote request in the final step.",
+    "Responda cuatro preguntas para ver los vehículos adecuados. Prepare su solicitud en el último paso."
+  ],
+  "Какая техника нужна?": [
+    "What type of vehicle do you need?",
+    "¿Qué tipo de vehículo necesita?"
+  ],
+  "Пожарная автоцистерна": [
+    "Fire tanker",
+    "Autobomba"
+  ],
+  "Пожарный и аварийно-спасательный автомобиль": [
+    "Fire and rescue vehicle",
+    "Vehículo de bomberos y rescate"
+  ],
+  "Другой специальный автомобиль": [
+    "Another special vehicle",
+    "Otro vehículo especial"
+  ],
+  "Помогите определиться": [
+    "Help me choose",
+    "Ayúdenme a elegir"
+  ],
+  "Какое шасси предпочитаете?": [
+    "Which chassis do you prefer?",
+    "¿Qué chasis prefiere?"
+  ],
+  "Без предпочтений": [
+    "No preference",
+    "Sin preferencia"
+  ],
+  "Какой объём воды необходим?": [
+    "What water capacity do you need?",
+    "¿Qué capacidad de agua necesita?"
+  ],
+  "До 3 м³": [
+    "Up to 3 m³",
+    "Hasta 3 m³"
+  ],
+  "Более 3 — до 6 м³": [
+    "Over 3 to 6 m³",
+    "Más de 3 y hasta 6 m³"
+  ],
+  "Более 6 м³": [
+    "Over 6 m³",
+    "Más de 6 m³"
+  ],
+  "Не требуется или пока не знаю": [
+    "Not needed or not sure yet",
+    "No se requiere o aún no lo sé"
+  ],
+  "Когда планируете закупку?": [
+    "When are you planning to purchase?",
+    "¿Cuándo prevé realizar la compra?"
+  ],
+  "Как можно скорее": [
+    "As soon as possible",
+    "Lo antes posible"
+  ],
+  "В течение трёх месяцев": [
+    "Within three months",
+    "En un plazo de tres meses"
+  ],
+  "В этом году": [
+    "This year",
+    "Este año"
+  ],
+  "Пока планируем": [
+    "Still planning",
+    "En fase de planificación"
+  ],
+  "Куда отправить предложение?": [
+    "Where should we send the proposal?",
+    "¿Dónde enviamos la propuesta?"
+  ],
+  "Уточним комплектацию, стоимость и сроки поставки под вашу задачу.": [
+    "We will discuss the specification, price and delivery timing for your task.",
+    "Concretaremos la configuración, el precio y el plazo de entrega para su necesidad."
+  ],
+  "Техника": [
+    "Vehicle",
+    "Vehículo"
+  ],
+  "Объём": [
+    "Capacity",
+    "Capacidad"
+  ],
+  "Сроки": [
+    "Timing",
+    "Plazos"
+  ],
+  "Сейчас в каталоге": [
+    "In the catalog now",
+    "En el catálogo actual"
+  ],
+  "моделей под ваш запрос": [
+    "vehicles matching your request",
+    "vehículos para su solicitud"
+  ],
+  "Подбор под ваши требования": [
+    "Selected for your requirements",
+    "Selección según sus requisitos"
+  ],
+  "Подбор пожарной техники": [
+    "Fire vehicle selection",
+    "Selección de vehículos de bomberos"
+  ],
+  "Выберите вариант, чтобы продолжить.": [
+    "Choose an option to continue.",
+    "Elija una opción para continuar."
+  ],
+  "Шаг 1 из 5": [
+    "Step 1 of 5",
+    "Paso 1 de 5"
+  ],
+  "Шаг {step} из 5": [
+    "Step {step} of 5",
+    "Paso {step} de 5"
+  ],
+  "Назад": [
+    "Back",
+    "Atrás"
+  ],
+  "Далее": [
+    "Next",
+    "Siguiente"
+  ],
+  "Готовой модели с такими параметрами нет. Подготовим индивидуальное решение.": [
+    "No standard vehicle matches these options. We can prepare a custom solution.",
+    "No hay un vehículo de serie con estos parámetros. Podemos preparar una solución especial."
+  ],
+  "Характеристики и комплектацию согласуем с вами. Подбор помогает сформировать задачу для специалистов завода.": [
+    "We will agree the specification with you. This selection helps our specialists understand your task.",
+    "Acordaremos las características con usted. Esta selección ayuda a nuestros especialistas a conocer su necesidad."
+  ],
+  "Для пошагового подбора включите JavaScript или свяжитесь с отделом продаж.": [
+    "Enable JavaScript for guided selection or contact our sales team.",
+    "Active JavaScript para la selección guiada o contacte con ventas."
+  ],
+  "Почему выбирают «Приоритет»": [
+    "Why choose PRIORITET",
+    "Por qué elegir PRIORITET"
+  ],
+  "Преимущества": [
+    "Our advantages",
+    "Ventajas"
+  ],
+  "Производство, инженерная команда и сопровождение техники — в одном месте.": [
+    "Manufacturing, engineering and vehicle support in one place.",
+    "Fabricación, ingeniería y servicio de vehículos en un solo lugar."
+  ],
+  "Создаём технику.\\nСохраняем жизни.": [
+    "Building vehicles.\\nProtecting lives.",
+    "Fabricamos vehículos.\\nProtegemos vidas."
+  ],
+  "О производстве": [
+    "About our manufacturing",
+    "Sobre nuestra producción"
+  ],
+  "С 1999 года создаём пожарную, аварийно-спасательную и специальную технику.": [
+    "We have been building fire, rescue and special vehicles since 1999.",
+    "Fabricamos vehículos de bomberos, rescate y especiales desde 1999."
+  ],
+  "Комплектация под задачу": [
+    "Built for your task",
+    "Configuración para su necesidad"
+  ],
+  "Подбираем шасси, оборудование и исполнение с учётом условий эксплуатации.": [
+    "We select the chassis, equipment and configuration for operating conditions.",
+    "Elegimos el chasis, el equipo y la configuración según las condiciones de uso."
+  ],
+  "Контроль качества": [
+    "Quality control",
+    "Control de calidad"
+  ],
+  "Проверяем технику на этапах производства и перед передачей заказчику.": [
+    "We inspect vehicles during production and before delivery.",
+    "Revisamos los vehículos durante la producción y antes de la entrega."
+  ],
+  "Сервис после поставки": [
+    "Support after delivery",
+    "Servicio tras la entrega"
+  ],
+  "Гарантийное и послегарантийное обслуживание, ремонт и модернизация техники.": [
+    "Warranty and post-warranty service, repairs and vehicle upgrades.",
+    "Servicio durante y después de la garantía, reparaciones y modernización."
+  ],
+  "Как мы работаем · 6 этапов": [
+    "How we work · 6 stages",
+    "Cómo trabajamos · 6 etapas"
+  ],
+  "Серийный автомобиль или индивидуальная комплектация — сопровождаем каждый этап.": [
+    "From a standard vehicle to a custom specification, we support every stage.",
+    "Desde un vehículo de serie hasta una configuración especial, le acompañamos en cada etapa."
+  ],
+  "Обсуждаем условия эксплуатации, требования к технике и техническое задание.": [
+    "We discuss operating conditions, vehicle requirements and your specification.",
+    "Hablamos de las condiciones de uso, los requisitos del vehículo y la especificación."
+  ],
+  "Выбор комплектации": [
+    "Selecting the specification",
+    "Elección de configuración"
+  ],
+  "Подбираем шасси, объём цистерны, насос и пожарно-техническое вооружение.": [
+    "We select the chassis, tank capacity, pump and firefighting equipment.",
+    "Elegimos el chasis, el depósito, la bomba y el equipo contra incendios."
+  ],
+  "Согласование предложения": [
+    "Agreeing the proposal",
+    "Acuerdo de la propuesta"
+  ],
+  "Уточняем комплектацию, стоимость, условия оплаты и поставки.": [
+    "We agree the specification, price, payment and delivery terms.",
+    "Concretamos la configuración, el precio, el pago y las condiciones de entrega."
+  ],
+  "Изготавливаем технику и контролируем качество на каждом этапе.": [
+    "We build the vehicle and check quality at every stage.",
+    "Fabricamos el vehículo y controlamos la calidad en cada etapa."
+  ],
+  "Передача автомобиля": [
+    "Vehicle handover",
+    "Entrega del vehículo"
+  ],
+  "Согласуем получение и доставку готовой техники заказчику.": [
+    "We arrange collection and delivery of the completed vehicle.",
+    "Acordamos la recogida y la entrega del vehículo terminado."
+  ],
+  "Сервис и поддержка": [
+    "Service and support",
+    "Servicio y asistencia"
+  ],
+  "Сопровождаем технику после поставки: обслуживание, ремонт и модернизация.": [
+    "We support the vehicle after delivery with servicing, repairs and upgrades.",
+    "Ofrecemos mantenimiento, reparación y modernización tras la entrega."
+  ],
+  "Начнём с вашей задачи. Остальное пройдём вместе.": [
+    "Tell us about your task. We will guide you through the rest.",
+    "Cuéntenos su necesidad. Le acompañaremos en los siguientes pasos."
+  ],
+  "Обсудить техническое задание": [
+    "Discuss your specification",
+    "Consultar la especificación"
+  ],
+  "Опыт сотрудничества": [
+    "Working together",
+    "Experiencia de colaboración"
+  ],
+  "Отзывы клиентов": [
+    "Customer feedback",
+    "Opiniones de clientes"
+  ],
+  "Все отзывы": [
+    "All customer feedback",
+    "Todas las opiniones"
+  ],
+  "Благодарственные письма и отзывы со страницы о компании.": [
+    "Letters of appreciation and feedback from our company page.",
+    "Cartas de agradecimiento y opiniones de nuestra página de empresa."
+  ],
+  "Открыть благодарственное письмо": [
+    "Open letter of appreciation",
+    "Abrir carta de agradecimiento"
+  ],
+  "Благодарственное письмо": [
+    "Letter of appreciation",
+    "Carta de agradecimiento"
+  ],
+  "Открыть письмо": [
+    "Open email",
+    "Abrir correo"
+  ],
+  "Признание в отрасли": [
+    "Industry recognition",
+    "Reconocimiento del sector"
+  ],
+  "Дипломы отраслевых выставок и профессиональных мероприятий.": [
+    "Awards from industry exhibitions and professional events.",
+    "Diplomas de exposiciones del sector y eventos profesionales."
+  ],
+  "Открыть документ": [
+    "Open document",
+    "Abrir documento"
+  ],
+  "Качество в документах": [
+    "Documented quality",
+    "Calidad documentada"
+  ],
+  "Документы предприятия и сертификаты на технику со страницы «О компании».": [
+    "Company documents and vehicle certificates from the About page.",
+    "Documentos de empresa y certificados de vehículos de la página de empresa."
+  ],
+  "Документ компании": [
+    "Company document",
+    "Documento de empresa"
+  ],
+  "Открыть оригинал": [
+    "Open original",
+    "Abrir original"
+  ],
+  "Наши партнёры": [
+    "Our partners",
+    "Nuestros socios"
+  ],
+  "Сотрудничество": [
+    "Cooperation",
+    "Colaboración"
+  ],
+  "Нам доверяют": [
+    "Trusted by",
+    "Confían en nosotros"
+  ],
+  "Читать": [
+    "Read",
+    "Leer"
+  ],
+  "Как нас найти": [
+    "How to find us",
+    "Cómo encontrarnos"
+  ],
+  "Контактная информация": [
+    "Contact information",
+    "Información de contacto"
+  ],
+  "Все контакты и специалисты": [
+    "All contacts and specialists",
+    "Todos los contactos y especialistas"
+  ],
+  "Отдел продаж": [
+    "Sales department",
+    "Departamento de ventas"
+  ],
+  "Подбор техники, комплектация, стоимость и условия поставки.": [
+    "Vehicle selection, specifications, prices and delivery terms.",
+    "Selección de vehículos, configuración, precios y condiciones de entrega."
+  ],
+  "ООО «Приоритет» на карте Миасса": [
+    "PRIORITET on the Miass map",
+    "PRIORITET en el mapa de Miass"
+  ],
+  "Прямой диалог с заводом": [
+    "Talk directly to the factory",
+    "Hable directamente con la fábrica"
+  ],
+  "Подготовим коммерческое предложение": [
+    "We will prepare your proposal",
+    "Prepararemos su propuesta comercial"
+  ],
+  "Расскажите, какая техника нужна. Согласуем комплектацию, стоимость и сроки под вашу задачу.": [
+    "Tell us which vehicle you need. We will agree the specification, price and timing for your task.",
+    "Díganos qué vehículo necesita. Acordaremos la configuración, el precio y los plazos para su necesidad."
+  ],
+  "Ваша заявка": [
+    "Your request",
+    "Su solicitud"
+  ],
+  "Телефон, задача и пожелания по комплектации.": [
+    "Your phone number, task and preferred specification.",
+    "Su teléfono, necesidad y preferencias de configuración."
+  ],
+  "Диалог со специалистом": [
+    "Talk to a specialist",
+    "Consulta con un especialista"
+  ],
+  "Уточним детали в рабочее время завода.": [
+    "We will discuss the details during factory working hours.",
+    "Concretaremos los detalles durante el horario de trabajo de la fábrica."
+  ],
+  "Предложение под вашу задачу": [
+    "A proposal for your task",
+    "Propuesta para su necesidad"
+  ],
+  "Техника, оборудование и условия поставки.": [
+    "The vehicle, equipment and delivery terms.",
+    "El vehículo, el equipo y las condiciones de entrega."
+  ],
+  "Заявка на завод": [
+    "Factory inquiry",
+    "Solicitud a la fábrica"
+  ],
+  "Напрямую от производителя": [
+    "Direct from the manufacturer",
+    "Directamente del fabricante"
+  ],
+  "Тема обращения": [
+    "Subject",
+    "Asunto"
+  ],
+  "Коммерческое предложение": [
+    "Commercial proposal",
+    "Propuesta comercial"
+  ],
+  "Техническое задание": [
+    "Technical specification",
+    "Especificación técnica"
+  ],
+  "Задача и пожелания": [
+    "Your task and requirements",
+    "Su necesidad y requisitos"
+  ],
+  "Тип техники, шасси, объём цистерны, сроки…": [
+    "Vehicle type, chassis, tank capacity, timing…",
+    "Tipo de vehículo, chasis, capacidad, plazos…"
+  ],
+  "Если есть техническое задание, приложите его к подготовленному письму.": [
+    "If you have a specification, attach it to the prepared email.",
+    "Si tiene una especificación, adjúntela al correo preparado."
+  ],
+  "Откроется ваша почтовая программа с заполненной заявкой.": [
+    "Your email app will open with the completed request.",
+    "Se abrirá su aplicación de correo con la solicitud preparada."
+  ],
+  "Укажите телефон: от 7 до 15 цифр.": [
+    "Enter a phone number with 7 to 15 digits.",
+    "Introduzca un teléfono de 7 a 15 dígitos."
+  ],
+  "Заявка подготовлена. Отправьте письмо из вашей почтовой программы.": [
+    "Your request is ready. Send it from your email app.",
+    "Su solicitud está preparada. Envíela desde su aplicación de correo."
+  ],
+  "Скопировать заявку": [
+    "Copy request",
+    "Copiar solicitud"
+  ],
+  "Заявка скопирована.": [
+    "Request copied.",
+    "Solicitud copiada."
+  ],
+  "Любой": [
+    "Any",
+    "Cualquiera"
+  ],
+  "Индивидуальное решение": [
+    "Custom solution",
+    "Solución especial"
+  ],
+  "Параметры подбора": [
+    "Selection parameters",
+    "Parámetros de selección"
   ]
 }

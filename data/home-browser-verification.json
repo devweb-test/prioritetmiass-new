@@ -1,0 +1,128 @@
+{
+  "layouts": [
+    {
+      "path": "/",
+      "width": 1920
+    },
+    {
+      "path": "/",
+      "width": 1440
+    },
+    {
+      "path": "/",
+      "width": 1101
+    },
+    {
+      "path": "/",
+      "width": 1024
+    },
+    {
+      "path": "/",
+      "width": 768
+    },
+    {
+      "path": "/",
+      "width": 390
+    },
+    {
+      "path": "/",
+      "width": 320
+    },
+    {
+      "path": "/en/",
+      "width": 1920
+    },
+    {
+      "path": "/en/",
+      "width": 1440
+    },
+    {
+      "path": "/en/",
+      "width": 1101
+    },
+    {
+      "path": "/en/",
+      "width": 1024
+    },
+    {
+      "path": "/en/",
+      "width": 768
+    },
+    {
+      "path": "/en/",
+      "width": 390
+    },
+    {
+      "path": "/en/",
+      "width": 320
+    },
+    {
+      "path": "/es/",
+      "width": 1920
+    },
+    {
+      "path": "/es/",
+      "width": 1440
+    },
+    {
+      "path": "/es/",
+      "width": 1101
+    },
+    {
+      "path": "/es/",
+      "width": 1024
+    },
+    {
+      "path": "/es/",
+      "width": 768
+    },
+    {
+      "path": "/es/",
+      "width": 390
+    },
+    {
+      "path": "/es/",
+      "width": 320
+    },
+    {
+      "path": "/es/principal/",
+      "width": 1920
+    },
+    {
+      "path": "/es/principal/",
+      "width": 1440
+    },
+    {
+      "path": "/es/principal/",
+      "width": 1101
+    },
+    {
+      "path": "/es/principal/",
+      "width": 1024
+    },
+    {
+      "path": "/es/principal/",
+      "width": 768
+    },
+    {
+      "path": "/es/principal/",
+      "width": 390
+    },
+    {
+      "path": "/es/principal/",
+      "width": 320
+    }
+  ],
+  "checks": {
+    "volumeAndChassisFiltersAndRange": true,
+    "fiveStepsValidationBackAndPreparedRequest": true,
+    "reviewsAwardsAndOriginalDocumentLightboxes": true,
+    "reviewAndAwardCarouselControls": true,
+    "proposalValidationAndPreparedEmailWithoutFalseDeliveryClaim": true,
+    "sourceContentCounts": true,
+    "sixLocalOriginalCertificates": true,
+    "miassContactsAndMap": true,
+    "mobileQuizAndMenu": true
+  },
+  "errors": []
+}
