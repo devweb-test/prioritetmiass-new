@@ -523,5 +523,9 @@
   "@flag-ru": "flag-ru.svg",
   "@flag-en": "flag-en.svg",
   "@flag-es": "flag-es.svg",
-  "@brand-vertical": "brand-vertical-original.svg"
+  "@brand-vertical": "brand-vertical-original.svg",
+  "@repair-before": "repair-before-enhanced.png",
+  "@repair-after": "repair-after-enhanced.png",
+  "@repair-before-original": "repair-before-original.png",
+  "@repair-after-original": "repair-after-original.png"
 }

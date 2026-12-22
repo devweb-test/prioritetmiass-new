@@ -1,0 +1,25 @@
+{
+  "source": "https://prioritetmiass.ru/perevozka-negabaritnyh-gruzov/",
+  "images": [
+    "https://prioritetmiass.ru/wp-content/uploads/2020/10/perevoz-min.jpg",
+    "https://prioritetmiass.ru/wp-content/uploads/2020/10/tyaga42.jpg",
+    "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/10/tyaga5-min.jpg.webp",
+    "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/10/tyaga6.jpg.webp",
+    "https://prioritetmiass.ru/wp-content/uploads/2021/03/fura-min.png",
+    "https://prioritetmiass.ru/wp-content/uploads/2021/03/shema-fura-min.png",
+    "https://prioritetmiass.ru/wp-content/uploads/2021/03/tral-min.png",
+    "https://prioritetmiass.ru/wp-content/uploads/2020/08/tral.png",
+    "https://prioritetmiass.ru/wp-content/uploads/2021/03/tyagach-seryj-min.png",
+    "https://prioritetmiass.ru/wp-content/uploads/2021/03/tyagach-sinij-min.png"
+  ],
+  "tables": [
+    "<table>\n<tbody>\n<tr>\n<td width=\"311\">Внутренний объем еврофуры</td>\n<td width=\"312\">86 м<sup>3</sup></td>\n</tr>\n<tr>\n<td width=\"311\">Длина внутренняя</td>\n<td width=\"312\">13,6 м</td>\n</tr>\n<tr>\n<td width=\"311\">Ширина внутренняя</td>\n<td width=\"312\">2,45 м</td>\n</tr>\n<tr>\n<td width=\"311\">Высота внутренняя</td>\n<td width=\"312\">2,60 м</td>\n</tr>\n<tr>\n<td width=\"311\">Количество осей</td>\n<td width=\"312\">5</td>\n</tr>\n<tr>\n<td width=\"311\">Грузоподъемность фуры</td>\n<td width=\"312\">20 тонн</td>\n</tr>\n</tbody>\n</table>",
+    "<table>\n<tbody>\n<tr>\n<td width=\"311\">Разрешенная максимальная масса</td>\n<td width=\"312\">36 000 кг</td>\n</tr>\n<tr>\n<td width=\"311\">Масса без нагрузки</td>\n<td width=\"312\">9 000 кг</td>\n</tr>\n<tr>\n<td width=\"311\">Количество осей</td>\n<td width=\"312\">5</td>\n</tr>\n<tr>\n<td width=\"311\">Высота гуська</td>\n<td width=\"312\">1,15 м</td>\n</tr>\n<tr>\n<td width=\"311\">Высота площадки</td>\n<td width=\"312\">0,91 м</td>\n</tr>\n<tr>\n<td width=\"311\">Длина гуська</td>\n<td width=\"312\">2,74 м</td>\n</tr>\n<tr>\n<td width=\"311\">Длина площадки</td>\n<td width=\"312\">10,85 м</td>\n</tr>\n<tr>\n<td width=\"311\">Высота корыта</td>\n<td width=\"312\">0,7 м</td>\n</tr>\n<tr>\n<td width=\"311\">Длина корыта</td>\n<td width=\"312\">6 м</td>\n</tr>\n<tr>\n<td width=\"311\">Аппарели</td>\n<td width=\"312\">есть</td>\n</tr>\n<tr>\n<td width=\"311\">Уширители</td>\n<td width=\"312\">нет</td>\n</tr>\n</tbody>\n</table>"
+  ],
+  "tractorText": [
+    "VOLVO FH-TRUCK 4x2 469",
+    "двигатель - VOLVO 469 мощность двигателя - 345 л.с. экологический класс - ЕВРО-5",
+    "VOLVO FH-TRUCK 4x2 510",
+    "двигатель - VOLVO 510 мощность двигателя - 375 л.с. экологический класс - ЕВРО-5"
+  ]
+}

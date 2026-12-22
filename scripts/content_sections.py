@@ -2,6 +2,7 @@
 import json
 import re
 from bs4 import BeautifulSoup
+from form_components import inline_request
 
 
 def groups(raw):
@@ -134,7 +135,10 @@ class Content:
         p = self.paragraphs(group)
         intro, items = (p[0], p[1:]) if len(p) > 5 else ('',p)
         body = f'<p class="info-lead">{self.e(intro.split("Контакты:")[0].strip())}</p>' if intro else ''
-        body += '<ul class="service-scope">' + ''.join(f'<li>{self.icon("shield")}<span>{self.e(x)}</span></li>' for x in items) + '</ul>'
+        symbols=['tank','pump','body','paint','chassis']
+        body += '<ul class="service-scope">' + ''.join(f'<li>{self.icon(symbols[i%len(symbols)])}<span>{self.e(x)}</span></li>' for i,x in enumerate(items)) + '</ul>'
+        figures=''.join(f'<figure><div>{self.img("@repair-"+key,label)}<span>{self.t(label)}</span></div><figcaption><b>{self.t(label)}</b><button type="button" data-lightbox="{self.e(self.c["asset"]("@repair-"+key+"-original"))}" data-image-alt="{self.t("Оригинальная фотография")}: {self.t(label)}">{self.t("Посмотреть оригинал")}{self.icon("search")}</button></figcaption></figure>' for key,label in [('before','До ремонта'),('after','После восстановления')])
+        body += f'<div class="repair-comparison">{figures}</div><p class="repair-image-note">{self.t("Качество фото улучшено с помощью ИИ. Оригинальные фотографии доступны для просмотра.")}</p>'
         if 'bol@prioritetmiass.ru' in intro:
             body += (f'<h3 class="service-contact-title">{self.t("Контакты сервисной службы")}</h3><div class="service-contact-grid"><article class="contact-person"><span class="contact-card-icon">{self.icon("people")}</span><h3>Болотских Денис Иванович</h3>'
                      f'{self.mail("bol@prioritetmiass.ru")}<a class="contact-link" href="tel:+79512469517">{self.icon("phone")}<span>+7 951 246 95 17</span></a></article>'
@@ -185,15 +189,20 @@ class Content:
                + (f'<p class="info-lead">{self.e(text)}</p>' if text else '') + '</div>'
                + (f'<a class="contact-link" href="tel:+73513557474">{self.icon("phone")}<span>{self.e(phone)}</span></a>' if phone else '') + '</div>')
         calculator = f'''<div class="leasing" id="leasing-calculator"><h3>{self.t('Предварительный расчёт лизинга')}</h3><div class="leasing-grid"><div><label for="lease-price">{self.t('Стоимость техники')}</label><output id="lease-price-out">15 000 000 ₽</output><input id="lease-price" type="range" min="5000000" max="50000000" step="500000" value="15000000"></div><div><label for="lease-advance">{self.t('Первоначальный взнос')}</label><output id="lease-advance-out">20 %</output><input id="lease-advance" type="range" min="10" max="50" step="5" value="20"></div><div><label for="lease-months">{self.t('Срок лизинга')}</label><output id="lease-months-out">36 мес.</output><input id="lease-months" type="range" min="12" max="60" step="12" value="36"></div></div><div class="leasing-result"><div><span>{self.t('Сумма финансирования без первого взноса')}</span><b id="lease-result">12 000 000 ₽</b></div>{self.btn('Получить консультацию',context='Приобретение техники в лизинг')}</div><p class="disclaimer">{self.t('Расчёт показывает только сумму финансирования без первоначального взноса. Проценты, комиссии, страхование и условия лизинговой компании не учтены. Точный график платежей рассчитывается индивидуально.')}</p></div>'''
-        return f'<section class="info-section buyer-leasing-section" id="leasing"><div class="wrap">{top}{calculator}</div></section>'
+        extra=''.join(f'<input type="hidden" name="lease-{key}" data-lease-value="{key}" data-mail-label="{self.t(label)}">' for key,label in [('price','Стоимость техники'),('advance','Первоначальный взнос'),('months','Срок лизинга'),('financing','Сумма финансирования')])
+        form=inline_request(self.c,'lease-request','Обсудим приобретение в лизинг','Параметры расчёта попадут в заявку. Уточним технику и условия приобретения.','Запрос на приобретение техники в лизинг','Пожелания по лизингу','Модель, организация, планируемая дата приобретения',extra)
+        return f'<section class="info-section buyer-leasing-section" id="leasing"><div class="wrap">{top}<div class="leasing-request-layout">{calculator}{form}</div></div></section>'
 
     def buyers(self):
         g = self.buyer_groups()
         nav = ''.join(f'<a href="#{anchor}">{self.t(label)}{self.icon("arrow-right")}</a>' for anchor,label in [('warranty','Гарантия'),('warranty-conditions','Условия гарантии'),('service','Сервис и ремонт'),('delivery','Доставка и оплата'),('payment','Оплата продукции'),('leasing','Лизинг')])
         result = f'<div class="buyers-page"><div class="wrap"><nav class="content-jump-links" aria-label="{self.t("Информация покупателям")}">{nav}</nav></div>'
         result += self.warranty(g['warranty']) + self.conditions(g['conditions']) + self.service(g['service'])
-        result += self.section('service-advantages',g['advantages']['title'],self.pairs(g['advantages'],'buyer-benefits-grid',['clock','shield','settings','factory']),'buyer-benefits-section')
-        delivery = self.prose(g['delivery']['nodes']) + self.pairs(g['shipping'],'delivery-options',['truck','globe','factory'])
+        service_form = inline_request(self.c,'service-request','Поможем вернуть технику в строй','Опишите автомобиль, неисправность или планируемые работы. Специалисты уточнят объём ремонта.','Заявка на ремонт и сервис','Техника и вид ремонта','Модель, год выпуска, состояние и что требуется сделать')
+        service_banner=f'<div class="service-request-layout"><div><span class="contact-card-icon">{self.icon("settings")}</span><h3>{self.t("Есть вопросы по ремонту?")}</h3><p>{self.t("Обсудите восстановление, модернизацию и обслуживание техники с заводом. Фотографии состояния автомобиля добавьте к письму.")}</p><a href="tel:88003338896">{self.icon("phone")}8 800 333 88 96</a><small>{self.t("Бесплатно по России")}</small></div>{service_form}</div>'
+        result += self.section('service-advantages',g['advantages']['title'],self.pairs(g['advantages'],'buyer-benefits-grid',['clock','shield','settings','factory'])+service_banner,'buyer-benefits-section')
+        delivery = self.prose(g['delivery']['nodes']) + self.pairs(g['shipping'],'delivery-options',['truck','rail','warehouse'])
+        delivery += f'<a class="delivery-logistics-link" href="{self.e(self.local("/perevozka-negabaritnyh-gruzov/"))}">{self.icon("route")}<div><h3>{self.t("Перевозка негабаритных и тяжеловесных грузов")}</h3><p>{self.t("Еврофуры, тралы и тягачи: параметры транспорта и запрос перевозки.")}</p></div>{self.icon("arrow-right")}</a>'
         result += self.section('delivery',g['delivery']['title'],delivery,'buyer-delivery-section','Поставки по России')
         payment, leasing = self.payment(g['payment'])
         result += payment + self.leasing(leasing)
@@ -217,9 +226,16 @@ class Content:
                     f'<div><span class="contact-card-icon">{self.icon("pin")}</span><h3>ООО «Приоритет»</h3><p>{self.t("Миасс, улица 8 Марта, 4")}</p><a class="contact-route" href="{route}" target="_blank" rel="noopener">{self.t("Построить маршрут")}{self.icon("arrow-up-right")}</a></div></article>')
         departments = ''.join(f'<article class="contact-department"><span class="contact-card-icon">{self.icon(ic)}</span><h3>{self.t(title)}</h3>{self.mail(email)}</article>' for ic,title,email in [('people','Отдел маркетинга','sale@prioritetmiass.ru'),('truck','Отдел снабжения','sn@prioritetmiass.ru'),('mail','Общие вопросы','support@prioritetmiass.ru')])
         people = ''.join(f'<article class="contact-person"><span class="contact-card-icon">{self.icon("people")}</span><h3>{self.t(name)}</h3>{self.mail(email)}</article>' for name,email in [('Александр Пилипенко','pilipenko@prioritetmiass.ru'),('Ливенцев Антон','livencev@prioritetmiass.ru'),('Татьяна Патрашкина','patrashkina@prioritetmiass.ru'),('Игорь Князев','knyazev@prioritetmiass.ru')])
+        opportunities=''
+        for ic,kicker,title,description,subject,form_title,label,hint,attach in [
+            ('career','Карьера','Стать частью команды','Расскажите о вашем опыте и направлении, в котором хотите работать.','Карьера: хочу стать частью команды «Приоритет»','Обсудим работу в «Приоритете»','Опыт и направление работы','Профессия, опыт, интересующее направление','Хотите приложить резюме?'),
+            ('partnership','Сотрудничество','Стать дилером','Оставьте контакты компании и регион работы для обсуждения сотрудничества.','Сотрудничество: хочу стать дилером «Приоритета»','Начнём диалог о сотрудничестве','Компания и регион работы','Название компании, регион, направления деятельности','Есть презентация компании?')]:
+            opportunities += (f'<article class="contact-opportunity"><span>{self.icon(ic)}</span><div class="eyebrow">{self.t(kicker)}</div><h3>{self.t(title)}</h3><p>{self.t(description)}</p>'
+                              f'<button type="button" class="btn" data-quote="{self.e(subject)}" data-quote-mode="proposal" data-quote-title="{self.t(form_title)}" data-quote-intro="{self.t(description)}" data-quote-message-label="{self.t(label)}" data-quote-message-hint="{self.t(hint)}" data-quote-attachment-title="{self.t(attach)}">{self.t("Отправить заявку")}{self.icon("arrow-right")}</button></article>')
         return (f'<div class="contacts-page"><div class="wrap">{hotline}<div class="contact-overview"><div class="contact-details-grid">{cards}</div>{location}</div></div>'
                 + self.section('contact-departments','Свяжитесь с нужным отделом',f'<div class="contact-departments-grid">{departments}</div>','contact-departments-section','Прямые контакты')
-                + self.section('marketing-team','Контакты специалистов отдела маркетинга',f'<div class="contact-team-grid">{people}</div>','contact-team-section','Обсудим вашу задачу') + '</div>')
+                + self.section('marketing-team','Контакты специалистов отдела маркетинга',f'<div class="contact-team-grid">{people}</div>','contact-team-section','Обсудим вашу задачу')
+                + self.section('career-and-dealers','Присоединяйтесь к «Приоритету»',f'<div class="contact-opportunities">{opportunities}</div>','contact-opportunities-section','Карьера и сотрудничество') + '</div>')
 
 
 def render_company_content(c):

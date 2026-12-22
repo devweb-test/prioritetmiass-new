@@ -1,0 +1,25 @@
+{
+  "mode": "built-in image_gen",
+  "source": "https://prioritetmiass.ru/customers/",
+  "images": [
+    {
+      "original": "assets/repair-before-original.png",
+      "enhanced": "assets/repair-before-enhanced.png"
+    },
+    {
+      "original": "assets/repair-after-original.png",
+      "enhanced": "assets/repair-after-enhanced.png"
+    }
+  ],
+  "disclosure": "Качество фото улучшено с помощью ИИ; оригиналы сохранены для просмотра.",
+  "prompts": [
+    {
+      "key": "repair-before",
+      "prompt": "Edit target: the supplied original archive photograph, 580 by 380 pixels, showing a severely wrecked Ural fire truck on a low-loader trailer at a factory, with a crane above and a worker at the right. Restore ONLY photographic quality for a factual industrial before/after comparison. Preserve the exact scene, full original composition, camera angle, perspective, framing, all objects and colors. Critically, preserve ALL the physical damage to the truck exactly: the crushed and torn cab, bent hood, twisted roof and equipment body, missing parts, dents, wheel positions and the number 116 on the door. Do NOT repair, rebuild, straighten, beautify or modernize the vehicle. Do NOT alter its configuration, wheels, cabin shape, machinery, background, worker, crane, trailer or readable inscriptions. No invented mechanical details, logos, text, license plate characters, or objects. Reduce compression artifacts and pixel stair-stepping; improve natural clarity, neutral color balance and restrained local contrast. Keep the overcast archival lighting and realistic photographic texture, no HDR or oversharpening. Produce the highest available resolution while keeping the original aspect ratio and full frame, ideally around 2320 by 1520 or larger. No added text, borders, labels or watermark."
+    },
+    {
+      "key": "repair-after",
+      "prompt": "Edit target: the supplied original 580 by 380 archive photograph of a restored red Ural fire truck with a white stripe, parked at the factory. Restore ONLY photographic quality for a factual before/after service comparison. Preserve the exact original truck, camera angle, full composition, proportions, perspective, colors, cabin, grille, wheel count and positions, tires, equipment-body panels, white stripe, roof crane/equipment, mirrors, lights, factory background, tree and the partially obscured license plate. Do NOT redesign, modernize, repair further, add equipment, invent text or make any technical changes. Keep all existing damage/markings/occlusions exactly as in the original; no added logos or fabricated plate characters. Reduce low-resolution compression artifacts and jagged edges, improve natural clarity and restrained local contrast, neutralize only unwanted color cast. Retain the realistic daylight photographic character, no illustration, no HDR and no oversharpening. Highest available output resolution, full original frame and original aspect ratio, ideally around 2320 by 1520 or larger. No added labels, captions, borders or watermark."
+    }
+  ]
+}

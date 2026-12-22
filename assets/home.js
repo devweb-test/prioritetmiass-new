@@ -5,9 +5,10 @@
   const $ = (selector, node = root) => node.querySelector(selector);
   const $$ = (selector, node = root) => [...node.querySelectorAll(selector)];
   const ui = JSON.parse($('#home-ui-data').textContent);
-  const products = JSON.parse($('#home-products-data').textContent);
+  const products = JSON.parse($('#home-products-data')?.textContent || '[]');
   const number = new Intl.NumberFormat(document.documentElement.lang || 'ru');
   const console = $('.home-volume-console');
+  if (console) {
   const cards = $$('.home-model');
   const range = $('#volume-range');
   const volumes = range.dataset.values.split(',');
@@ -39,8 +40,33 @@
   range.addEventListener('input', () => { volume = volumes[Number(range.value)]; visible = 3; updateLineup(); });
   $('#volume-more').addEventListener('click', () => { visible += 3; updateLineup(); });
   updateLineup();
+  }
 
+  const phoneValid = form => {
+    const field = $('input[name=phone]', form), digits = field.value.replace(/\D/g, '');
+    field.setCustomValidity(digits.length >= 7 && digits.length <= 15 && /^[+()\d\s.\-]+$/u.test(field.value) ? '' : ui.phoneError);
+    return form.reportValidity();
+  };
+  const textFromForm = (form, extra = '') => {
+    const fields = new FormData(form);
+    return `${form.dataset.subject}\n\n${extra}${fields.get('topic') ? `Тема: ${fields.get('topic')}\n` : ''}Имя: ${fields.get('name') || '—'}\nТелефон: ${fields.get('phone')}\nE-mail: ${fields.get('email') || '—'}\nОрганизация: ${fields.get('company') || '—'}\n\n${fields.get('message') || ''}\n\nСтраница: ${location.href.split('#')[0]}`;
+  };
+  const prepareEmail = (form, extra = '') => {
+    if (!phoneValid(form)) return;
+    const body = textFromForm(form, extra), subject = form.dataset.subject;
+    const mailto = `mailto:sale@prioritetmiass.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const status = $('.home-form-status', form), message = document.createElement('p'), retry = document.createElement('a'), copy = document.createElement('button');
+    message.textContent = ui.prepared; retry.href = mailto; retry.textContent = ui.retry; copy.type = 'button'; copy.textContent = ui.copy;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(body); copy.textContent = ui.copied; }
+      catch (_) { const field = document.createElement('textarea'); field.value = body; field.readOnly = true; status.append(field); field.focus(); field.select(); }
+    });
+    status.replaceChildren(message, retry, copy); status.hidden = false;
+    window.location.href = mailto;
+  };
+  $$('input[name=phone]').forEach(field => field.addEventListener('input', () => field.setCustomValidity('')));
   const quiz = $('#home-quiz');
+  if (quiz) {
   const steps = $$('.home-quiz-step', quiz);
   const progress = $$('.home-quiz-progress li', quiz);
   const lastStep = steps.length - 1;
@@ -96,37 +122,15 @@
   $('#quiz-next').addEventListener('click', next);
   $('#quiz-back').addEventListener('click', () => { if (step) { step--; showStep(true); } });
   quiz.addEventListener('change', event => { if (event.target.type === 'radio') { $('.home-quiz-error').hidden = true; renderMatches(); } });
-  const phoneValid = form => {
-    const field = $('input[name=phone]', form), digits = field.value.replace(/\D/g, '');
-    field.setCustomValidity(digits.length >= 7 && digits.length <= 15 && /^[+()\d\s.\-]+$/u.test(field.value) ? '' : ui.phoneError);
-    return form.reportValidity();
-  };
-  const textFromForm = (form, extra = '') => {
-    const fields = new FormData(form);
-    return `${form.dataset.subject}\n\n${extra}${fields.get('topic') ? `Тема: ${fields.get('topic')}\n` : ''}Имя: ${fields.get('name') || '—'}\nТелефон: ${fields.get('phone')}\nE-mail: ${fields.get('email') || '—'}\nОрганизация: ${fields.get('company') || '—'}\n\n${fields.get('message') || ''}\n\nСтраница: ${location.href.split('#')[0]}`;
-  };
-  const prepareEmail = (form, extra = '') => {
-    if (!phoneValid(form)) return;
-    const body = textFromForm(form, extra), subject = form.dataset.subject;
-    const mailto = `mailto:sale@prioritetmiass.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    const status = $('.home-form-status', form), message = document.createElement('p'), retry = document.createElement('a'), copy = document.createElement('button');
-    message.textContent = ui.prepared; retry.href = mailto; retry.textContent = ui.retry; copy.type = 'button'; copy.textContent = ui.copy;
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(body); copy.textContent = ui.copied; }
-      catch (_) { const field = document.createElement('textarea'); field.value = body; field.readOnly = true; status.append(field); field.focus(); field.select(); }
-    });
-    status.replaceChildren(message, retry, copy); status.hidden = false;
-    window.location.href = mailto;
-  };
-  $$('input[name=phone]').forEach(field => field.addEventListener('input', () => field.setCustomValidity('')));
   quiz.addEventListener('submit', event => {
     event.preventDefault();
     if (step < lastStep) { next(); return; }
     const extra = names.map((name, index) => `${ui.labels[index]}: ${choiceLabel(name)}`).join('\n') + '\n\n';
     prepareEmail(quiz, extra);
   });
-  $('#home-inquiry').addEventListener('submit', event => { event.preventDefault(); prepareEmail(event.currentTarget); });
   showStep(); renderMatches();
+  }
+  $('#home-inquiry')?.addEventListener('submit', event => { event.preventDefault(); prepareEmail(event.currentTarget); });
 
   $$('[data-rail]').forEach(button => {
     const rail = document.getElementById(button.dataset.rail);

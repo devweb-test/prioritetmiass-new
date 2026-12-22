@@ -40,6 +40,14 @@ def delivery_note(c):
     return f'<p class="request-mail-note">{c["t"]("Откроется почтовая программа. Отправьте подготовленное письмо, чтобы мы получили заявку.")}</p>'
 
 
+def inline_request(c, prefix, title, intro, subject, message_label='Задача и пожелания', placeholder='Опишите вашу задачу', extra=''):
+    fields = request_fields(c, prefix, True).replace(c['t']('Задача и пожелания'), c['t'](message_label)).replace(c['t']('Техника, комплектация, сроки и другие пожелания'), c['t'](placeholder))
+    return (f'<form class="inline-request request-form" data-inline-request data-subject="{c["ESC"](subject)}" aria-labelledby="{prefix}-title">'
+            f'<div class="inline-request-heading"><span>{c["icon"]("comment")}</span><div><h3 id="{prefix}-title">{c["t"](title)}</h3><p>{c["t"](intro)}</p></div></div>'
+            + fields + extra + f'<button class="btn request-submit" type="submit">{c["t"]("Отправить заявку")}{c["icon"]("arrow-right")}</button>'
+            + request_consent(c, prefix) + delivery_note(c) + '<div class="form-status" role="status" hidden></div></form>')
+
+
 def request_dialog(c):
     t, icon = c['t'], c['icon']
     proposal_title = 'Подготовим расчёт для вашей задачи'

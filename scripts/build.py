@@ -5,12 +5,15 @@ from pathlib import Path
 from urllib.parse import urlsplit,unquote
 from bs4 import BeautifulSoup
 from home_sections import render_home
+from commerce_sections import render_catalog, render_product, media_player
+from logistics_sections import render_logistics
 from form_components import request_dialog, request_fields, request_consent, attachment_note, delivery_note
 from content_sections import render_company_content, render_buyers, render_contacts
 ROOT=Path(__file__).resolve().parents[1]
 PAGES=json.loads((ROOT/'data/pages.json').read_text());ASSETS=json.loads((ROOT/'data/assets.json').read_text());BY_PATH={p['path']:p for p in PAGES}
 PAGE=None
 ASSET_VERSION=hashlib.sha256((ROOT/'assets/site.js').read_bytes()+(ROOT/'assets/chrome.css').read_bytes()+(ROOT/'assets/site.css').read_bytes()+(ROOT/'assets/forms.css').read_bytes()).hexdigest()[:12]
+COMMERCE_VERSION=hashlib.sha256((ROOT/'assets/commerce.css').read_bytes()+(ROOT/'assets/commerce.js').read_bytes()).hexdigest()[:12]
 CONTENT_VERSION=hashlib.sha256((ROOT/'assets/content.css').read_bytes()).hexdigest()[:12]
 HOME_VERSION=hashlib.sha256((ROOT/'assets/home.css').read_bytes()+(ROOT/'assets/home.js').read_bytes()).hexdigest()[:12]
 UI_TRANSLATIONS=json.loads((ROOT/'data/ui-translations.json').read_text())
@@ -54,7 +57,7 @@ def clean_markup(raw,remove_h1=False):
  for a in s.select('a[href]'):a['href']=local(a['href'])
  if remove_h1:
   for x in s.select('h1'):x.decompose()
- return str(s)
+ return '\n'.join(line.rstrip() for line in str(s).splitlines())
 
 def routes():
  if PAGE['lang']=='en':return {'home':'/en/','catalog':'/en/catalog/','about':'/en/about-company/','stock':'/en/in-stock/','news':'/en/press-center/','customers':'/en/for-buyers/','contacts':'/en/contact/'}
@@ -68,6 +71,18 @@ def href(key):
  return ESC(local(p))
 
 ICONS={
+ 'triangle':'<path d="m5 3 16 9-16 9Z"/>',
+ 'tank':'<path d="M4 5c0-2 16-2 16 0v13c0 3-16 3-16 0V5ZM4 5c0 3 16 3 16 0M4 17c0 3 16 3 16 0M8 2v3m8-3v3"/>',
+ 'pump':'<circle cx="11" cy="13" r="7"/><path d="M8 13h6m-3-3v6M11 6V3h8v4h-5M4 13H1v5h5m5 2v3M5 23h12"/>',
+ 'body':'<path d="M3 5h18v14H3zM7 5v14m10-14v14M3 9h18M10 15h4M5 19v3m14-3v3"/>',
+ 'paint':'<path d="m10 3 5 5-5 5-5-5 5-5Zm2 7 6 6-4 4-5-5m6-2 4-4M2 3h3m12 0h3m0 4h3M3 13v4M2 21h5"/>',
+ 'chassis':'<path d="M3 9h18M3 15h18M8 9v6m8-6v6M3 7v4m0 2v4m18-10v4m0 2v4M10 7V5h4v2m-4 10v2h4v-2"/>',
+ 'rail':'<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 10h14m-7-7v7M8 18l-3 4m11-4 3 4M7 21h10"/><circle cx="8.5" cy="14.5" r=".7"/><circle cx="15.5" cy="14.5" r=".7"/>',
+ 'warehouse':'<path d="M3 22V8l9-6 9 6v14M1 22h22M7 22V11h10v11M7 15h10m-10 4h10"/>',
+ 'career':'<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 11-6M18 10v10m-5-5h10"/>',
+ 'partnership':'<path d="m3 8 4-4 5 2 5-2 4 4-4 8-5 4-5-3-4-9Z"/><path d="m7 4 4 5 3-2 6 6M7 12l5 4M9 16l3 2"/>',
+ 'route':'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h10a4 4 0 0 1 0 8H7a3 3 0 0 0 0 6h10"/>',
+
  'person':'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v2"/>',
  'comment':'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M7 8h10M7 12h6"/>',
  'paperclip':'<path d="m21 11-8.5 8.5a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7L10 16.4a2 2 0 0 1-2.8-2.8L15 5.8"/>',
@@ -217,33 +232,10 @@ def home():
  return render_home(globals())
 
 def catalog():
- kind=PAGE['kind']
- if kind=='category':products=PAGE['products'];intro='Характеристики, комплектации и фотографии техники. Подберём исполнение под ваши задачи.'
- elif kind=='stock':products=PAGE['products'];intro='Техника в наличии и под заказ. Актуальные сроки готовности и поставки уточняйте у специалистов завода.'
- else:
-  products=[];seen=set()
-  for c in CATS:
-   for pr in c['products']:
-    if pr['path'] not in seen:seen.add(pr['path']);products.append(pr)
-  if PAGE['lang']=='ru':
-   for source in PAGES:
-    if source['kind']=='product' and source['lang']=='ru' and source['path'] not in seen:
-     products.append(ALL_PRODUCTS[source['path']]);seen.add(source['path'])
-  if PAGE['lang']=='en':products=[v for k,v in ALL_PRODUCTS.items() if k.startswith('/en/')]
-  if not products:products=[v for k,v in ALL_PRODUCTS.items() if not k.startswith(('/en/','/es/'))]
-  intro='Пожарная и специальная техника собственного производства. От компактных автомобилей до мощных комплексов пожаротушения.'
- chassis=sorted(set(p['chassis'] for p in products));waters=sorted(set(specvals(p)[0] for p in products if specvals(p)[0]),key=lambda v:float(v) if re.match(r'^\d+(\.\d+)?$',v) else 0)
- chips=f'<a href="{href("catalog")}" class="chip {"active" if kind=="catalog" else ""}">Вся техника</a>'+''.join(f'<a class="chip {"active" if PAGE["path"]==p["path"] else ""}" href="{ESC(local(p["path"]))}">{ESC(p["h1"])}</a>' for p in CATS)
- filters=f'''<aside class="filters" id="catalog-filters"><h3>{t('Фильтры')}</h3><div class="filter-group"><label for="model-search">{t('Найти модель')}</label><input type="search" id="model-search" placeholder="АЦ, КАМАЗ, JAC…" autocomplete="off"></div><div class="filter-group"><span class="filter-title">{t('Шасси')}</span>{''.join(f'<label class="check"><input type="checkbox" name="chassis" value="{ESC(c)}">{ESC(c)}</label>' for c in chassis)}</div><div class="filter-group"><label for="water-filter">{t('Объём воды')}</label><select id="water-filter"><option value="">{t('Все объёмы')}</option>{''.join(f'<option value="{ESC(w)}">{ESC(w)} м³</option>' for w in waters)}</select></div><div class="filter-group"><label class="check"><input type="checkbox" id="stock-filter">{t('Только в наличии')}</label></div><button type="button" class="filter-reset">{t('Сбросить фильтры')}</button><div class="filter-help"><b>{t('Нужна помощь с выбором?')}</b><p>Специалисты завода помогут с комплектацией и характеристиками.</p>{btn('Получить консультацию',cls='small filter-consult')}</div></aside>'''
- return breadcrumbs()+heading(eyebrow='Каталог продукции',intro=intro)+f'<div class="wrap"><div class="category-switcher"><nav class="category-chips" id="catalog-categories" aria-label="{t('Категории каталога')}" tabindex="0">{chips}</nav><div class="category-scroll-controls" hidden><button type="button" class="category-scroll-btn" data-category-direction="-1" aria-controls="catalog-categories" aria-label="{t('Предыдущие категории')}">{icon('arrow-right')}</button><button type="button" class="category-scroll-btn" data-category-direction="1" aria-controls="catalog-categories" aria-label="{t('Следующие категории')}">{icon('arrow-right')}</button></div></div><button class="filter-toggle" type="button" aria-expanded="false" aria-controls="catalog-filters">{t("Фильтры")}<span>{icon("filter")}</span></button><div class="catalog-layout">{filters}<div class="catalog-results"><div class="results-top"><span aria-live="polite"><b id="result-count">{len(products)}</b> {t("моделей")}</span><label>Сортировка: <select id="catalog-sort"><option value="default">{t("По умолчанию")}</option><option value="name">{t("По названию")}</option><option value="stock">{t("Сначала в наличии")}</option></select></label></div><div class="product-grid" id="product-grid">'+''.join(card(pr) for pr in products)+'<p class="empty-results" hidden>По вашим параметрам ничего не найдено. Измените фильтры или обратитесь к специалисту.</p></div><p class="product-note">Указана стоимость из каталога производителя. Актуальные цены и комплектацию уточняйте в отделе продаж.</p></div></div></div>'+ (f'<section class="white content-section"><div class="wrap rich-content">{clean_markup(PAGE["html"])}</div></section>' if PAGE['html'] else '')+cta()
+ return render_catalog(globals())
 
 def product():
- pr=ALL_PRODUCTS.get(PAGE['path'],{});water,crew=specvals(pr) if pr else ('','');first=next((u for u in PAGE['images'] if asset(u)),'');price=pr.get('price') or tr('Цена по запросу');chassis=pr.get('chassis','')
- # Product gallery: use photographs present inside the source description, not unrelated cards.
- extra=[]
- for u in PAGE['images'][1:]:
-  if u!=first and any(z in u.lower() for z in ['photo-','dsc_','img_']) and asset(u):extra.append(u)
- return breadcrumbs(catalog=True)+f'''<div class="wrap"><div class="product-hero"><div class="product-stage">{f'<span class="badge">{t("В наличии")}</span>' if pr.get('available') else ''}<button type="button" data-lightbox="{ESC(asset(first))}" aria-label="Увеличить фото {ESC(PAGE['h1'])}">{img(first,PAGE['h1'],eager=True)}</button><span class="zoom-hint">Нажмите, чтобы рассмотреть</span></div><div class="product-summary"><div class="eyebrow">{t('Пожарная техника')} / PRIORITET</div><h1>{ESC(PAGE['h1'])}</h1><div class="mini-spec"><span>{t('Шасси')}<b>{ESC(chassis)}</b></span>{f'<span>{t("Вода")}<b>{ESC(water)} м³</b></span>' if water else ''}{f'<span>{t("Расчёт")}<b>{crew} чел.</b></span>' if crew else ''}</div><p class="price">{ESC(price)}</p><p class="price-note">Актуальная стоимость зависит от комплектации</p><div style="margin-top:24px">{btn('Получить предложение',context=PAGE['h1'])}</div><p class="contact-note">Поможем с комплектацией, условиями приобретения и доставки.</p></div></div><nav class="detail-nav"><a href="#description">{t('Описание')}</a><a href="#specifications">{t('Характеристики')}</a><a href="#warranty">{t('Гарантия и сервис')}</a></nav><div class="product-details"><div class="rich-content"><h2 id="description">{t('Описание')}</h2><p>{ESC(PAGE.get('intro',''))}</p>{f'<div class="gallery">'+''.join(f'<button type="button" data-lightbox="{ESC(asset(u))}" aria-label="Увеличить фотографию">{img(u,PAGE["h1"])}</button>' for u in extra[:6])+'</div>' if extra else ''}<h2 id="specifications">{t('Характеристики')}</h2>{clean_markup(PAGE['html']) or '<p>Подробные технические характеристики уточняйте у специалистов завода.</p>'}<h2 id="warranty">{t('Гарантия и сервис')}</h2><p>На всю автотехнику предоставляется гарантия. Гарантийный срок исчисляется с даты продажи автотехники. Доступны гарантийное и послегарантийное обслуживание.</p><p><a href="{href('customers')}#warranty">{t('Условия гарантии и обслуживания')}{icon('arrow-right')}</a></p></div><aside class="side-note"><span class="note-icon">{icon("shield")}</span><h3>Техника под ваши требования</h3><p>Обсудим состав оборудования, условия эксплуатации и особенности комплектации.</p>{btn('Получить консультацию',cls='small outline',context=PAGE['h1'])}</aside></div></div><section class="section white"><div class="wrap"><div class="section-head"><h2>{t('Похожие модели')}</h2><a class="link-arrow" href="{href('catalog')}">{t('Весь каталог')}{ARROW}</a></div><div class="product-grid">{''.join(card(p) for p in PAGE['products'][:3])}</div></div></section>{cta()}'''
+ return render_product(globals())
 
 def company_content():
  return render_company_content(globals())
@@ -263,6 +255,7 @@ def news():
  return breadcrumbs()+heading(title=tr('Пресс-центр'),eyebrow='События компании',intro='Новые разработки, поставки техники, выставки и жизнь нашего производства.')+f'<div class="wrap" style="padding-bottom:85px"><div class="news-grid" id="news-grid">'+''.join(newscard(p) for p in items)+f'</div><div class="pagination-more"><button class="btn outline" id="news-more" hidden>Показать ещё{ARROW}</button></div></div>'+cta()
 
 def article():
+ if PAGE['path']=='/perevozka-negabaritnyh-gruzov/':return render_logistics(globals())
  image=next((u for u in PAGE['images'] if asset(u)),'');raw=PAGE['html'];s=BeautifulSoup(raw,'html.parser')
  # The page title is already rendered in the page heading.
  for h in list(s.select('h2')):
@@ -270,6 +263,8 @@ def article():
  for x in list(s.select('p')):
   if x.get_text(' ',strip=True)==PAGE.get('date') and PAGE.get('date'):x.decompose()
  media=''.join(f'<p><a class="btn outline" href="{ESC(u)}" target="_blank" rel="noopener">{t('Смотреть видео')}{icon('arrow-up-right')}</a></p>' for u in PAGE.get('media',[]))
+ records=json.loads((ROOT/'data/article-media.json').read_text()).get(PAGE['path'],[])
+ if records:media=media_player(globals(),records,asset(image),PAGE['h1'])
  return breadcrumbs()+f'<div class="wrap page-heading article-head"><div class="eyebrow">{t("Пресс-центр") if PAGE.get("date") else t("Компания")}</div><h1>{ESC(PAGE["h1"])}</h1>'+ (f'<p class="article-meta">{ESC(PAGE["date"])}</p>' if PAGE.get('date') else '')+'</div>'+ (f'<div class="wrap">{img(image,PAGE["h1"],"article-hero",True)}</div>' if image else '')+f'<section class="article-body"><div class="wrap"><div class="rich-content">{clean_markup(str(s))}{media}</div>'+ (f'<div class="gallery">'+''.join(f'<button data-lightbox="{ESC(asset(u))}" type="button" aria-label="Увеличить фото">{img(u,PAGE["h1"])}</button>' for u in PAGE['images'][1:9] if asset(u))+'</div>' if len(PAGE['images'])>1 else '')+f'<div style="margin-top:40px"><a class="link-arrow" href="{href("news")}">Все публикации{ARROW}</a></div></div></section>'+cta()
 
 def search():
@@ -293,16 +288,17 @@ def render(p):
  global PAGE;PAGE=p
  kind=p['kind'];body={'home':home,'catalog':catalog,'category':catalog,'stock':catalog,'product':product,'about':about,'customers':customers,'contacts':contacts,'news':news,'article':article,'search':search}.get(kind,article)()
  depth=len([s for s in p['path'].strip('/').split('/') if s]);prefix='../'*depth or './'
- home_assets=(f'<link rel="stylesheet" href="{prefix}assets/home.css?v={HOME_VERSION}"><script src="{prefix}assets/home.js?v={HOME_VERSION}" defer></script>' if kind=='home' else '')
- content_assets=(f'<link rel="stylesheet" href="{prefix}assets/content.css?v={CONTENT_VERSION}">' if kind in ['about','customers','contacts'] else '')
+ home_assets=(f'<link rel="stylesheet" href="{prefix}assets/home.css?v={HOME_VERSION}"><script src="{prefix}assets/home.js?v={HOME_VERSION}" defer></script>' if kind in ['home','catalog','category','stock','product'] else '')
+ content_assets=(f'<link rel="stylesheet" href="{prefix}assets/content.css?v={CONTENT_VERSION}">' if kind in ['about','customers','contacts'] or p['path']=='/perevozka-negabaritnyh-gruzov/' else '')
+ commerce_assets=(f'<link rel="stylesheet" href="{prefix}assets/commerce.css?v={COMMERCE_VERSION}"><script src="{prefix}assets/commerce.js?v={COMMERCE_VERSION}" defer></script>' if kind in ['catalog','category','stock','product'] or p['path'] in json.loads((ROOT/'data/article-media.json').read_text()) else '')
  # Preserve original title and description verbatim; omit absent descriptions.
  metadata=f'<title>{ESC(p["title"])}</title>'+(f'<meta name="description" content="{ESC(p["description"])}">' if p['description'] is not None else '')
- return f'''<!doctype html><html lang="{p['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{metadata}<meta name="robots" content="noindex, nofollow"><meta name="googlebot" content="noindex, nofollow"><meta name="yandex" content="noindex, nofollow"><meta name="theme-color" content="#e32629"><link rel="canonical" href="{ESC(p.get('source','https://prioritetmiass.ru'+p['path']))}"><link rel="icon" type="image/svg+xml" href="{prefix}assets/brand.svg"><link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSION}"><link rel="stylesheet" href="{prefix}assets/chrome.css?v={ASSET_VERSION}"><script src="{prefix}assets/site.js?v={ASSET_VERSION}" defer></script>{home_assets}{content_assets}<link rel="stylesheet" href="{prefix}assets/forms.css?v={ASSET_VERSION}"></head><body id="top" data-depth="{depth}" data-kind="{kind}">{localize_ui(header())}<main id="main">{localize_ui(body)}</main>{localize_ui(footer())}{localize_ui(modals())}</body></html>'''
+ return f'''<!doctype html><html lang="{p['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{metadata}<meta name="robots" content="noindex, nofollow"><meta name="googlebot" content="noindex, nofollow"><meta name="yandex" content="noindex, nofollow"><meta name="theme-color" content="#e32629"><link rel="canonical" href="{ESC(p.get('source','https://prioritetmiass.ru'+p['path']))}"><link rel="icon" type="image/svg+xml" href="{prefix}assets/brand.svg"><link rel="stylesheet" href="{prefix}assets/site.css?v={ASSET_VERSION}"><link rel="stylesheet" href="{prefix}assets/chrome.css?v={ASSET_VERSION}"><script src="{prefix}assets/site.js?v={ASSET_VERSION}" defer></script>{home_assets}{content_assets}{commerce_assets}<link rel="stylesheet" href="{prefix}assets/forms.css?v={ASSET_VERSION}"></head><body id="top" data-depth="{depth}" data-kind="{kind}">{localize_ui(header())}<main id="main">{localize_ui(body)}</main>{localize_ui(footer())}{localize_ui(modals())}</body></html>'''
 
 if __name__=='__main__':
  for p in PAGES:
-  out=ROOT/p['path'].lstrip('/')/'index.html';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(render(p))
- p={'path':'/search/','lang':'ru','kind':'search','h1':'Поиск по сайту','title':'Поиск — ПРИОРИТЕТ','description':None};out=ROOT/'search/index.html';out.parent.mkdir(exist_ok=True);out.write_text(render(p))
+  out=ROOT/p['path'].lstrip('/')/'index.html';out.parent.mkdir(parents=True,exist_ok=True);out.write_text('\n'.join(re.sub(r'^[ \t]+',lambda m:m[0].expandtabs(2),line.rstrip()) for line in render(p).splitlines())+'\n')
+ p={'path':'/search/','lang':'ru','kind':'search','h1':'Поиск по сайту','title':'Поиск — ПРИОРИТЕТ','description':None};out=ROOT/'search/index.html';out.parent.mkdir(exist_ok=True);out.write_text('\n'.join(re.sub(r'^[ \t]+',lambda m:m[0].expandtabs(2),line.rstrip()) for line in render(p).splitlines())+'\n')
  p={'path':'/','lang':'ru','kind':'article','h1':'Страница не найдена','title':'Страница не найдена — ПРИОРИТЕТ','description':None,'html':'<p>Проверьте адрес или воспользуйтесь каталогом и поиском по сайту.</p>','images':[]};(ROOT/'404.html').write_text(render(p).replace('<head>','<head><base href="/prioritetmiass-new/">'))
  (ROOT/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
  (ROOT/'.nojekyll').write_text('')

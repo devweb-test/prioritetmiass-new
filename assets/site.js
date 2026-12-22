@@ -72,12 +72,17 @@
     dialog.showModal();
     document.body.classList.add('locked');
   };
+  const quoteDefaults = {message:$('label[for=quote-message]').textContent,hint:$('#quote-message').placeholder,attachment:$('.request-attachment b',quote).textContent};
   $$('[data-quote]').forEach(button => button.addEventListener('click', () => {
     closeMobile();
     const callback = button.dataset.quoteMode === 'callback' || /звонок/i.test(button.dataset.quote);
     quote.dataset.mode = callback ? 'callback' : 'proposal';
-    $('#quote-title').textContent = callback ? quote.dataset.titleCallback : quote.dataset.titleProposal;
-    $('#quote-intro').textContent = callback ? quote.dataset.introCallback : quote.dataset.introProposal;
+    $('.quote-form').reset();
+    $('#quote-title').textContent = button.dataset.quoteTitle || (callback ? quote.dataset.titleCallback : quote.dataset.titleProposal);
+    $('#quote-intro').textContent = button.dataset.quoteIntro || (callback ? quote.dataset.introCallback : quote.dataset.introProposal);
+    $('label[for=quote-message]').textContent = button.dataset.quoteMessageLabel || quoteDefaults.message;
+    $('#quote-message').placeholder = button.dataset.quoteMessageHint || quoteDefaults.hint;
+    $('.request-attachment b',quote).textContent = button.dataset.quoteAttachmentTitle || quoteDefaults.attachment;
     const context = $('#quote-context');
     context.textContent = button.dataset.quote;
     context.hidden = callback || ['Общий запрос', 'Коммерческое предложение'].includes(button.dataset.quote);
@@ -129,6 +134,24 @@
     location.href = mailto;
   });
   $('#quote-phone')?.addEventListener('input', event => event.currentTarget.setCustomValidity(''));
+  $$('[data-inline-request]').forEach(form => {
+    const phone = $('input[name=phone]',form);
+    phone.addEventListener('input',()=>phone.setCustomValidity(''));
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      const digits=phone.value.replace(/\D/g,'');
+      phone.setCustomValidity(digits.length>=7&&digits.length<=15&&/^[+()\d\s.\-]+$/u.test(phone.value)?'':'Укажите телефон: от 7 до 15 цифр.');
+      if(!form.reportValidity())return;
+      const fields=new FormData(form);
+      const extra=$$('input[data-mail-label]',form).map(field=>field.dataset.mailLabel+': '+field.value).join('\n');
+      const body=`${form.dataset.subject}\n\nИмя: ${fields.get('name')||'—'}\nТелефон: ${fields.get('phone')}\nE-mail: ${fields.get('email')||'—'}\n${extra}\n\n${fields.get('message')||''}\n\nСтраница: ${location.href}`;
+      const mailto='mailto:sale@prioritetmiass.ru?subject='+encodeURIComponent(form.dataset.subject)+'&body='+encodeURIComponent(body);
+      const status=$('.form-status',form),retry=document.createElement('a');
+      status.replaceChildren(document.createTextNode('Письмо с заявкой подготовлено. Отправьте его из почтовой программы. '));
+      retry.href=mailto;retry.textContent='Открыть письмо ещё раз';status.append(retry);status.hidden=false;
+      location.href=mailto;
+    });
+  });
   const categories = $('#catalog-categories');
   if (categories) {
     const controls = $('.category-scroll-controls', categories.parentElement);
@@ -165,56 +188,6 @@
     };
     document.fonts.ready.then(positionActiveCategory);
     syncCategories();
-  }
-  const productGrid = $('#product-grid');
-  if (productGrid) {
-    const filterPanel = $('#catalog-filters');
-    const syncFilterPosition = () => filterPanel.classList.toggle(
-      'filters-too-tall', filterPanel.offsetHeight > window.innerHeight - 135
-    );
-    new ResizeObserver(syncFilterPosition).observe(filterPanel);
-    window.addEventListener('resize', syncFilterPosition, { passive: true });
-    syncFilterPosition();
-    const cards = $$('.product-card', productGrid);
-    cards.forEach((card, index) => card.dataset.originalOrder = String(index));
-    const filter = () => {
-      const query = ($('#model-search')?.value || '').trim().toLocaleLowerCase('ru');
-      const brands = $$('input[name=chassis]:checked').map(input => input.value);
-      const water = $('#water-filter').value;
-      const stock = $('#stock-filter').checked;
-      let count = 0;
-      cards.forEach(card => {
-        const match = (!query || `${card.dataset.name} ${card.dataset.chassis}`.toLocaleLowerCase('ru').includes(query)) && (!brands.length || brands.includes(card.dataset.chassis)) && (!water || card.dataset.water === water) && (!stock || card.dataset.stock === '1');
-        card.hidden = !match;
-        if (match) count++;
-      });
-      $('#result-count').textContent = String(count);
-      $('.empty-results', productGrid).hidden = count > 0;
-    };
-    $('#model-search').addEventListener('input', filter);
-    $$('#catalog-filters input[type=checkbox], #catalog-filters select').forEach(input => input.addEventListener('change', filter));
-    $('.filter-reset').addEventListener('click', () => {
-      $('#model-search').value = '';
-      $('#water-filter').value = '';
-      $$('#catalog-filters input[type=checkbox]').forEach(input => input.checked = false);
-      filter();
-    });
-    $('#catalog-sort').addEventListener('change', event => {
-      const order = event.target.value;
-      const sorted = [...cards].sort((a, b) => order === 'name' ? a.dataset.name.localeCompare(b.dataset.name, 'ru', { numeric: true }) : order === 'stock' ? Number(b.dataset.stock) - Number(a.dataset.stock) || Number(a.dataset.originalOrder) - Number(b.dataset.originalOrder) : Number(a.dataset.originalOrder) - Number(b.dataset.originalOrder));
-      sorted.forEach(card => productGrid.insertBefore(card, $('.empty-results', productGrid)));
-    });
-    $('.filter-toggle')?.addEventListener('click', event => {
-      const button = event.currentTarget;
-      const open = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', String(open));
-      $('#catalog-filters').classList.toggle('open', open);
-    });
-    const params = new URLSearchParams(location.search);
-    if (params.get('q')) $('#model-search').value = params.get('q');
-    const chassis = params.get('chassis');
-    if (chassis) { const field = $$('input[name=chassis]').find(input => input.value === chassis); if (field) field.checked = true; }
-    if (params.get('q') || chassis) filter();
   }
   const newsGrid = $('#news-grid');
   if (newsGrid) {
@@ -258,6 +231,8 @@
       $('#lease-advance-out').textContent = `${advance} %`;
       $('#lease-months-out').textContent = `${months} мес.`;
       $('#lease-result').textContent = money(price * (1 - advance / 100));
+      const values = {price:money(price),advance:`${advance} %`,months:`${months} мес.`,financing:money(price*(1-advance/100))};
+      $$('[data-lease-value]').forEach(field=>field.value=values[field.dataset.leaseValue]);
     };
     $$('.leasing input[type=range]').forEach(input => input.addEventListener('input', update));
     update();
