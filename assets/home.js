@@ -6,6 +6,9 @@
   const $$ = (selector, node = root) => [...node.querySelectorAll(selector)];
   const ui = JSON.parse($('#home-ui-data').textContent);
   const products = JSON.parse($('#home-products-data')?.textContent || '[]');
+  const mobileView = matchMedia('(max-width: 700px)');
+  const heroPhoto = $('.hero-photo');
+  if (heroPhoto) heroPhoto.closest('.hero').style.setProperty('--hero-scene', `url("${heroPhoto.src}")`);
   const number = new Intl.NumberFormat(document.documentElement.lang || 'ru');
   const console = $('.home-volume-console');
   if (console) {
@@ -15,10 +18,10 @@
   let volume = console.dataset.initialVolume, brand = '', visible = 3;
   const updateLineup = () => {
     const matches = cards.filter(card => (!volume || card.dataset.volume === volume) && (!brand || card.dataset.brand === brand));
-    const shown = new Set(matches.slice(0, visible));
+    const shown = new Set(matches.slice(0, mobileView.matches ? matches.length : visible));
     cards.forEach(card => { card.hidden = !shown.has(card); });
     $('#volume-count').textContent = String(matches.length);
-    $('#volume-more').hidden = matches.length <= visible;
+    $('#volume-more').hidden = mobileView.matches || matches.length <= visible;
     $('.home-model-empty').hidden = matches.length > 0;
     $('#volume-value').textContent = volume ? number.format(Number(volume)) : ui.countAll;
     $('#volume-unit').hidden = !volume;
@@ -28,6 +31,7 @@
     $$('[data-volume]', console).forEach(button => button.setAttribute('aria-pressed', String(button.dataset.volume === volume)));
     $$('[data-brand]', console).forEach(button => button.setAttribute('aria-pressed', String(button.dataset.brand === brand)));
     if (volume) range.value = String(volumes.indexOf(volume));
+    const rail = $('#volume-models');rail.scrollTo({left:0,behavior:'instant'});rail.dispatchEvent(new Event('railchange'));
   };
   console.addEventListener('click', event => {
     const button = event.target.closest('button');
@@ -39,6 +43,7 @@
   });
   range.addEventListener('input', () => { volume = volumes[Number(range.value)]; visible = 3; updateLineup(); });
   $('#volume-more').addEventListener('click', () => { visible += 3; updateLineup(); });
+  mobileView.addEventListener('change', updateLineup);
   updateLineup();
   }
 
@@ -132,22 +137,36 @@
   }
   $('#home-inquiry')?.addEventListener('submit', event => { event.preventDefault(); prepareEmail(event.currentTarget); });
 
+  const moveRail = (rail, direction) => {
+    const cards = [...rail.children].filter(card => !card.hidden && card.getClientRects().length);
+    if (!cards.length) return;
+    const left = rail.scrollLeft, edge = rail.getBoundingClientRect().left;
+    const points = cards.map(card => card.getBoundingClientRect().left - edge + left);
+    const target = direction > 0 ? points.find(point => point > left + 4) : points.findLast(point => point < left - 4);
+    const end = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    rail.scrollTo({left:Math.max(0,Math.min(end,target ?? (direction > 0 ? end : 0))),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  };
   $$('[data-rail]').forEach(button => {
     const rail = document.getElementById(button.dataset.rail);
-    button.addEventListener('click', () => {
-      const card = rail.firstElementChild;
-      rail.scrollBy({ left: Number(button.dataset.direction) * (card.getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 24)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    if (rail) button.addEventListener('click', () => moveRail(rail, Number(button.dataset.direction)));
+  });
+  $$('.home-review-rail, .home-award-rail, .home-stock-rail, .home-mobile-rail').forEach(rail => {
+    const sync = () => {
+      if (rail.classList.contains('home-mobile-rail')) rail.tabIndex = mobileView.matches ? 0 : -1;
+      const end = Math.max(0,rail.scrollWidth - rail.clientWidth);
+      $$(`[data-rail="${rail.id}"]`).forEach(button => {button.disabled = Number(button.dataset.direction) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= end - 2;});
+      const controls = rail.nextElementSibling;
+      if (controls?.classList.contains('home-mobile-controls')) controls.hidden = !mobileView.matches || end <= 2;
+      rail.classList.toggle('is-single', [...rail.children].filter(card => !card.hidden).length <= 1);
+    };
+    rail.addEventListener('scroll',sync,{passive:true});rail.addEventListener('railchange',sync);
+    new ResizeObserver(sync).observe(rail);mobileView.addEventListener('change',sync);sync();
+    rail.addEventListener('keydown',event => {
+      if(event.target!==rail||event.altKey||event.ctrlKey||event.metaKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+      if(rail.scrollWidth<=rail.clientWidth+2)return;
+      event.preventDefault();moveRail(rail,event.key==='ArrowRight'?1:-1);
     });
   });
-  $$('.home-review-rail, .home-award-rail, .home-stock-rail').forEach(rail => {
-    const sync = () => $$(`[data-rail="${rail.id}"]`).forEach(button => { button.disabled = Number(button.dataset.direction) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2; });
-    rail.addEventListener('scroll', sync, { passive: true }); new ResizeObserver(sync).observe(rail); sync();
-  });
-  $('.home-stock-rail')?.addEventListener('keydown', event => {
-    if(event.target!==event.currentTarget||event.altKey||event.ctrlKey||event.metaKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
-    event.preventDefault();
-    const rail=event.currentTarget,card=rail.firstElementChild;
-    rail.scrollBy({left:(event.key==='ArrowRight'?1:-1)*(card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||24)),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  });
+
 
 })();

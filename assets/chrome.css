@@ -223,3 +223,18 @@ nav.breadcrumbs{display:block;padding-top:22px;padding-bottom:22px;white-space:n
 .lightbox .lightbox-nav{position:absolute;top:50%;z-index:2;transform:translateY(-50%);display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid #d2dfe8;border-radius:6px;background:#ffffffed;color:#b11a38;box-shadow:0 5px 18px #152f411c;cursor:pointer;backdrop-filter:blur(8px)}
 .lightbox-nav[data-lightbox-direction="-1"]{left:13px}.lightbox-nav[data-lightbox-direction="1"]{right:13px}.lightbox-nav[data-lightbox-direction="-1"]>.svg-icon{transform:rotate(180deg)}.lightbox-nav>.svg-icon{width:23px;height:23px}.lightbox .lightbox-nav:hover{background:#bd1421;border-color:#bd1421;color:#fff}.lightbox.has-gallery img{touch-action:pan-y pinch-zoom}
 @media(max-width:700px){.lightbox-nav[data-lightbox-direction="-1"]{left:7px}.lightbox-nav[data-lightbox-direction="1"]{right:7px}.lightbox .lightbox-nav{width:43px;height:43px}}
+
+/* Main mobile destinations, with real links for the static catalog. */
+.mobile-bottom-nav{display:none}
+@media(max-width:700px){
+ :root{--mobile-nav-space:calc(68px + env(safe-area-inset-bottom))}
+ body{padding-bottom:var(--mobile-nav-space)}
+ .mobile-cta{display:none!important}
+ .mobile-bottom-nav{position:fixed;z-index:65;left:0;right:0;bottom:0;height:var(--mobile-nav-space);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:#fffffff5;border-top:1px solid #dae2e9;box-shadow:0 -5px 22px #172f4212;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+ .mobile-bottom-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;border-radius:10px;color:#526b7d;font-size:10px;line-height:1.4;font-weight:650}
+ .mobile-bottom-link>.svg-icon{width:22px;height:22px;stroke-width:1.8}
+ .mobile-bottom-link.is-active{background:#fcf0f2;color:#bd1421}
+ .mobile-bottom-link:active{background:#f1f4f7}
+ .back-top{bottom:calc(var(--mobile-nav-space) + 16px)}
+ .site-header .main-nav{max-height:calc(100dvh - 80px - var(--mobile-nav-space))}
+}

@@ -135,3 +135,65 @@
 /* A more legible article link in press-center cards. */
 .press-news .press-news-card .home-news-read{font-size:16px;font-weight:750;line-height:1.5;gap:14px}
 .press-news .press-news-card .home-news-read>.svg-icon{width:20px;height:20px}
+
+/* Shared swipe rails keep the mobile page compact, with a glimpse of the next card. */
+.home-mobile-controls{display:none}
+@media(max-width:700px){
+ .home-mobile-rail{display:flex!important;align-items:stretch;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0 12px}
+ .home-mobile-rail::-webkit-scrollbar{display:none;width:0;height:0}
+ .home-mobile-rail>*{flex:0 0 86%;min-width:0;scroll-snap-align:start;scroll-margin-inline:0;border-radius:16px}
+ .home-mobile-rail.is-single>:not([hidden]){flex-basis:100%}
+ .home-mobile-rail:focus-visible{outline:2px solid #bd1421;outline-offset:4px;border-radius:12px}
+ .home-mobile-controls{display:flex;justify-content:flex-start;margin-top:16px}
+ .home-mobile-controls .home-rail-nav,.home-page .home-rail-nav{gap:9px}
+ .home-mobile-controls .home-rail-nav button,.home-page .home-rail-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #d5dfe7;background:#fff;color:#2a4355}
+ .home-mobile-controls .home-rail-nav button:disabled,.home-page .home-rail-nav button:disabled{opacity:.35}
+ .home-mobile-controls .home-rail-nav svg,.home-page .home-rail-nav svg{width:20px;height:20px}
+ .home-process .home-mobile-controls .home-rail-nav button{border-color:#ffffff75}
+ .home-benefits-layout>.home-mobile-controls{margin-top:-6px}
+ .home-categories .category-card{padding:22px;min-height:330px}
+ .home-categories .category-card h3{font-size:18px;line-height:1.3;letter-spacing:-.025em;max-width:none;min-height:70px;word-break:normal;overflow-wrap:normal}
+ .home-categories .category-card>p{margin-top:11px}
+ .home-categories .category-card img{height:155px;margin-top:auto}
+ .home-categories .category-card .cat-link{font-size:11px;gap:12px}
+ .home-model-grid.home-mobile-rail>.home-model{border-radius:16px}
+ .home-model-grid.home-mobile-rail .home-model-actions .btn{font-size:11px}
+ .home-benefits-grid.home-mobile-rail>.home-benefit{display:block;padding:24px}
+ .home-benefits-grid.home-mobile-rail .home-benefit>span{margin-bottom:20px}
+ .home-benefits-grid.home-mobile-rail .home-benefit h3{font-size:21px}
+ .home-benefits-grid.home-mobile-rail .home-benefit p{font-size:13px;line-height:1.85}
+ .home-process-grid.home-mobile-rail>.home-process-card{padding:24px;min-height:275px}
+ .home-process-grid.home-mobile-rail .home-process-card h3{font-size:21px}
+ .home-clients .home-mobile-rail>.home-company-card{flex-basis:62%;padding:24px 18px;min-height:180px}
+ .home-clients .home-mobile-rail .home-company-card h3{font-size:12px}
+ .home-partners .home-mobile-rail>.home-company-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:24px}
+ .home-partners .home-mobile-rail .home-company-card>div{width:100%;height:90px;min-height:90px;max-height:none;justify-content:flex-start;margin:0 0 18px}
+ .home-partners .home-mobile-rail .home-company-card h3{font-size:15px}
+ .home-partners .home-mobile-rail .home-company-card p{font-size:12px;line-height:1.8;margin-top:10px}
+ .home-document-grid.home-mobile-rail>.home-document{display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding:24px}
+ .home-document-grid.home-mobile-rail .home-document>button{width:120px;height:168px;align-self:center;flex-shrink:0}
+ .home-document-grid.home-mobile-rail .home-document>div{width:100%}
+ .home-document-grid.home-mobile-rail .home-document h3{font-size:16px;line-height:1.4}
+ .home-document-grid.home-mobile-rail .home-document a{font-size:12px}
+ .home-news .home-mobile-rail>.home-news-card{display:flex;flex-direction:column;padding:0;grid-column:auto;grid-row:auto;min-height:0;gap:0;isolation:auto}
+ .home-news .home-mobile-rail .home-news-image,.home-news .home-mobile-rail .home-news-featured .home-news-image{position:relative;inset:auto;width:100%;height:180px;min-height:180px;margin:0;z-index:auto;flex-shrink:0}
+ .home-news .home-mobile-rail .home-news-copy,.home-news .home-mobile-rail .home-news-featured .home-news-copy{padding:22px;flex:1;justify-content:flex-start;margin:0}
+ .home-news .home-mobile-rail .home-news-copy h3{font-size:20px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin-top:14px}
+ .home-news .home-mobile-rail .home-news-copy>p{font-size:13px;line-height:1.8;-webkit-line-clamp:3;margin-top:15px}
+ .home-news .home-mobile-rail .home-news-read{font-size:14px;margin-top:auto;padding-top:22px}
+ .home-stock-rail>.sales-model{flex-basis:86%;border-radius:16px}
+ .home-stock .home-rail-footer{align-items:flex-start}
+ .home-stock .home-rail-nav{order:-1}
+ .home-stock .home-rail-footer>p{max-width:100%;align-self:flex-start}
+ .home-stock .home-rail-footer>p+.home-rail-nav{align-self:flex-start}
+ .home-page .hero.hero-factory{isolation:isolate;background:#0d1b27}
+ .home-page .hero.hero-factory:before{content:'';position:absolute;inset:0;background-image:var(--hero-scene);background-size:cover;background-position:0% 50%;opacity:.8;z-index:0}
+ .home-page .hero-factory .hero-photo{height:auto;aspect-ratio:2400/1086;object-fit:contain;object-position:center bottom;z-index:0;mask-image:linear-gradient(180deg,transparent,#000 12%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%)}
+ .home-page .hero.hero-factory:after{z-index:1;background:linear-gradient(180deg,#07131dd9 0%,#07131dce 50%,#07131d91 72%,#07131d1a 100%)}
+ .home-page .hero-factory .wrap{position:relative;z-index:2;padding-top:32px;padding-bottom:calc(45.25vw + 16px)}
+ .home-page .hero-factory .hero-copy>p{color:#e0e7ed}
+ .home-page .hero-factory .hero-orders{color:#e3eaf0}
+}
+@media(max-width:360px){.home-categories .category-card{padding:20px}.home-categories .category-card h3{font-size:17px}.home-model-grid.home-mobile-rail .home-model-heading,.home-model-grid.home-mobile-rail .home-model dl{padding-left:20px;padding-right:20px}.home-model-grid.home-mobile-rail .home-model-actions{padding-left:20px;padding-right:20px}.home-model-grid.home-mobile-rail .home-model-actions .btn{font-size:10px}}
+
+@media(max-width:360px){.home-page .hero-factory .wrap{padding-top:26px;padding-bottom:calc(45.25vw + 8px)}}
