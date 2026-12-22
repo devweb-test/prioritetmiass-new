@@ -84,7 +84,7 @@
     if (!button.dataset.lightbox) return;
     const image = $('img', imageDialog);
     image.src = button.dataset.lightbox;
-    image.alt = $('img', button)?.alt || 'Фотография техники «Приоритет»';
+    image.alt = button.dataset.imageAlt || $('img', button)?.alt || 'Фотография техники «Приоритет»';
     showDialog(imageDialog);
   }));
   $('.quote-form')?.addEventListener('submit', event => {
@@ -106,8 +106,52 @@
     status.hidden = false;
     location.href = mailto;
   });
+  const categories = $('#catalog-categories');
+  if (categories) {
+    const controls = $('.category-scroll-controls', categories.parentElement);
+    const previous = $('[data-category-direction="-1"]', controls);
+    const next = $('[data-category-direction="1"]', controls);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const syncCategories = () => {
+      const end = Math.max(0, categories.scrollWidth - categories.clientWidth);
+      controls.hidden = end <= 1;
+      previous.disabled = categories.scrollLeft <= 1;
+      next.disabled = categories.scrollLeft >= end - 1;
+    };
+    const moveCategories = direction => categories.scrollBy({
+      left: direction * Math.max(160, categories.clientWidth * .72),
+      behavior: reducedMotion.matches ? 'instant' : 'smooth'
+    });
+    $$('[data-category-direction]', controls).forEach(button => {
+      button.addEventListener('click', () => moveCategories(Number(button.dataset.categoryDirection)));
+    });
+    categories.addEventListener('scroll', syncCategories, { passive: true });
+    categories.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      moveCategories(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    new ResizeObserver(syncCategories).observe(categories);
+    const positionActiveCategory = () => {
+      const active = $('.chip.active', categories);
+      if (active) {
+        const left = active.getBoundingClientRect().left - categories.getBoundingClientRect().left + categories.scrollLeft;
+        categories.scrollTo({ left: Math.max(0, left - (categories.clientWidth - active.offsetWidth) / 2), behavior: 'instant' });
+      }
+      syncCategories();
+    };
+    document.fonts.ready.then(positionActiveCategory);
+    syncCategories();
+  }
   const productGrid = $('#product-grid');
   if (productGrid) {
+    const filterPanel = $('#catalog-filters');
+    const syncFilterPosition = () => filterPanel.classList.toggle(
+      'filters-too-tall', filterPanel.offsetHeight > window.innerHeight - 135
+    );
+    new ResizeObserver(syncFilterPosition).observe(filterPanel);
+    window.addEventListener('resize', syncFilterPosition, { passive: true });
+    syncFilterPosition();
     const cards = $$('.product-card', productGrid);
     cards.forEach((card, index) => card.dataset.originalOrder = String(index));
     const filter = () => {

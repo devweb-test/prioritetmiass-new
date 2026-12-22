@@ -1,0 +1,309 @@
+{
+  "url": "http://127.0.0.1:8781/",
+  "layouts": [
+    {
+      "path": "catalog/",
+      "width": 1440
+    },
+    {
+      "path": "catalog/",
+      "width": 1280
+    },
+    {
+      "path": "catalog/",
+      "width": 1024
+    },
+    {
+      "path": "catalog/",
+      "width": 768
+    },
+    {
+      "path": "catalog/",
+      "width": 390
+    },
+    {
+      "path": "catalog/",
+      "width": 320
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 1440
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 1280
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 1024
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 768
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 390
+    },
+    {
+      "path": "catalog/pozharnye-avtocisterny/",
+      "width": 320
+    },
+    {
+      "path": "specpred/",
+      "width": 1440
+    },
+    {
+      "path": "specpred/",
+      "width": 1280
+    },
+    {
+      "path": "specpred/",
+      "width": 1024
+    },
+    {
+      "path": "specpred/",
+      "width": 768
+    },
+    {
+      "path": "specpred/",
+      "width": 390
+    },
+    {
+      "path": "specpred/",
+      "width": 320
+    },
+    {
+      "path": "en/catalog/",
+      "width": 1440
+    },
+    {
+      "path": "en/catalog/",
+      "width": 1280
+    },
+    {
+      "path": "en/catalog/",
+      "width": 1024
+    },
+    {
+      "path": "en/catalog/",
+      "width": 768
+    },
+    {
+      "path": "en/catalog/",
+      "width": 390
+    },
+    {
+      "path": "en/catalog/",
+      "width": 320
+    },
+    {
+      "path": "about/",
+      "width": 1440
+    },
+    {
+      "path": "about/",
+      "width": 1280
+    },
+    {
+      "path": "about/",
+      "width": 1024
+    },
+    {
+      "path": "about/",
+      "width": 768
+    },
+    {
+      "path": "about/",
+      "width": 390
+    },
+    {
+      "path": "about/",
+      "width": 320
+    },
+    {
+      "path": "customers/",
+      "width": 1440
+    },
+    {
+      "path": "customers/",
+      "width": 1280
+    },
+    {
+      "path": "customers/",
+      "width": 1024
+    },
+    {
+      "path": "customers/",
+      "width": 768
+    },
+    {
+      "path": "customers/",
+      "width": 390
+    },
+    {
+      "path": "customers/",
+      "width": 320
+    },
+    {
+      "path": "en/for-buyers/",
+      "width": 1440
+    },
+    {
+      "path": "en/for-buyers/",
+      "width": 1280
+    },
+    {
+      "path": "en/for-buyers/",
+      "width": 1024
+    },
+    {
+      "path": "en/for-buyers/",
+      "width": 768
+    },
+    {
+      "path": "en/for-buyers/",
+      "width": 390
+    },
+    {
+      "path": "en/for-buyers/",
+      "width": 320
+    },
+    {
+      "path": "es/para-clientes/",
+      "width": 1440
+    },
+    {
+      "path": "es/para-clientes/",
+      "width": 1280
+    },
+    {
+      "path": "es/para-clientes/",
+      "width": 1024
+    },
+    {
+      "path": "es/para-clientes/",
+      "width": 768
+    },
+    {
+      "path": "es/para-clientes/",
+      "width": 390
+    },
+    {
+      "path": "es/para-clientes/",
+      "width": 320
+    },
+    {
+      "path": "contacts/",
+      "width": 1440
+    },
+    {
+      "path": "contacts/",
+      "width": 1280
+    },
+    {
+      "path": "contacts/",
+      "width": 1024
+    },
+    {
+      "path": "contacts/",
+      "width": 768
+    },
+    {
+      "path": "contacts/",
+      "width": 390
+    },
+    {
+      "path": "contacts/",
+      "width": 320
+    },
+    {
+      "path": "en/contact/",
+      "width": 1440
+    },
+    {
+      "path": "en/contact/",
+      "width": 1280
+    },
+    {
+      "path": "en/contact/",
+      "width": 1024
+    },
+    {
+      "path": "en/contact/",
+      "width": 768
+    },
+    {
+      "path": "en/contact/",
+      "width": 390
+    },
+    {
+      "path": "en/contact/",
+      "width": 320
+    },
+    {
+      "path": "es/contactos/",
+      "width": 1440
+    },
+    {
+      "path": "es/contactos/",
+      "width": 1280
+    },
+    {
+      "path": "es/contactos/",
+      "width": 1024
+    },
+    {
+      "path": "es/contactos/",
+      "width": 768
+    },
+    {
+      "path": "es/contactos/",
+      "width": 390
+    },
+    {
+      "path": "es/contactos/",
+      "width": 320
+    }
+  ],
+  "checks": {
+    "categoryArrowsEdgesAndKeyboard": true,
+    "catalogFiltersSortAndConsultation": true,
+    "fullResolutionDocumentsAndReviews": true,
+    "leasingCalculatorPreserved": true,
+    "visibleSpecialistsAndContactActions": true,
+    "mobileArrowsAndConsultation": true,
+    "companyAndBuyerContentOpen": true,
+    "contactCardsOutlinedWithSvgIcons": true,
+    "originalContactDetailsPreserved": true,
+    "noHorizontalOverflow": true,
+    "homePreserved": true
+  },
+  "errors": [],
+  "metadata": {
+    "sourcePages": 459,
+    "htmlPages": 461,
+    "titlesPreserved": 459,
+    "descriptionsPreserved": 459,
+    "noindexPages": 461,
+    "errors": []
+  },
+  "sourceContent": [
+    {
+      "path": "/about/",
+      "sourceParagraphsPreserved": 33
+    },
+    {
+      "path": "/customers/",
+      "sourceParagraphsPreserved": 22
+    },
+    {
+      "path": "/en/for-buyers/",
+      "sourceParagraphsPreserved": 21
+    },
+    {
+      "path": "/es/para-clientes/",
+      "sourceParagraphsPreserved": 1
+    }
+  ]
+}
