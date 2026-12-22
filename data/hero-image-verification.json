@@ -10,73 +10,97 @@
       "path": "/",
       "width": 1440,
       "dpr": 1,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "/",
       "width": 1920,
       "dpr": 2,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "/",
       "width": 390,
       "dpr": 3,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "/",
       "width": 320,
       "dpr": 1,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "en/",
       "width": 1440,
       "dpr": 1,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "en/",
       "width": 1920,
       "dpr": 2,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "en/",
       "width": 390,
       "dpr": 3,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "en/",
       "width": 320,
       "dpr": 1,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "es/",
       "width": 1440,
       "dpr": 1,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "es/",
       "width": 1920,
       "dpr": 2,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "es/",
       "width": 390,
       "dpr": 3,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     },
     {
       "path": "es/",
       "width": 320,
       "dpr": 1,
-      "loadedImageWidth": 2400
+      "loadedImageWidth": 2400,
+      "footerBadgeRemoved": true,
+      "footerGapRemoved": true
     }
   ],
   "errors": []
