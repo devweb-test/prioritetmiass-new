@@ -119,8 +119,8 @@ def btn(label,key=None,cls='',context='Общий запрос'):
  return f'<a class="btn {cls}" href="{href(key)}">{t(label)}{icon("arrow-right","arrow")}</a>' if key else f'<button type="button" class="btn {cls}" data-quote="{ESC(context)}" data-quote-mode="{mode}">{t(label)}{icon("arrow-right","arrow")}</button>'
 
 def brand():
- depth=len([s for s in PAGE['path'].strip('/').split('/') if s]);logo=('../'*depth or './')+'assets/brand-original.svg'
- return f'<a class="brand" href="{href("home")}" aria-label="Приоритет — {t("Главная")}"><img class="brand-logo" src="{logo}" alt="ПРИОРИТЕТ — фирменный логотип" width="132" height="88"></a>'
+ depth=len([s for s in PAGE['path'].strip('/').split('/') if s]);logo=('../'*depth or './')+'assets/brand-horizontal.svg'
+ return f'<a class="brand" href="{href("home")}" aria-label="Приоритет — {t("Главная")}"><img class="brand-logo" src="{logo}" alt="ПРИОРИТЕТ — фирменный логотип" width="280" height="64"></a>'
 
 def menu_link(label,path,with_arrow=False):
  return f'<a class="mega-link" href="{ESC(local(path))}">{icon("arrow-right") if with_arrow else ""}<span>{t(label)}</span></a>'

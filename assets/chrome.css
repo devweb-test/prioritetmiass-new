@@ -164,3 +164,26 @@ html[lang=es] .header-phone .phone-caption{font-size:11.1px}
  .header-phone b{grid-column:2;grid-row:1;align-self:center}
  .header-phone small{grid-column:2;grid-row:2;margin-top:0}
 }
+
+/* Horizontal corporate lockup: original shield and outlined wordmark. */
+.site-header .brand{width:230px}
+.site-header .brand img.brand-logo{width:230px;height:auto;aspect-ratio:280/64;max-width:100%;object-fit:contain;filter:none}
+.footer .footer-top{display:flex;align-items:center;flex-wrap:wrap;gap:34px}
+.footer .brand{width:280px}
+.footer .brand img.brand-logo{width:280px;height:auto;aspect-ratio:280/64;max-width:100%;object-fit:contain;filter:none}
+@media(min-width:1101px) and (max-width:1400px){.site-header .brand{width:200px}.site-header .brand img.brand-logo{width:200px}.site-header .main-nav{gap:14px}}
+@media(max-width:1100px){.site-header .brand{width:230px}.site-header .brand img.brand-logo{width:230px}}
+@media(max-width:700px){
+ .site-header .brand{width:168px}.site-header .brand img.brand-logo{width:168px}
+ .site-header .header-quote{width:128px;max-width:128px;min-height:44px;padding:9px 10px;font-size:11px;gap:0;line-height:1.2}
+ .site-header .header-quote>.svg-icon{display:none}
+ .footer .footer-top{flex-direction:column;align-items:flex-start;gap:18px;padding:24px 0}
+ .footer .brand{width:260px}.footer .brand img.brand-logo{width:260px}
+}
+@media(max-width:380px){.site-header .brand{width:156px}.site-header .brand img.brand-logo{width:156px}.site-header .header-quote{width:108px;max-width:108px}}
+@media(max-width:350px){.site-header .brand{width:144px}.site-header .brand img.brand-logo{width:144px}.site-header .header-quote{width:86px;max-width:86px;font-size:10px;padding:9px 8px}}
+@media(min-width:1301px) and (max-width:1340px){.site-header .brand{width:190px}.site-header .brand img.brand-logo{width:190px}}
+@media(min-width:701px) and (max-width:800px){
+ .site-header .brand{width:190px}.site-header .brand img.brand-logo{width:190px}
+ .site-header .header-quote{width:142px;max-width:142px;min-height:44px;padding:10px 12px;font-size:12px;gap:8px;line-height:1.2}
+}
