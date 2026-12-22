@@ -12,6 +12,7 @@ from content_sections import render_company_content, render_buyers, render_conta
 ROOT=Path(__file__).resolve().parents[1]
 PAGES=json.loads((ROOT/'data/pages.json').read_text());ASSETS=json.loads((ROOT/'data/assets.json').read_text());BY_PATH={p['path']:p for p in PAGES}
 PAGE=None
+BRAND_VERSION=hashlib.sha256((ROOT/'assets/brand-horizontal.svg').read_bytes()).hexdigest()[:12]
 ASSET_VERSION=hashlib.sha256((ROOT/'assets/site.js').read_bytes()+(ROOT/'assets/chrome.css').read_bytes()+(ROOT/'assets/site.css').read_bytes()+(ROOT/'assets/forms.css').read_bytes()).hexdigest()[:12]
 COMMERCE_VERSION=hashlib.sha256((ROOT/'assets/commerce.css').read_bytes()+(ROOT/'assets/commerce.js').read_bytes()).hexdigest()[:12]
 CONTENT_VERSION=hashlib.sha256((ROOT/'assets/content.css').read_bytes()).hexdigest()[:12]
@@ -119,7 +120,7 @@ def btn(label,key=None,cls='',context='Общий запрос'):
  return f'<a class="btn {cls}" href="{href(key)}">{t(label)}{icon("arrow-right","arrow")}</a>' if key else f'<button type="button" class="btn {cls}" data-quote="{ESC(context)}" data-quote-mode="{mode}">{t(label)}{icon("arrow-right","arrow")}</button>'
 
 def brand():
- depth=len([s for s in PAGE['path'].strip('/').split('/') if s]);logo=('../'*depth or './')+'assets/brand-horizontal.svg'
+ depth=len([s for s in PAGE['path'].strip('/').split('/') if s]);logo=('../'*depth or './')+'assets/brand-horizontal.svg?v='+BRAND_VERSION
  return f'<a class="brand" href="{href("home")}" aria-label="Приоритет — {t("Главная")}"><img class="brand-logo" src="{logo}" alt="ПРИОРИТЕТ — фирменный логотип" width="280" height="64"></a>'
 
 def menu_link(label,path,with_arrow=False):

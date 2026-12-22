@@ -5,10 +5,11 @@
   "construction": "Original shield and outlined wordmark, uniformly scaled and repositioned. No font substitution.",
   "colors": {
     "shield": "#af1f24",
-    "wordmark": "#939599"
+    "wordmark": "#c5cbd0"
   },
   "transforms": [
     "translate(0 0.00000000) scale(0.1220043046) translate(-366.20001221 0.00000000)",
     "translate(71 21.19153840) scale(0.1819606516) translate(0.10000000 -647.90002441)"
-  ]
+  ],
+  "wordmarkColorReference": "Header phone number 8 800 333 88 96"
 }
