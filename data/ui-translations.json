@@ -1246,5 +1246,257 @@
   "Параметры подбора": [
     "Selection parameters",
     "Parámetros de selección"
+  ],
+  "Подбор по характеристикам": [
+    "Choose by specification",
+    "Selección por características"
+  ],
+  "Автоцистерна с нужным запасом воды": [
+    "A fire tanker with the water capacity you need",
+    "Una autobomba con la capacidad de agua que necesita"
+  ],
+  "Укажите вместимость бака и предпочтительное шасси. Ниже — модели «Приоритета», которые отвечают выбранным параметрам.": [
+    "Select a tank capacity and preferred chassis. Matching PRIORITET vehicles are shown below.",
+    "Indique la capacidad y el chasis preferido. A continuación verá los vehículos PRIORITET adecuados."
+  ],
+  "Запас воды": [
+    "Water capacity",
+    "Reserva de agua"
+  ],
+  "Вместимость, м³": [
+    "Capacity, m³",
+    "Capacidad, m³"
+  ],
+  "Укажите запас воды": [
+    "Select water capacity",
+    "Indicar reserva de agua"
+  ],
+  "Базовое шасси": [
+    "Base chassis",
+    "Chasis base"
+  ],
+  "Любой объём": [
+    "Any capacity",
+    "Cualquier capacidad"
+  ],
+  "Любое шасси": [
+    "Any chassis",
+    "Cualquier chasis"
+  ],
+  "Что означает маркировка": [
+    "Understanding the model code",
+    "Qué significa la denominación"
+  ],
+  "запас воды, м³": [
+    "water capacity, m³",
+    "reserva de agua, m³"
+  ],
+  "подача, л/с": [
+    "delivery, L/s",
+    "caudal, L/s"
+  ],
+  "Найдено по параметрам": [
+    "Matches for your selection",
+    "Resultados según los parámetros"
+  ],
+  "Каталог автоцистерн": [
+    "Fire tanker catalog",
+    "Catálogo de autobombas"
+  ],
+  "Требуется особое исполнение?": [
+    "Need a special configuration?",
+    "¿Necesita una configuración especial?"
+  ],
+  "Среди серийных моделей совпадений нет. Передайте требования — рассмотрим индивидуальную комплектацию.": [
+    "No standard vehicle matches these choices. Send your requirements so we can consider a custom specification.",
+    "No hay un vehículo de serie con estos parámetros. Envíenos sus requisitos para estudiar una configuración especial."
+  ],
+  "Описать требования": [
+    "Describe your requirements",
+    "Describir los requisitos"
+  ],
+  "Ещё варианты": [
+    "More options",
+    "Más opciones"
+  ],
+  "Открыть весь модельный ряд": [
+    "Explore the full range",
+    "Ver toda la gama"
+  ],
+  "Ёмкость": [
+    "Capacity",
+    "Capacidad"
+  ],
+  "Экипаж": [
+    "Crew",
+    "Tripulación"
+  ],
+  "Подача": [
+    "Delivery",
+    "Caudal"
+  ],
+  "О модели": [
+    "Vehicle details",
+    "Sobre el modelo"
+  ],
+  "Для какой работы нужен автомобиль?": [
+    "What will the vehicle be used for?",
+    "¿Para qué trabajo necesita el vehículo?"
+  ],
+  "Назначение": [
+    "Purpose",
+    "Finalidad"
+  ],
+  "Пожарная автоцистерна (АЦ)": [
+    "Fire tanker",
+    "Autobomba"
+  ],
+  "Пожарно-спасательный автомобиль": [
+    "Fire and rescue vehicle",
+    "Vehículo de bomberos y rescate"
+  ],
+  "Автолестница или подъёмник": [
+    "Aerial ladder or platform",
+    "Escala o plataforma elevadora"
+  ],
+  "Другая специальная техника": [
+    "Another special vehicle",
+    "Otro vehículo especial"
+  ],
+  "Нужна помощь с выбором": [
+    "I need help choosing",
+    "Necesito ayuda para elegir"
+  ],
+  "Уточните основные характеристики": [
+    "Specify the main requirements",
+    "Indique las características principales"
+  ],
+  "Параметры": [
+    "Specification",
+    "Parámetros"
+  ],
+  "Предпочтительное шасси": [
+    "Preferred chassis",
+    "Chasis preferido"
+  ],
+  "Подберём вместе": [
+    "Let's choose together",
+    "Lo elegimos juntos"
+  ],
+  "Какой запас воды нужен?": [
+    "How much water should it carry?",
+    "¿Qué reserva de agua necesita?"
+  ],
+  "Свыше 3 до 6 м³": [
+    "Over 3 to 6 m³",
+    "Más de 3 y hasta 6 m³"
+  ],
+  "Больше 6 м³": [
+    "More than 6 m³",
+    "Más de 6 m³"
+  ],
+  "Без требований к объёму": [
+    "No capacity requirement",
+    "Sin requisito de capacidad"
+  ],
+  "Когда потребуется техника?": [
+    "When will you need the vehicle?",
+    "¿Cuándo necesitará el vehículo?"
+  ],
+  "Закупка": [
+    "Purchase",
+    "Compra"
+  ],
+  "В ближайшее время": [
+    "As soon as possible",
+    "Lo antes posible"
+  ],
+  "В течение квартала": [
+    "Within a quarter",
+    "Dentro de un trimestre"
+  ],
+  "Плановая закупка": [
+    "Planned purchase",
+    "Compra planificada"
+  ],
+  "Изучаем возможности": [
+    "Exploring the options",
+    "Estamos estudiando las opciones"
+  ],
+  "Как с вами связаться?": [
+    "How can we contact you?",
+    "¿Cómo podemos contactar con usted?"
+  ],
+  "Оставьте контакты для уточнения комплектации и подготовки предложения. Параметры выбора попадут в подготовленное письмо.": [
+    "Share your contact details to discuss the specification and proposal. Your selections will be included in the prepared email.",
+    "Deje sus datos para concretar la configuración y preparar la propuesta. Sus selecciones se incluirán en el correo preparado."
+  ],
+  "Подбор вместе с заводом": [
+    "Choose with the manufacturer",
+    "Selección con el fabricante"
+  ],
+  "Подберём технику\\nза четыре этапа": [
+    "Find your vehicle\\nin four stages",
+    "Elija su vehículo\\nen cuatro etapas"
+  ],
+  "Обозначьте задачу, уточните параметры и сроки. По ходу выбора покажем модели из каталога, а в конце поможем подготовить запрос в отдел продаж.": [
+    "Describe your task, requirements and timing. See matching vehicles as you choose, then prepare a request for our sales team.",
+    "Indique la finalidad, los parámetros y los plazos. Vea los vehículos adecuados durante la selección y prepare una solicitud a ventas."
+  ],
+  "От вашей задачи — к подходящей комплектации": [
+    "From your task to the right specification",
+    "De su necesidad a la configuración adecuada"
+  ],
+  "Заявка на подбор техники": [
+    "Vehicle selection request",
+    "Solicitud de selección de vehículo"
+  ],
+  "Текущий этап подбора": [
+    "Current selection stage",
+    "Etapa actual de selección"
+  ],
+  "Этап 1 из 4": [
+    "Stage 1 of 4",
+    "Etapa 1 de 4"
+  ],
+  "Этап {step} из {total}": [
+    "Stage {step} of {total}",
+    "Etapa {step} de {total}"
+  ],
+  "Учитываем ваши требования": [
+    "Your requirements come first",
+    "Tenemos en cuenta sus requisitos"
+  ],
+  "Отметьте варианты, чтобы перейти дальше.": [
+    "Select the options to continue.",
+    "Marque las opciones para continuar."
+  ],
+  "Следующий этап": [
+    "Next stage",
+    "Siguiente etapa"
+  ],
+  "Варианты из каталога": [
+    "Options from the catalog",
+    "Opciones del catálogo"
+  ],
+  "подходящих моделей": [
+    "matching vehicles",
+    "vehículos adecuados"
+  ],
+  "По этим параметрам точного совпадения нет. Обсудим комплектацию под вашу задачу.": [
+    "There is no exact match for these requirements. We can discuss a specification for your task.",
+    "No hay una coincidencia exacta. Podemos estudiar una configuración para su necesidad."
+  ],
+  "Это предварительный подбор. Окончательные характеристики и состав оборудования согласуем с вами.": [
+    "This is a preliminary selection. We will agree the final specification and equipment with you.",
+    "Esta selección es preliminar. Acordaremos con usted las características y el equipamiento definitivos."
+  ],
+  "Весь диапазон объёмов": [
+    "The full capacity range",
+    "Todas las capacidades"
+  ],
+  "Подберём технику\nза четыре этапа": [
+    "Find your vehicle\nin four stages",
+    "Elija su vehículo\nen cuatro etapas"
   ]
 }

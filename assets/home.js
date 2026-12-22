@@ -43,6 +43,7 @@
   const quiz = $('#home-quiz');
   const steps = $$('.home-quiz-step', quiz);
   const progress = $$('.home-quiz-progress li', quiz);
+  const lastStep = steps.length - 1;
   const names = ['kind', 'chassis', 'water', 'timing'];
   let step = 0;
   quiz.noValidate = true;
@@ -77,16 +78,19 @@
       item.classList.toggle('is-current', index === step); item.classList.toggle('is-complete', index < step);
       if (index === step) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
     });
-    $('#quiz-step-label').textContent = ui.step.replace('{step}', String(step + 1));
+    $('#quiz-step-label').textContent = ui.step.replace('{step}', String(step + 1)).replace('{total}', String(steps.length));
+    $('#quiz-progress').value = step + 1;
     $('#quiz-back').disabled = step === 0;
-    $('#quiz-next').hidden = step === 4;
-    $('#quiz-submit').hidden = step !== 4;
+    $('#quiz-next').hidden = step === lastStep;
+    $('#quiz-submit').hidden = step !== lastStep;
     $('.home-quiz-error').hidden = true;
     if (focus) { const legend = $('legend', steps[step]); legend.tabIndex = -1; legend.focus({ preventScroll: true }); quiz.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
   };
   const next = () => {
-    if (step < 4 && !choice(names[step])) { $('.home-quiz-error').hidden = false; $('input', steps[step]).focus(); return; }
-    if (step < 4) { step++; showStep(true); }
+    const requiredNames = (steps[step].dataset.fields || '').split(',').filter(Boolean);
+    const missing = requiredNames.find(name => !choice(name));
+    if (missing) { $('.home-quiz-error').hidden = false; $(`input[name="${missing}"]`, steps[step]).focus(); return; }
+    if (step < lastStep) { step++; showStep(true); }
   };
   $('#quiz-next').addEventListener('click', next);
   $('#quiz-back').addEventListener('click', () => { if (step) { step--; showStep(true); } });
@@ -116,7 +120,7 @@
   $$('input[name=phone]').forEach(field => field.addEventListener('input', () => field.setCustomValidity('')));
   quiz.addEventListener('submit', event => {
     event.preventDefault();
-    if (step < 4) { next(); return; }
+    if (step < lastStep) { next(); return; }
     const extra = names.map((name, index) => `${ui.labels[index]}: ${choiceLabel(name)}`).join('\n') + '\n\n';
     prepareEmail(quiz, extra);
   });
