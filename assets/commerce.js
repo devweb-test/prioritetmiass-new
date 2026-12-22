@@ -59,14 +59,29 @@
     update();
   }
   const photo = $('.model-photo-open');
-  if(photo) {
-    $$('.model-thumb').forEach(button=>button.addEventListener('click',()=>{
-      const image = $('img',photo);
+  if (photo) {
+    const gallery = photo.closest('.model-gallery'), thumbs = $$('.model-thumb', gallery);
+    let index = 0, touch = null, suppressClickUntil = 0;
+    const selectPhoto = next => {
+      if (!thumbs.length) return;
+      index = (next + thumbs.length) % thumbs.length;
+      const button = thumbs[index], image = $('img', photo);
       image.src = button.dataset.gallerySrc;
       photo.dataset.lightbox = button.dataset.gallerySrc;
-      $('#gallery-current').textContent=String(Number(button.dataset.galleryIndex)+1);
-      $$('.model-thumb').forEach(thumb=>{const active=thumb===button;thumb.classList.toggle('is-active',active);thumb.setAttribute('aria-pressed',String(active));});
-    }));
+      photo.dataset.galleryIndex = String(index);
+      thumbs.forEach((thumb, i) => {const active = i === index;thumb.classList.toggle('is-active', active);thumb.setAttribute('aria-pressed', String(active));});
+    };
+    thumbs.forEach((button, i) => button.addEventListener('click', () => selectPhoto(i)));
+    $$('[data-gallery-direction]', gallery).forEach(button => button.addEventListener('click', () => selectPhoto(index + Number(button.dataset.galleryDirection))));
+    const stage = photo.closest('.model-photo');
+    stage.addEventListener('pointerdown', event => {if (event.pointerType === 'touch') touch = {x:event.clientX,y:event.clientY};});
+    stage.addEventListener('pointerup', event => {
+      if (!touch) return;
+      const dx = event.clientX-touch.x, dy = event.clientY-touch.y;touch = null;
+      if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.3) {selectPhoto(index+(dx<0?1:-1));suppressClickUntil=Date.now()+450;}
+    });
+    stage.addEventListener('pointercancel', () => touch=null);
+    stage.addEventListener('click', event => {if(Date.now()<suppressClickUntil){event.preventDefault();event.stopImmediatePropagation();}},true);
   }
   $$('.vehicle-player').forEach(player=>{
     const video=$('video',player),button=$('[data-video-play]',player);

@@ -1,0 +1,92 @@
+{
+  "catalog": {
+    "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2022/02/k5-min.png.webp",
+    "model": "АЦ-4,0-50/4 (63934)",
+    "text": {
+      "ru": "Пожарная и специальная техника для задач вашего подразделения. Сравните назначение, шасси и оснащение моделей — согласуем комплектацию с учётом условий эксплуатации.",
+      "en": "Fire and special-purpose vehicles for your team. Compare applications, chassis and equipment, then discuss a configuration suited to your operating conditions.",
+      "es": "Vehículos contra incendios y especiales para su equipo. Compare aplicaciones, chasis y equipamiento y consulte una configuración para sus condiciones de trabajo."
+    }
+  },
+  "stock": {
+    "image": "https://prioritetmiass.ru/wp-content/uploads/2022/10/az-steel-old_min.png",
+    "model": "АЦ-6,0-40 (5557)",
+    "text": {
+      "ru": "Пожарная и специальная техника в наличии и под заказ. Сравните основные характеристики и уточните у отдела продаж комплектацию, готовность и условия передачи автомобиля.",
+      "en": "Fire and special-purpose vehicles available from stock or to order. Compare specifications and ask our sales team about configuration, readiness and handover.",
+      "es": "Vehículos contra incendios y especiales disponibles o bajo pedido. Compare características y consulte configuración, disponibilidad y entrega con ventas."
+    }
+  },
+  "pozharnye-avtocisterny": {
+    "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2022/02/k5-min.png.webp",
+    "model": "АЦ-4,0-50/4 (63934)",
+    "text": {
+      "ru": "Автоцистерны для доставки расчёта, воды и пенообразователя к месту пожара. Сравните вместимость, шасси и насосное оборудование, чтобы выбрать исполнение под задачи подразделения.",
+      "en": "Water tenders carry crews, water and foam concentrate to a fire. Compare tank capacities, chassis and pump equipment to select the configuration your team needs.",
+      "es": "Las autobombas transportan personal, agua y espumógeno al incendio. Compare capacidades, chasis y equipos de bombeo para elegir la configuración de su unidad."
+    }
+  },
+  "pozharnye-i-avarijno-spasatelnye-avtomobili": {
+    "image": "https://prioritetmiass.ru/wp-content/uploads/2026/10/aps-30-50_min.png",
+    "model": "АПС 3,0-50 (43265)",
+    "text": {
+      "ru": "Техника для доставки специалистов, пожарного и аварийно-спасательного оборудования. Подберите базовое шасси и состав оснащения с учётом задач службы и особенностей защищаемых объектов.",
+      "en": "Vehicles for transporting personnel, firefighting and rescue equipment. Select the chassis and equipment to suit your service and the sites you protect.",
+      "es": "Vehículos para transportar personal y equipos contra incendios y de rescate. Elija el chasis y equipamiento según las tareas del servicio y los lugares protegidos."
+    }
+  },
+  "pozharnaya-vysotnaya-tehnika": {
+    "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2020/09/al-52-min-1.png.webp",
+    "model": "АЛ 52 (6520)",
+    "text": {
+      "ru": "Автолестницы, подъёмники и комбинированная техника для работ на высоте. Сравните рабочую высоту, базовое шасси и оснащение для доступа к очагу пожара и проведения спасательных работ.",
+      "en": "Aerial ladders, platforms and combined vehicles for work at height. Compare working heights, chassis and equipment for firefighting access and rescue operations.",
+      "es": "Autoescalas, plataformas y vehículos combinados para trabajos en altura. Compare alturas de trabajo, chasis y equipos para acceso al incendio y operaciones de rescate."
+    }
+  },
+  "malye-pozharnye-mashiny": {
+    "image": "https://prioritetmiass.ru/wp-content/uploads/2026/10/sollers-poj_min.png",
+    "model": "АПП Sollers St9",
+    "text": {
+      "ru": "Компактная техника для оперативного прибытия к месту происшествия. В разделе — автомобили первой помощи и специализированные модели с пожарным и аварийно-спасательным оснащением.",
+      "en": "Compact vehicles for rapid response. Explore first-response and specialist models equipped for firefighting and rescue tasks.",
+      "es": "Vehículos compactos para una respuesta rápida. Descubra modelos de primera intervención y especializados con equipos contra incendios y de rescate."
+    }
+  },
+  "nasosno-rukavnye-kompleksy": {
+    "image": "https://prioritetmiass.ru/wp-content/uploads/2026/10/anr-kamaz_min.png",
+    "model": "АНР-130-2,0 (65222)",
+    "text": {
+      "ru": "Комплексы для подачи воды и работы с пожарными рукавами. Сопоставьте производительность насосов, запас рукавов и состав оборудования с задачами вашего подразделения.",
+      "en": "Systems for water supply and fire-hose operations. Match pump capacity, hose provision and equipment to your team’s requirements.",
+      "es": "Sistemas para suministro de agua y operaciones con mangueras. Ajuste capacidad de bombeo, dotación de mangueras y equipos a las necesidades de su unidad."
+    }
+  },
+  "aerodromnye-pozharnye-avtomobili": {
+    "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/09/aa-12-100-2-min.png.webp",
+    "model": "АА-12,0-100 (65222)",
+    "text": {
+      "ru": "Пожарные автомобили для задач аэродромных служб. Сравните запас огнетушащих веществ, насосное оборудование и оснащение для работы на территории аэродрома.",
+      "en": "Firefighting vehicles for airfield services. Compare extinguishing-agent capacities, pumps and equipment for airfield operations.",
+      "es": "Vehículos contra incendios para servicios aeroportuarios. Compare capacidades de agentes extintores, bombas y equipos para operaciones en el aeródromo."
+    }
+  },
+  "avtomobili-poroshkovogo-tusheniya": {
+    "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2019/11/AKT-603-scaled.png.webp",
+    "model": "АКТ-6,0/1000-70/40 (65115)",
+    "text": {
+      "ru": "Техника для тушения с применением огнетушащего порошка и комбинированных средств. Подберите запас огнетушащих веществ и оборудование с учётом защищаемого объекта.",
+      "en": "Vehicles for dry-powder and combined-agent firefighting. Select extinguishing-agent capacities and equipment with the protected site in mind.",
+      "es": "Vehículos para extinción con polvo y agentes combinados. Seleccione capacidades de agentes y equipamiento según las características del lugar protegido."
+    }
+  },
+  "emkostnaya-tehnika": {
+    "image": "https://prioritetmiass.ru/wp-content/prioritet-webp/uploads/2024/08/auto_kamaz2-1.png.webp",
+    "model": "МВ-10 (43118)",
+    "text": {
+      "ru": "Ёмкостные автомобили для перевозки жидкостей и специализированных работ. Сравните назначение, вместимость ёмкости и оборудование — выберем конфигурацию под процессы вашего предприятия.",
+      "en": "Tank vehicles for transporting liquids and specialist work. Compare applications, tank capacities and equipment to find a configuration for your operation.",
+      "es": "Vehículos cisterna para transportar líquidos y trabajos especializados. Compare aplicaciones, capacidades y equipos para elegir una configuración para su actividad."
+    }
+  }
+}

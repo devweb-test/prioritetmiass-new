@@ -84,8 +84,14 @@
     $('#quote-message').placeholder = button.dataset.quoteMessageHint || quoteDefaults.hint;
     $('.request-attachment b',quote).textContent = button.dataset.quoteAttachmentTitle || quoteDefaults.attachment;
     const context = $('#quote-context');
-    context.textContent = button.dataset.quote;
-    context.hidden = callback || ['Общий запрос', 'Коммерческое предложение'].includes(button.dataset.quote);
+    const model = callback ? '' : (button.dataset.quoteModel || $('.model-page')?.dataset.modelName || '');
+    const generic = ['Общий запрос', 'Коммерческое предложение'].includes(button.dataset.quote);
+    quote.dataset.selectedModel = model;
+    quote.dataset.requestContext = model && generic ? model : button.dataset.quote;
+    context.textContent = model || button.dataset.quote;
+    context.hidden = false;
+    $('#quote-context-label').textContent = model ? quote.dataset.modelLabel : quote.dataset.topicLabel;
+    $('#quote-context-wrap').hidden = callback || (!model && generic);
     $$('[data-request-extra]', quote).forEach(panel => {
       panel.hidden = callback;
       $$('input,textarea', panel).forEach(field => field.disabled = callback);
@@ -104,13 +110,43 @@
       }
     });
   });
+  let lightboxItems = [], lightboxIndex = 0, lightboxGallery = null;
+  const renderLightbox = () => {
+    const item = lightboxItems[lightboxIndex];
+    if (!item) return;
+    const image = $('img', imageDialog);
+    image.src = item.src; image.alt = item.alt;
+    $$('[data-lightbox-direction]', imageDialog).forEach(button => button.hidden = lightboxItems.length < 2);
+    imageDialog.classList.toggle('has-gallery', lightboxItems.length > 1);
+  };
+  const moveLightbox = direction => {
+    if (lightboxItems.length < 2) return;
+    lightboxIndex = (lightboxIndex + direction + lightboxItems.length) % lightboxItems.length;
+    lightboxGallery?.querySelector(`.model-thumb[data-gallery-index="${lightboxIndex}"]`)?.click();
+    renderLightbox();
+  };
   $$('[data-lightbox]').forEach(button => button.addEventListener('click', () => {
     if (!button.dataset.lightbox) return;
-    const image = $('img', imageDialog);
-    image.src = button.dataset.lightbox;
-    image.alt = button.dataset.imageAlt || $('img', button)?.alt || 'Фотография техники «Приоритет»';
-    showDialog(imageDialog);
+    lightboxGallery = button.closest('.model-gallery');
+    const alt = button.dataset.imageAlt || $('img', button)?.alt || 'Фотография техники «Приоритет»';
+    lightboxItems = lightboxGallery ? $$('.model-thumb', lightboxGallery).map(thumb => ({src:thumb.dataset.gallerySrc,alt:$('img', thumb)?.alt || alt})) : [{src:button.dataset.lightbox,alt}];
+    lightboxIndex = lightboxGallery ? Number(button.dataset.galleryIndex || 0) : 0;
+    if (!lightboxItems.length) lightboxItems = [{src:button.dataset.lightbox,alt}];
+    renderLightbox(); showDialog(imageDialog);
   }));
+  $$('[data-lightbox-direction]', imageDialog).forEach(button => button.addEventListener('click', () => moveLightbox(Number(button.dataset.lightboxDirection))));
+  imageDialog?.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key) || lightboxItems.length < 2) return;
+    event.preventDefault(); moveLightbox(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  let zoomTouch = null;
+  $('img', imageDialog)?.addEventListener('touchstart', event => {zoomTouch = event.touches.length === 1 ? {x:event.touches[0].clientX,y:event.touches[0].clientY} : null;}, {passive:true});
+  $('img', imageDialog)?.addEventListener('touchend', event => {
+    if (!zoomTouch || !event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - zoomTouch.x, dy = event.changedTouches[0].clientY - zoomTouch.y;
+    zoomTouch = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) moveLightbox(dx < 0 ? 1 : -1);
+  }, {passive:true});
   $('.quote-form')?.addEventListener('submit', event => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -119,9 +155,9 @@
     phone.setCustomValidity(digits.length >= 7 && digits.length <= 15 && /^[+()\d\s.\-]+$/u.test(phone.value) ? '' : quote.dataset.phoneError);
     if (!form.reportValidity()) return;
     const fields = new FormData(form);
-    const context = $('#quote-context').textContent;
+    const context = quote.dataset.requestContext || $('#quote-context').textContent;
     const subject = `Запрос: ${context}`;
-    const body = `Добрый день!\n\n${context}\n\nИмя: ${fields.get('name') || '—'}\nТелефон: ${fields.get('phone')}\nEmail: ${fields.get('email') || 'Не указан'}\n\n${fields.get('message') || ''}\n\nСтраница: ${location.href}`;
+    const body = `Добрый день!\n\n${context}\n${quote.dataset.selectedModel ? `Модель: ${quote.dataset.selectedModel}\n` : ''}\nИмя: ${fields.get('name') || '—'}\nТелефон: ${fields.get('phone')}\nEmail: ${fields.get('email') || 'Не указан'}\n\n${fields.get('message') || ''}\n\nСтраница: ${location.href}`;
     const mailto = `mailto:sale@prioritetmiass.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     const status = $('.form-status', form);
     status.replaceChildren(document.createTextNode(quote.dataset.prepared + ' '));

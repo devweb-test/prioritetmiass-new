@@ -17,7 +17,7 @@ def media_player(c, records, poster='', title='Видео о технике'):
             player = (f'<iframe data-video-src="{e(record["url"])}" title="{e(title)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>'
                       f'<button type="button" class="vehicle-play" data-iframe-play>{c["icon"]("triangle")}<span>{t("Загрузить видео")}</span></button>')
         result += (f'<figure class="vehicle-video"><div class="vehicle-player">{player}</div><figcaption><span>{e(title)}</span>'
-                   f'<a href="{e(c["local"](record["sourcePage"]))}">{t("Страница видеоролика")}{c["icon"]("arrow-up-right")}</a></figcaption>'
+                   '</figcaption>'
                    f'<p class="video-error" hidden>{t("Видео не удалось загрузить.")} <a href="{e(record["sourcePage"])}" target="_blank" rel="noopener">{t("Смотреть на исходном сайте")}</a></p></figure>')
     return result
 
@@ -56,8 +56,11 @@ class Commerce(ModelCards):
         chassis = sorted({p['chassis'] for p in products})
         waters = sorted({c['specvals'](p)[0] for p in products if c['specvals'](p)[0]},key=float)
         formulas = sorted({self.facts(p)[3] for p in products if self.facts(p)[3]})
-        heroimage = products[0]['image'] if kind=='category' else '@kamaz-scene'
-        intro = 'Выберите назначение, шасси и основные параметры. Сравните серийные модели и обсудите с заводом комплектацию под ваши условия работы.'
+        presentations=json.loads((c['ROOT']/'data/catalog-presentations.json').read_text())
+        key=self.p['path'].strip('/').split('/')[-1] if kind=='category' else kind
+        presentation=presentations[key]
+        heroimage=presentation['image']
+        intro=presentation['text'].get(self.p['lang'],presentation['text']['ru'])
         hero = (f'<section class="catalog-intro"><div class="wrap catalog-intro-grid"><div><div class="eyebrow">{self.t("Каталог продукции")}</div><h1>{self.e(self.p["h1"])}</h1><p>{self.t(intro)}</p>'
                 f'<div class="catalog-intro-actions"><a class="btn" href="#catalog-results">{self.t("Выбрать модель")}{self.icon("arrow-right")}</a><a href="#podbor">{self.t("Помочь с подбором")}{self.icon("settings")}</a></div>'
                 f'<div class="catalog-intro-meta"><span><b>{len(products)}</b>{self.t("моделей в разделе")}</span><span>{self.icon("factory")}{self.t("Прямой диалог с производителем")}</span></div></div><div class="catalog-intro-visual">{self.img(heroimage,self.p["h1"],eager=True)}</div></div></section>')
@@ -68,7 +71,7 @@ class Commerce(ModelCards):
         filters = (f'<aside class="filters" id="catalog-filters"><div class="filters-heading">{self.icon("filter")}<h2>{self.t("Параметры техники")}</h2></div><div class="filter-group"><label for="model-search">{self.t("Название модели")}</label><input id="model-search" type="search" placeholder="АЦ, КАМАЗ, JAC…" autocomplete="off"></div>'
                    f'<fieldset class="filter-group"><legend>{self.t("Базовое шасси")}</legend>'+''.join(f'<label class="check"><input type="checkbox" name="chassis" value="{self.e(x)}">{self.e(x)}</label>' for x in chassis)+'</fieldset>'
                    + select('water-filter','Запас воды',waters,' м³')+select('formula-filter','Колёсная формула',formulas)
-                   +f'<div class="filter-group"><label class="check"><input type="checkbox" id="stock-filter">{self.t("Только в наличии")}</label></div><button type="button" class="filter-reset">{self.t("Сбросить фильтры")}</button><div class="filter-help">{self.icon("comment")}<b>{self.t("Разберём вашу задачу вместе")}</b><p>{self.t("Поможем уточнить параметры и исполнение.")}</p>{self.btn("Получить консультацию",cls="small filter-consult",context=self.p["h1"])}</div></aside>')
+                   +f'<div class="filter-group"><label class="check"><input type="checkbox" id="stock-filter">{self.t("Только в наличии")}</label></div><button type="button" class="filter-reset">{self.t("Сбросить фильтры")}</button><div class="filter-help"><b>{self.t("Разберём вашу задачу вместе")}</b><p>{self.t("Поможем уточнить параметры и исполнение.")}</p>{self.btn("Получить консультацию",cls="small filter-consult",context=self.p["h1"])}</div></aside>')
         listing = (f'<section class="commerce-section catalog-listing" id="catalog-results"><div class="wrap">{rail}<button class="filter-toggle" type="button" aria-expanded="false" aria-controls="catalog-filters">{self.t("Параметры техники")}{self.icon("filter")}</button><div class="catalog-layout">{filters}<div class="catalog-results"><div class="results-top"><span aria-live="polite">{self.t("Подходит моделей")}: <b id="result-count">{len(products)}</b></span><label for="catalog-sort">{self.t("Сортировка")}<select id="catalog-sort"><option value="default">{self.t("По умолчанию")}</option><option value="name">{self.t("По названию")}</option><option value="stock">{self.t("Сначала в наличии")}</option></select></label></div><div id="active-filters" class="active-filters" aria-label="{self.t("Выбранные параметры")}"></div><div class="sales-grid" id="product-grid">'
                    +''.join(self.card(pr) for pr in products)+f'<div class="empty-results" hidden><h3>{self.t("Нужна другая комплектация?")}</h3><p>{self.t("Измените параметры или передайте требования специалистам завода.")}</p>{self.btn("Обсудить задачу")}</div></div><div class="catalog-pagination"><span id="catalog-shown" aria-live="polite"></span><button class="btn outline" type="button" id="catalog-more" hidden>{self.t("Показать ещё модели")}{self.icon("plus")}</button></div><p class="product-note">{self.t("Стоимость указана по данным производителя. Актуальные цены, наличие и состав оборудования уточняйте в отделе продаж.")}</p></div></div></div></section>')
         prose = self.section('catalog-description','О технике раздела',c['clean_markup'](self.p.get('html',''))) if self.p.get('html') else ''
@@ -78,7 +81,7 @@ class Commerce(ModelCards):
         cards = ''
         for w in row.get('warranty',[]):
             brand = next((slug for key,slug in [('КАМАЗ','kamaz'),('УРАЛ','ural'),('ГАЗ','gaz'),('JAC','jac'),('IVECO','iveco'),('SOLLERS','sollers')] if key in w['brand'].upper()),'')
-            logo = self.img('@chassis-'+brand,w['brand']) if brand else self.img('@brand-vertical',w['brand'])
+            logo = self.img('@chassis-'+brand,w['brand']) if brand else self.img('@brand-on-light',w['brand'])
             cards += (f'<article class="model-warranty"><div class="model-warranty-logo">{logo}</div><div><span>{self.e(w["label"])}</span><h3>{self.e(w["brand"])}</h3></div><dl><div><dd>{self.e(w["period"])}</dd><dt>{self.e(w["periodLabel"])}</dt></div><div><dd>{self.e(w["resource"])}</dd><dt>{self.e(w["resourceLabel"])}</dt></div></dl></article>')
         text = f'<p class="commerce-lead">{self.t("Гарантийный срок исчисляется с даты продажи автотехники. Право на гарантийное обслуживание действует при соблюдении условий производителя.")}</p>'
         return self.section('warranty','Гарантия и сопровождение',text+f'<div class="model-warranty-grid">{cards}</div><a class="link-arrow" href="{self.e(self.local("/customers/#warranty"))}">{self.t("Условия гарантии и обслуживания")}{self.icon("arrow-right")}</a>','Поддержка после поставки')
@@ -89,18 +92,20 @@ class Commerce(ModelCards):
         row = self.data.get(p['path'],{})
         images = [u for u in row.get('gallery',p['images'][:1]) if c['asset'](u)]
         main = images[0] if images else pr['image']
+        if not images:images=[main]
         thumbs = ''.join(f'<button type="button" class="model-thumb {"is-active" if i==0 else ""}" data-gallery-src="{self.e(c["asset"](u))}" data-gallery-index="{i}" aria-pressed="{str(i==0).lower()}" aria-label="{self.t("Фотография")} {i+1}">{self.img(u,p["h1"])}</button>' for i,u in enumerate(images))
         params = row.get('parameters',[])
         summary = '<dl class="model-key-specs">'+''.join(f'<div><dt>{self.e(x["label"])}</dt><dd>{self.e(x["value"])}</dd></div>' for x in params)+'</dl>'
         price = row.get('price') or pr.get('price') or c['tr']('Цена по запросу')
         actions = self.btn('Получить предложение',context=p['h1'])+self.btn('Передать требования',cls='outline',context='Техническое задание: '+p['h1'])
-        gallery = (f'<div class="model-gallery"><div class="model-photo"><button type="button" class="model-photo-open" data-lightbox="{self.e(c["asset"](main))}" aria-label="{self.t("Увеличить фотографию")}">{self.img(main,p["h1"],eager=True)}</button><span class="model-zoom">{self.icon("search")}{self.t("Рассмотреть технику")}</span>'
-                   f'<span class="model-photo-count" aria-live="polite"><b id="gallery-current">1</b> / {len(images)}</span></div><div class="model-thumbnails" role="group" aria-label="{self.t("Фотографии модели")}">{thumbs}</div>'
+        gallery_arrows=(''.join(f'<button type="button" class="model-gallery-arrow" data-gallery-direction="{direction}" aria-label="{self.t(label)}">{self.icon("arrow-right")}</button>' for direction,label in [(-1,'Предыдущая фотография'),(1,'Следующая фотография')])) if len(images)>1 else ''
+        gallery = (f'<div class="model-gallery"><div class="model-photo"><button type="button" class="model-photo-open" data-gallery-index="0" data-lightbox="{self.e(c["asset"](main))}" aria-label="{self.t("Увеличить фотографию")}">{self.img(main,p["h1"],eager=True)}</button><span class="model-zoom">{self.icon("search")}{self.t("Рассмотреть технику")}</span>'
+                   f'{gallery_arrows}</div><div class="model-thumbnails" role="group" aria-label="{self.t("Фотографии модели")}">{thumbs}</div>'
                    +(f'<a class="model-video-link" href="#model-video">{self.icon("triangle")}{self.t("Видеообзор этой техники")}{self.icon("arrow-right")}</a>' if row.get('videos') else '')+'</div>')
         hero = (f'<section class="model-intro"><div class="wrap model-intro-grid">{gallery}<div class="model-summary"><div class="eyebrow">{self.t("Пожарная и специальная техника")} / ПРИОРИТЕТ</div><h1>{self.e(p["h1"])}</h1>{summary}<div class="model-order"><p class="model-price">{self.e(price)}</p><p>{self.t("Точная стоимость зависит от исполнения и комплектации.")}</p><div class="model-order-actions">{actions}</div><a href="tel:88003338896">{self.icon("phone")}8 800 333 88 96<span>{self.t("Отдел продаж завода")}</span></a></div></div></div></section>')
         links = [('description','О модели'),('specifications','Характеристики')]+([('model-video','Видеообзор')] if row.get('videos') else [])+[('warranty','Гарантия'),('model-documents','Документация')]
         nav = '<div class="wrap"><nav class="model-section-nav" aria-label="'+self.t('Информация о модели')+'">'+''.join(f'<a href="#{key}">{self.t(label)}{self.icon("arrow-right")}</a>' for key,label in links)+'</nav></div>'
-        description = self.section('description','Назначение и возможности',f'<div class="model-description"><div class="rich-content"><p>{self.e(row.get("description") or p.get("intro",""))}</p></div><aside>{self.icon("settings")}<h3>{self.t("Исполнение под вашу задачу")}</h3><p>{self.t("Состав оборудования и условия поставки согласуем при подготовке предложения.")}</p>{self.btn("Обсудить исполнение",cls="small",context=p["h1"])}</aside></div>','О модели')
+        description = self.section('description','Назначение и возможности',f'<div class="model-description"><div class="rich-content"><p>{self.e(row.get("description") or p.get("intro",""))}</p></div></div>','О модели')
         specs = ''.join(c['clean_markup'](x) for x in row.get('tables',[])) or c['clean_markup'](p.get('html',''))
         if not specs:
             specs = '<table>'+''.join(f'<tr><th scope="row">{self.e(x["label"])}</th><td>{self.e(x["value"])}</td></tr>' for x in params)+'</table>'
@@ -116,7 +121,10 @@ class Commerce(ModelCards):
         alternatives = self.section('related-models','Другие варианты техники','<div class="sales-grid">'+''.join(self.card(x) for x in related)+'</div>','Сравните комплектации') if related else ''
         same = [x for x in c['ALL_PRODUCTS'].values() if x['chassis']==pr['chassis'] and x['path']!=p['path'] and x['path'] not in {r['path'] for r in related} and not x['path'].startswith(('/en/','/es/'))][:3]
         same_section = self.section('same-chassis','На том же базовом шасси','<div class="sales-grid">'+''.join(self.card(x) for x in same)+'</div>',pr['chassis']) if same else ''
-        return '<div class="home-page sales-page model-page">'+c['breadcrumbs'](catalog=True)+hero+nav+description+specifications+video+self.warranty(row)+documents+alternatives+same_section+self.technical_request(subject='Комплектация: '+p['h1'])+self.home.process()+self.home.advantages()+self.home.reviews()+self.home.contacts()+self.home.proposal(subject='Предложение на '+p['h1'])+self.home.runtime_data()+'</div>'
+        sidebar=(f'<aside class="model-sticky" aria-label="{self.t("Запрос по модели")}"><div class="model-sticky-heading">{self.img(main,p["h1"])}<div><span>{self.t("Техника в запросе")}</span><h3>{self.e(pr["name"])}</h3></div></div><p>{self.t("Согласуем состав оборудования, стоимость и условия поставки.")}</p>'
+                 f'{self.btn("Получить предложение",context=p["h1"],model=p["h1"])}{self.btn("Задать вопрос",cls="outline",context="Вопрос по модели: "+p["h1"],model=p["h1"])}<a class="model-sticky-phone" href="tel:88003338896">{self.icon("phone")}8 800 333 88 96</a><small>{self.t("Пн–Пт: 08:15–17:30")}</small></aside>')
+        details=f'<div class="wrap model-content-layout"><div class="model-content-main">'+description+specifications+video+self.warranty(row)+documents+alternatives+same_section+'</div>'+sidebar+'</div>'
+        return f'<div class="home-page sales-page model-page" data-model-name="{self.e(p["h1"])}">'+c['breadcrumbs'](catalog=True)+hero+nav+details+self.technical_request(subject='Комплектация: '+p['h1'])+self.home.process()+self.home.advantages()+self.home.reviews()+self.home.contacts()+self.home.proposal(subject='Предложение на '+p['h1'],model=p['h1'])+self.home.runtime_data()+'</div>'
 
 
 def render_catalog(c):

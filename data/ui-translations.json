@@ -1192,8 +1192,8 @@
     "Directamente del fabricante"
   ],
   "Тема обращения": [
-    "Subject",
-    "Asunto"
+    "Request topic",
+    "Tema de la solicitud"
   ],
   "Коммерческое предложение": [
     "Commercial proposal",
@@ -1734,5 +1734,29 @@
   "Контакты для ответа": [
     "Contact details for our reply",
     "Datos de contacto para responderle"
+  ],
+  "Предыдущая фотография": [
+    "Previous photo",
+    "Foto anterior"
+  ],
+  "Следующая фотография": [
+    "Next photo",
+    "Foto siguiente"
+  ],
+  "Запрос по модели": [
+    "Enquire about this model",
+    "Consultar este modelo"
+  ],
+  "Согласуем состав оборудования, стоимость и условия поставки.": [
+    "We will agree the equipment, price and delivery terms.",
+    "Acordaremos el equipamiento, precio y condiciones de entrega."
+  ],
+  "Задать вопрос": [
+    "Ask a question",
+    "Hacer una pregunta"
+  ],
+  "Техника в запросе": [
+    "Equipment in this request",
+    "Vehículo de la solicitud"
   ]
 }

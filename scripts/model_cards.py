@@ -30,6 +30,6 @@ class ModelCards:
                 f'<div class="sales-model-labels">{pills}</div><a class="sales-model-image" href="{self.e(self.local(pr["path"]))}">{self.img(image,pr["name"])}</a>'
                 f'<div class="sales-model-copy"><span class="sales-brand">{self.e(pr["chassis"])} / ПРИОРИТЕТ</span><h3><a href="{self.e(self.local(pr["path"]))}">{self.e(pr["name"])}</a></h3>'
                 + '<dl>'+''.join(f'<div><dt>{self.t(k)}</dt><dd>{self.e(v)}</dd></div>' for k,v in params)+'</dl>'
-                + f'<p class="sales-price">{self.e(price)}</p><div class="sales-model-actions">{self.btn("Получить предложение",cls="small",context=pr["name"])}'
+                + f'<p class="sales-price">{self.e(price)}</p><div class="sales-model-actions">{self.btn("Получить предложение",cls="small",context=pr["name"],model=pr["name"])}'
                 f'<a class="sales-model-open" href="{self.e(self.local(pr["path"]))}" aria-label="{self.t("Подробнее")}: {self.e(pr["name"])}">{self.icon("arrow-up-right")}</a></div></div></article>')
 

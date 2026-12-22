@@ -217,3 +217,9 @@ nav.breadcrumbs{display:block;padding-top:22px;padding-bottom:22px;white-space:n
 .breadcrumbs [aria-current=page]{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:700px){nav.breadcrumbs{padding-top:17px;padding-bottom:17px;font-size:11px}.breadcrumbs ol,.breadcrumbs li{gap:8px}.breadcrumbs a{padding:7px 10px;min-height:36px}.breadcrumbs .breadcrumb-current{flex-basis:150px}.breadcrumbs .breadcrumb-separator>.svg-icon{width:13px;height:13px}}
 @media(prefers-reduced-motion:reduce){.breadcrumbs a{transition:none}}
+
+/* Shared image viewer supports product galleries; single documents keep the same viewer. */
+.lightbox .modal-inner{position:relative}
+.lightbox .lightbox-nav{position:absolute;top:50%;z-index:2;transform:translateY(-50%);display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid #d2dfe8;border-radius:6px;background:#ffffffed;color:#b11a38;box-shadow:0 5px 18px #152f411c;cursor:pointer;backdrop-filter:blur(8px)}
+.lightbox-nav[data-lightbox-direction="-1"]{left:13px}.lightbox-nav[data-lightbox-direction="1"]{right:13px}.lightbox-nav[data-lightbox-direction="-1"]>.svg-icon{transform:rotate(180deg)}.lightbox-nav>.svg-icon{width:23px;height:23px}.lightbox .lightbox-nav:hover{background:#bd1421;border-color:#bd1421;color:#fff}.lightbox.has-gallery img{touch-action:pan-y pinch-zoom}
+@media(max-width:700px){.lightbox-nav[data-lightbox-direction="-1"]{left:7px}.lightbox-nav[data-lightbox-direction="1"]{right:7px}.lightbox .lightbox-nav{width:43px;height:43px}}
