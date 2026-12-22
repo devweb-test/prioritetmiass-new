@@ -218,3 +218,8 @@
 @media(max-width:850px){.contact-team-grid .contact-specialist{grid-template-columns:1fr;padding:24px;gap:20px;align-items:start}.specialist-portrait{height:250px}.specialist-copy{min-width:0}.contact-team-grid .contact-specialist h3{font-size:25px}.contact-team-grid .contact-specialist .contact-link{font-size:15px}}
 @media(max-width:700px){.contacts-page>.wrap{padding-bottom:32px}.team-image-note{font-size:11px;margin:-8px 0 22px}.contact-team-grid .contact-specialist{grid-template-columns:110px minmax(0,1fr);gap:20px;padding:22px}.specialist-portrait{height:155px}.contact-team-grid .contact-specialist h3{font-size:23px;margin:13px 0}.contact-team-grid .contact-specialist .contact-link{font-size:13px}.specialist-role{font-size:9px}}
 @media(max-width:400px){.contact-team-grid .contact-specialist{grid-template-columns:1fr;gap:20px;padding:24px}.specialist-portrait{height:290px}.contact-team-grid .contact-specialist h3{font-size:25px}.contact-team-grid .contact-specialist .contact-link{font-size:15px}}
+
+/* The light dealer action stays distinct from the red card on hover and keyboard focus. */
+.contact-opportunity:last-child>.btn:is(:hover,:focus-visible){background:linear-gradient(115deg,#fff,#e4edf5);color:#861831;border-color:#fff;box-shadow:0 0 0 3px #ffffff25,0 8px 20px #64122b25;transform:translateY(-2px)}
+.contact-opportunity:last-child>.btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.contact-team-grid .contact-specialist .contact-link{padding-left:0;gap:0;min-height:44px}

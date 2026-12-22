@@ -136,11 +136,18 @@
     const rail = document.getElementById(button.dataset.rail);
     button.addEventListener('click', () => {
       const card = rail.firstElementChild;
-      rail.scrollBy({ left: Number(button.dataset.direction) * (card.getBoundingClientRect().width + 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      rail.scrollBy({ left: Number(button.dataset.direction) * (card.getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 24)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     });
   });
-  $$('.home-review-rail, .home-award-rail').forEach(rail => {
+  $$('.home-review-rail, .home-award-rail, .home-stock-rail').forEach(rail => {
     const sync = () => $$(`[data-rail="${rail.id}"]`).forEach(button => { button.disabled = Number(button.dataset.direction) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2; });
     rail.addEventListener('scroll', sync, { passive: true }); new ResizeObserver(sync).observe(rail); sync();
   });
+  $('.home-stock-rail')?.addEventListener('keydown', event => {
+    if(event.target!==event.currentTarget||event.altKey||event.ctrlKey||event.metaKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    const rail=event.currentTarget,card=rail.firstElementChild;
+    rail.scrollBy({left:(event.key==='ArrowRight'?1:-1)*(card.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).columnGap)||24)),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
+
 })();

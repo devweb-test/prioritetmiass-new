@@ -187,3 +187,33 @@ html[lang=es] .header-phone .phone-caption{font-size:11.1px}
  .site-header .brand{width:190px}.site-header .brand img.brand-logo{width:190px}
  .site-header .header-quote{width:142px;max-width:142px;min-height:44px;padding:10px 12px;font-size:12px;gap:8px;line-height:1.2}
 }
+
+/* A plain phone glyph sits close to the header number. */
+.site-header .header-phone{column-gap:6px}
+.site-header .phone-symbol{width:22px;height:24px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;color:#c5cbd0}
+.site-header .phone-symbol>.svg-icon{width:20px;height:20px;stroke-width:2}
+
+/* Footer contacts use a shared, brighter icon size and align the phone to its number. */
+.footer .footer-phone{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:32px auto;gap:6px 10px;align-items:center}
+.footer .footer-phone>.footer-phone-copy{display:contents}
+.footer .footer-phone b{grid-column:2;grid-row:1;font:800 28px/1.15 Manrope,Arial,sans-serif;letter-spacing:-.04em;color:#fff;white-space:nowrap}
+.footer .footer-phone small{grid-column:2;grid-row:2;font:400 12px/1.5 Manrope,Arial,sans-serif;letter-spacing:0;margin:0;color:#aab8c3}
+.footer .footer-phone>.svg-icon{grid-column:1;grid-row:1;align-self:center;width:24px;height:24px;color:#e5edf3;stroke-width:2}
+.footer .footer-email>.svg-icon,.footer .footer-address>.svg-icon,.footer .footer-hours>.svg-icon{width:22px;height:22px;color:#e5edf3;opacity:1;stroke-width:2;flex-shrink:0}
+.footer .footer-email,.footer .footer-address,.footer .footer-hours{gap:12px}
+@media(max-width:1300px){.footer .footer-phone b{font-size:26px}}
+@media(max-width:700px){.footer .footer-phone b{font-size:27px}.footer .footer-phone>.svg-icon{width:24px;height:24px}.footer .footer-email>.svg-icon,.footer .footer-address>.svg-icon,.footer .footer-hours>.svg-icon{width:21px;height:21px}}
+
+/* Breadcrumbs use linked items and decorative chevrons, with a named current page. */
+nav.breadcrumbs{display:block;padding-top:22px;padding-bottom:22px;white-space:normal;overflow:visible;font-size:12px;line-height:1.5;letter-spacing:0}
+.breadcrumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.breadcrumbs li{display:flex;align-items:center;gap:10px;min-width:0}
+.breadcrumbs a{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 12px;background:linear-gradient(115deg,#fff,#edf2f6);border:1px solid #dce5eb;border-radius:6px;color:#657b8c;font-weight:650;transition:background .2s,border-color .2s,color .2s}
+.breadcrumbs a:hover{background:#fff;border-color:#d997a5;color:#a51c36}
+.breadcrumbs a>.svg-icon{width:16px;height:16px;color:#a61c37}
+.breadcrumbs .breadcrumb-separator{display:inline-flex;align-items:center;flex-shrink:0;color:#adbeca}
+.breadcrumbs .breadcrumb-separator>.svg-icon{width:15px;height:15px;stroke-width:2}
+.breadcrumbs .breadcrumb-current{flex:1 1 190px;font-weight:650;color:#3b5366}
+.breadcrumbs [aria-current=page]{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){nav.breadcrumbs{padding-top:17px;padding-bottom:17px;font-size:11px}.breadcrumbs ol,.breadcrumbs li{gap:8px}.breadcrumbs a{padding:7px 10px;min-height:36px}.breadcrumbs .breadcrumb-current{flex-basis:150px}.breadcrumbs .breadcrumb-separator>.svg-icon{width:13px;height:13px}}
+@media(prefers-reduced-motion:reduce){.breadcrumbs a{transition:none}}
