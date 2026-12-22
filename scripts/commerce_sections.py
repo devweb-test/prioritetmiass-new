@@ -43,6 +43,18 @@ class Commerce(ModelCards):
         cards = ''.join(f'<article class="catalog-answer"><span>{self.icon(ic)}</span><div><h3>{self.t(title)}</h3><p>{self.t(text)}</p></div></article>' for (title,text),ic in zip(items,['settings','document','truck']))
         return self.section('catalog-help','О выборе и приобретении техники',f'<div class="catalog-answer-grid">{cards}</div>','Полезно перед заказом')
 
+    def catalog_copy(self, key):
+        records=json.loads((self.c['ROOT']/'data/catalog-copy.json').read_text())
+        copy=records.get(key,{}).get(self.p['lang'])
+        original=self.c['clean_markup'](self.p.get('html',''))
+        if not copy:
+            return self.section('catalog-description','О технике раздела',original) if original else ''
+        paragraphs=''.join(f'<p>{self.e(text)}</p>' for text in copy['paragraphs'])
+        topics=''.join(f'<article class="catalog-copy-topic"><h3>{self.e(topic["title"])}</h3><p>{self.e(topic["text"])}</p></article>' for topic in copy['topics'])
+        source=f'<div class="catalog-original-copy rich-content">{original}</div>' if original else ''
+        return (f'<section class="commerce-section catalog-copy" id="catalog-description" aria-labelledby="catalog-copy-title"><div class="wrap"><div class="catalog-copy-grid"><div class="catalog-copy-intro"><div class="eyebrow">{self.e(copy["kicker"])}</div><h2 id="catalog-copy-title">{self.e(copy["title"])}</h2>{paragraphs}</div>'
+                f'<div class="catalog-copy-topics">{topics}</div></div>{source}</div></section>')
+
     def catalog(self):
         c, kind = self.c, self.p['kind']
         if kind in ['category','stock']:
@@ -74,7 +86,7 @@ class Commerce(ModelCards):
                    +f'<div class="filter-group"><label class="check"><input type="checkbox" id="stock-filter">{self.t("Только в наличии")}</label></div><button type="button" class="filter-reset">{self.t("Сбросить фильтры")}</button><div class="filter-help"><b>{self.t("Разберём вашу задачу вместе")}</b><p>{self.t("Поможем уточнить параметры и исполнение.")}</p>{self.btn("Получить консультацию",cls="small filter-consult",context=self.p["h1"])}</div></aside>')
         listing = (f'<section class="commerce-section catalog-listing" id="catalog-results"><div class="wrap">{rail}<button class="filter-toggle" type="button" aria-expanded="false" aria-controls="catalog-filters">{self.t("Параметры техники")}{self.icon("filter")}</button><div class="catalog-layout">{filters}<div class="catalog-results"><div class="results-top"><span aria-live="polite">{self.t("Подходит моделей")}: <b id="result-count">{len(products)}</b></span><label for="catalog-sort">{self.t("Сортировка")}<select id="catalog-sort"><option value="default">{self.t("По умолчанию")}</option><option value="name">{self.t("По названию")}</option><option value="stock">{self.t("Сначала в наличии")}</option></select></label></div><div id="active-filters" class="active-filters" aria-label="{self.t("Выбранные параметры")}"></div><div class="sales-grid" id="product-grid">'
                    +''.join(self.card(pr) for pr in products)+f'<div class="empty-results" hidden><h3>{self.t("Нужна другая комплектация?")}</h3><p>{self.t("Измените параметры или передайте требования специалистам завода.")}</p>{self.btn("Обсудить задачу")}</div></div><div class="catalog-pagination"><span id="catalog-shown" aria-live="polite"></span><button class="btn outline" type="button" id="catalog-more" hidden>{self.t("Показать ещё модели")}{self.icon("plus")}</button></div><p class="product-note">{self.t("Стоимость указана по данным производителя. Актуальные цены, наличие и состав оборудования уточняйте в отделе продаж.")}</p></div></div></div></section>')
-        prose = self.section('catalog-description','О технике раздела',c['clean_markup'](self.p.get('html',''))) if self.p.get('html') else ''
+        prose = self.catalog_copy(key)
         return '<div class="home-page sales-page">'+c['breadcrumbs']()+hero+listing+prose+self.technical_request()+self.home.quiz()+self.home.process()+self.home.advantages()+self.faq()+self.home.reviews()+self.home.contacts()+self.home.proposal(subject='Подбор и расчёт: '+self.p['h1'])+self.home.runtime_data()+'</div>'
 
     def warranty(self, row):

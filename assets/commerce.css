@@ -60,3 +60,18 @@
 .model-video-section .vehicle-video figcaption{padding:18px 0 0;overflow-wrap:anywhere}
 body[data-kind="category"] .commerce-section.technical-request,body[data-kind="catalog"] .commerce-section.technical-request{background:#fff!important}
 @media(max-width:700px){.model-content-main>.model-video-section{padding:24px 20px;border-radius:10px}.model-content-main>.model-video-section .home-section-head h2{font-size:29px}.model-video-section .vehicle-video figcaption{padding-top:14px}}
+
+/* Visible, category-specific reading sections immediately after the model list. */
+.commerce-section.catalog-copy{background:#fff;padding:56px 0 64px}
+.catalog-copy-grid{display:grid;grid-template-columns:1.04fr 1fr;gap:70px;align-items:start}
+.catalog-copy-intro .eyebrow{color:#bd1421;font-size:11px;margin-bottom:22px}
+.catalog-copy-intro h2{font-size:clamp(30px,3vw,42px);line-height:1.2;letter-spacing:-.04em;margin-bottom:26px;max-width:640px}
+.catalog-copy-intro>p,.catalog-copy-topic>p{font-size:15px;line-height:1.95;color:#62798a;overflow-wrap:anywhere}
+.catalog-copy-intro>p+p{margin-top:19px}
+.catalog-copy-topics{border-top:3px solid #bd1421}
+.catalog-copy-topic{padding:27px 0;border-bottom:1px solid #dae3ea}
+.catalog-copy-topic h3{font-size:23px;line-height:1.35;letter-spacing:-.025em;margin-bottom:14px}
+.catalog-original-copy{margin-top:38px;padding-top:30px;border-top:1px solid #dae3ea}
+@media(max-width:1100px){.catalog-copy-grid{gap:40px}.catalog-copy-topic h3{font-size:21px}}
+@media(max-width:800px){.commerce-section.catalog-copy{padding:40px 0 45px}.catalog-copy-grid{grid-template-columns:1fr;gap:30px}.catalog-copy-intro h2{font-size:32px}.catalog-copy-intro>p,.catalog-copy-topic>p{font-size:14px;line-height:1.9}.catalog-copy-topic{padding:23px 0}}
+@media(max-width:400px){.catalog-copy-intro h2{font-size:29px}.catalog-copy-topic h3{font-size:20px}}
