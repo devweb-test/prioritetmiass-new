@@ -5,6 +5,11 @@
   const menu = $('#main-nav');
   const toggle = $('.menu-toggle');
   const header = $('.site-header');
+  const menuLabels = {open:toggle?.dataset.openLabel || 'Меню',close:toggle?.dataset.closeLabel || 'Закрыть меню'};
+  const syncMobileMenuSize = () => {
+    if (header) header.style.setProperty('--mobile-menu-top', `${Math.ceil(header.getBoundingClientRect().bottom)}px`);
+  };
+  window.addEventListener('resize', () => {if(menu?.classList.contains('open')) syncMobileMenuSize();});
   const backTop = $('.back-top');
   if (backTop) backTop.hidden = false;
   let headerFramePending = false;
@@ -37,8 +42,9 @@
     syncBackdrop();
     if (focus && active) active.focus();
   };
-  const closeMobile = (focus = false) => { menu?.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); toggle?.setAttribute('aria-label', 'Меню'); document.body.classList.remove('nav-open'); closePanels(); syncBackdrop(); if (focus) toggle?.focus(); };
+  const closeMobile = (focus = false) => { menu?.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); toggle?.setAttribute('aria-label', menuLabels.open); document.body.classList.remove('nav-open'); closePanels(); syncBackdrop(); if (focus) toggle?.focus(); };
   const openPanel = button => {
+    if (menu?.classList.contains('open')) syncMobileMenuSize();
     clearTimeout(closeTimer);
     closePanels();
     button.setAttribute('aria-expanded', 'true');
@@ -55,7 +61,7 @@
   header?.addEventListener('focusout', event => { if (desktop.matches && !header.contains(event.relatedTarget)) closePanels(); });
   toggle?.addEventListener('click', () => {
     if (menu.classList.contains('open')) closeMobile();
-    else { menu.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); toggle.setAttribute('aria-label', 'Закрыть меню'); document.body.classList.add('nav-open'); syncBackdrop(); }
+    else { syncMobileMenuSize(); menu.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); toggle.setAttribute('aria-label', menuLabels.close); document.body.classList.add('nav-open'); syncBackdrop(); }
   });
   backdrop?.addEventListener('click', () => closeMobile());
   menu?.addEventListener('click', event => { if (event.target.closest('a')) closeMobile(); });
