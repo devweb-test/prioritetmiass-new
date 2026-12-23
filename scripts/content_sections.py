@@ -137,8 +137,8 @@ class Content:
         body = f'<p class="info-lead">{self.e(intro.split("Контакты:")[0].strip())}</p>' if intro else ''
         symbols=['tank','pump','body','paint','chassis']
         body += '<ul class="service-scope">' + ''.join(f'<li>{self.icon(symbols[i%len(symbols)])}<span>{self.e(x)}</span></li>' for i,x in enumerate(items)) + '</ul>'
-        figures=''.join(f'<figure><div>{self.img("@repair-"+key,label)}<span>{self.t(label)}</span></div><figcaption><b>{self.t(label)}</b><button type="button" data-lightbox="{self.e(self.c["asset"]("@repair-"+key+"-original"))}" data-image-alt="{self.t("Оригинальная фотография")}: {self.t(label)}">{self.t("Посмотреть оригинал")}{self.icon("search")}</button></figcaption></figure>' for key,label in [('before','До ремонта'),('after','После восстановления')])
-        body += f'<div class="repair-comparison">{figures}</div><p class="repair-image-note">{self.t("Качество фото улучшено с помощью ИИ. Оригинальные фотографии доступны для просмотра.")}</p>'
+        figures=''.join(f'<figure><div>{self.img("@repair-"+key,label)}<span>{self.t(label)}</span></div><figcaption><b>{self.t(label)}</b></figcaption></figure>' for key,label in [('before','До ремонта'),('after','После восстановления')])
+        body += f'<div class="repair-comparison">{figures}</div>'
         if 'bol@prioritetmiass.ru' in intro:
             body += (f'<h3 class="service-contact-title">{self.t("Контакты сервисной службы")}</h3><div class="service-contact-grid"><article class="contact-person"><span class="contact-card-icon">{self.icon("people")}</span><h3>Болотских Денис Иванович</h3>'
                      f'{self.mail("bol@prioritetmiass.ru")}<a class="contact-link" href="tel:+79512469517">{self.icon("phone")}<span>+7 951 246 95 17</span></a></article>'
