@@ -1,0 +1,22 @@
+name: Publish requested menu arrow values
+on:
+  push:
+    branches: [main]
+    paths: ['.site-bootstrap/**']
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: python3 .site-bootstrap/restore.py
+      - name: Publish updated website files
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Apply requested 14px menu arrows with 2px stroke and translucent white color'
+          git push origin HEAD:main
