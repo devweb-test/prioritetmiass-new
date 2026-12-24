@@ -3,7 +3,7 @@
 .commerce-section{padding:68px 0;scroll-margin-top:125px}.commerce-section:nth-of-type(even){background:#fff}
 .commerce-lead{font-size:16px;line-height:1.9;color:var(--sales-muted);max-width:950px;margin-bottom:30px}
 .catalog-intro{overflow:hidden;background:radial-gradient(ellipse at 85% 50%,#b5284340,transparent 58%),linear-gradient(120deg,#13232f,#263b4b);color:white}
-.sales-page .category-chips .chip:is(.active,:hover){background:radial-gradient(ellipse at 85% 50%,#b5284340,transparent 58%),linear-gradient(120deg,#13232f,#263b4b);border-color:#263b4b;color:#fff}
+.sales-page .category-chips .chip:is(.active,:hover){background:#303849;border-color:#303849;color:#fff}
 .catalog-intro-grid{display:grid;grid-template-columns:1.04fr 1fr;gap:40px;align-items:center;padding-top:55px;padding-bottom:50px}
 .catalog-intro .eyebrow{color:#ffb6bf}.catalog-intro h1{font-size:clamp(36px,3.8vw,57px);line-height:1.14;letter-spacing:-.045em;max-width:780px;text-wrap:balance}.catalog-intro p{font-size:16px;line-height:1.85;color:#c5cbd0;margin-top:24px;max-width:650px}
 .catalog-intro-actions{display:flex;align-items:center;gap:25px;margin-top:30px}.catalog-intro-actions>a:last-child{display:flex;gap:12px;align-items:center;font-size:13px;font-weight:650}.catalog-intro-actions .svg-icon{width:20px;height:20px}
